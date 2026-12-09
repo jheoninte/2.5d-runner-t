@@ -1,0 +1,99 @@
+{
+  "id": 51,
+  "name": {
+    "en": "Keep Moving",
+    "ko": "멈추면 무너져",
+    "ja": "崩れる足跡 1",
+    "zh": "崩塌足迹 1",
+    "zh-TW": "崩塌足跡 1",
+    "id": "Langkah Runtuh 1",
+    "ms": "Jejak Runtuh 1",
+    "cs": "Křehké kroky 1",
+    "de": "Brüchige Schritte 1",
+    "es": "Pasos que caen 1",
+    "fr": "Pas fragiles 1",
+    "it": "Passi fragili 1",
+    "pl": "Kruche kroki 1",
+    "pt": "Passos frágeis 1",
+    "vi": "Bước chân sụp đổ 1",
+    "tr": "Çöken Adımlar 1",
+    "ru": "Хрупкие шаги 1",
+    "th": "รอยเท้าถล่ม 1",
+    "hi": "ढहते कदम 1"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..P......................K....#",
+    "#########FFFFFFF##..############",
+    "#..............................#",
+    "#...............####...........#",
+    "#.....E........................#",
+    "################################",
+    "#..............................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      7,
+      10
+    ],
+    [
+      13,
+      10
+    ],
+    [
+      17,
+      10
+    ],
+    [
+      26,
+      10
+    ],
+    [
+      19,
+      12
+    ],
+    [
+      6,
+      14
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      6,
+      13
+    ]
+  ],
+  "design": {
+    "structure": "crumble-outward-lower-home",
+    "chapter": 11,
+    "lesson": "introduce",
+    "spatialProfile": "offset-ledges",
+    "decision": "Keep moving across the upper bridge, retrieve the key, then drop to the lower exit",
+    "signature": {
+      "route": "crumble-outward-lower-home",
+      "primaryMechanic": "crumble",
+      "secondaryMechanics": [
+        "keys",
+        "recovery-floor"
+      ],
+      "trick": "The outward bridge falls away while the lower route becomes the return",
+      "decision": "Keep moving across the upper bridge, retrieve the key, then drop to the lower exit",
+      "retryChange": "If the bridge drops early, recover through the middle stair instead of restarting a long climb"
+    }
+  },
+  "bindings": [],
+  "triggers": []
+}

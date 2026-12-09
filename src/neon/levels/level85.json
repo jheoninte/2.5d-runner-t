@@ -1,0 +1,110 @@
+{
+  "id": 85,
+  "name": {
+    "en": "Crossed Fall",
+    "ko": "엇갈린 낙하",
+    "ja": "鏡の工場 5",
+    "zh": "镜像工厂 5",
+    "zh-TW": "鏡像工廠 5",
+    "id": "Pabrik Cermin 5",
+    "ms": "Kilang Cermin 5",
+    "cs": "Továrna zrcadel 5",
+    "de": "Spiegelfabrik 5",
+    "es": "Fábrica de espejos 5",
+    "fr": "Fabrique des miroirs 5",
+    "it": "Fabbrica di specchi 5",
+    "pl": "Fabryka luster 5",
+    "pt": "Fábrica de espelhos 5",
+    "vi": "Nhà máy gương 5",
+    "tr": "Ayna Fabrikası 5",
+    "ru": "Фабрика зеркал 5",
+    "th": "โรงงานกระจก 5",
+    "hi": "आईना कारखाना 5"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..P...........................#",
+    "#########......................#",
+    "#..............................#",
+    "#..............................#",
+    "#.................K............#",
+    "#.........#############........#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..E.....................^..K..#",
+    "################################",
+    "#..............................#",
+    "#..............................#"
+  ],
+  "zones": [
+    {
+      "type": "c",
+      "c0": 10,
+      "c1": 22,
+      "r0": 6,
+      "r1": 14
+    }
+  ],
+  "route": [
+    [
+      11,
+      9
+    ],
+    [
+      18,
+      9
+    ],
+    [
+      23,
+      11
+    ],
+    [
+      28,
+      14
+    ],
+    [
+      24,
+      14
+    ],
+    [
+      20,
+      14
+    ],
+    [
+      8,
+      14
+    ],
+    [
+      3,
+      14
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [],
+  "design": {
+    "structure": "crossed-fall-then-mirror-home",
+    "chapter": 17,
+    "lesson": "master",
+    "spatialProfile": "offset-ledges",
+    "decision": "Separate the fall correction, visible spike jump and return-border input change",
+    "signature": {
+      "route": "crossed-fall-then-mirror-home",
+      "primaryMechanic": "input-invert",
+      "secondaryMechanics": [
+        "keys",
+        "spikes"
+      ],
+      "trick": "Descending out of the field changes steering before the far pickup; the lower return enters it again",
+      "decision": "Separate the fall correction, visible spike jump and return-border input change",
+      "retryChange": "Land on the permanent outer bank before preparing the return jump"
+    }
+  },
+  "bindings": [],
+  "triggers": []
+}

@@ -1,0 +1,206 @@
+{
+  "id": 65,
+  "name": {
+    "en": "Long Way Home",
+    "ko": "긴 귀갓길",
+    "ja": "遠い帰り道 5",
+    "zh": "漫长归途 5",
+    "zh-TW": "漫長歸途 5",
+    "id": "Jalan Pulang Panjang 5",
+    "ms": "Jalan Pulang Jauh 5",
+    "cs": "Dlouhá cesta domů 5",
+    "de": "Der lange Heimweg 5",
+    "es": "El largo regreso 5",
+    "fr": "Le long retour 5",
+    "it": "Il lungo ritorno 5",
+    "pl": "Długa droga do domu 5",
+    "pt": "O longo retorno 5",
+    "vi": "Đường về xa 5",
+    "tr": "Uzun Dönüş 5",
+    "ru": "Долгий путь домой 5",
+    "th": "ทางกลับอันยาวไกล 5",
+    "hi": "घर की लंबी राह 5"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#...........##F##..##F##.......#",
+    "#.EG.P....K.................K..#",
+    "############>>>>>>>>>>>>########",
+    "#..............................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      10,
+      14
+    ],
+    [
+      14,
+      12
+    ],
+    [
+      21,
+      12
+    ],
+    [
+      28,
+      14
+    ],
+    [
+      22,
+      12
+    ],
+    [
+      14,
+      12
+    ],
+    [
+      2,
+      14
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [],
+  "design": {
+    "structure": "hostile-current-express-return",
+    "chapter": 13,
+    "lesson": "master",
+    "spatialProfile": "split-level",
+    "decision": "Use the raised islands to avoid fighting the changed floor current on both legs",
+    "signature": {
+      "route": "hostile-current-express-return",
+      "primaryMechanic": "keys",
+      "secondaryMechanics": [
+        "belt",
+        "crumble"
+      ],
+      "trick": "Both pickups turn the current against the next journey, while raised islands offer an express route",
+      "decision": "Use the raised islands to avoid fighting the changed floor current on both legs",
+      "retryChange": "Take off before the belt-side ledge and use permanent island edges after their centers crumble"
+    }
+  },
+  "bindings": [
+    {
+      "id": "near",
+      "type": "key",
+      "cell": [
+        10,
+        14
+      ]
+    },
+    {
+      "id": "far",
+      "type": "key",
+      "cell": [
+        28,
+        14
+      ]
+    },
+    {
+      "id": "current",
+      "type": "belt",
+      "cells": [
+        [
+          12,
+          15
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          18,
+          15
+        ],
+        [
+          19,
+          15
+        ],
+        [
+          20,
+          15
+        ],
+        [
+          21,
+          15
+        ],
+        [
+          22,
+          15
+        ],
+        [
+          23,
+          15
+        ]
+      ]
+    }
+  ],
+  "triggers": [
+    {
+      "id": "outward-resistance",
+      "condition": {
+        "event": "collectKey",
+        "key": "near"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "setBeltDirection",
+          "target": "current",
+          "direction": -1,
+          "delayTicks": 1
+        }
+      ]
+    },
+    {
+      "id": "home-resistance",
+      "condition": {
+        "event": "collectKey",
+        "key": "far"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "setBeltDirection",
+          "target": "current",
+          "direction": 1,
+          "delayTicks": 1
+        }
+      ]
+    }
+  ]
+}

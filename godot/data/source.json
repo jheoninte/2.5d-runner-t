@@ -1,0 +1,6 @@
+{
+  "coreSha256": "d0b9025b67fc3a170f5f9eef8ecdca111ad658641ae2d299fbcb0bbc74ba47ea",
+  "stageCount": 150,
+  "source": "src/core/sim.ts and src/core/stages/runtime.ts",
+  "monetization": "paid app; no IAA or IAP"
+}

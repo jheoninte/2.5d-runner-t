@@ -1,0 +1,218 @@
+{
+  "id": 67,
+  "name": {
+    "en": "Laser Tower",
+    "ko": "레이저 탑",
+    "ja": "ネオン飛行 2",
+    "zh": "霓虹飞行 2",
+    "zh-TW": "霓虹飛行 2",
+    "id": "Terbang Neon 2",
+    "ms": "Penerbangan Neon 2",
+    "cs": "Neonový let 2",
+    "de": "Neonflug 2",
+    "es": "Vuelo neón 2",
+    "fr": "Vol néon 2",
+    "it": "Volo al neon 2",
+    "pl": "Neonowy lot 2",
+    "pt": "Voo neon 2",
+    "vi": "Chuyến bay neon 2",
+    "tr": "Neon Uçuş 2",
+    "ru": "Неоновый полёт 2",
+    "th": "บินนีออน 2",
+    "hi": "नियॉन उड़ान 2"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#...................L..........#",
+    "#...................L..........#",
+    "#...................L..........#",
+    "#...................L.E.....K..#",
+    "#...................L####FF###.#",
+    "#...................L..........#",
+    "#...................L..........#",
+    "#............K......L..........#",
+    "#..........#####B#.............#",
+    "#..............................#",
+    "#..............................#",
+    "#..P...........................#",
+    "######B###.....................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      5,
+      15
+    ],
+    [
+      13,
+      11
+    ],
+    [
+      15,
+      11
+    ],
+    [
+      24,
+      7
+    ],
+    [
+      28,
+      7
+    ],
+    [
+      27,
+      7
+    ],
+    [
+      22,
+      7
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      20,
+      4
+    ],
+    [
+      20,
+      5
+    ],
+    [
+      20,
+      6
+    ],
+    [
+      20,
+      7
+    ],
+    [
+      20,
+      8
+    ],
+    [
+      20,
+      9
+    ],
+    [
+      20,
+      10
+    ],
+    [
+      20,
+      11
+    ]
+  ],
+  "design": {
+    "structure": "tower-flight-then-cracked-summit-return",
+    "chapter": 14,
+    "lesson": "develop",
+    "spatialProfile": "split-level",
+    "decision": "Read the launch clock, collect the far summit objective and make a deliberate return jump",
+    "signature": {
+      "route": "tower-flight-then-cracked-summit-return",
+      "primaryMechanic": "spring",
+      "secondaryMechanics": [
+        "laser",
+        "keys",
+        "triggered-crumble"
+      ],
+      "trick": "The laser flight is followed by a summit objective beyond the finish and a cracking return seam",
+      "decision": "Read the launch clock, collect the far summit objective and make a deliberate return jump",
+      "retryChange": "Stop before the second spring while the upper column is active"
+    }
+  },
+  "bindings": [
+    {
+      "id": "tower-end",
+      "type": "key",
+      "cell": [
+        28,
+        7
+      ]
+    },
+    {
+      "id": "tower-return",
+      "type": "crumble",
+      "cells": [
+        [
+          25,
+          8
+        ],
+        [
+          26,
+          8
+        ]
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "tower-turn",
+      "condition": {
+        "event": "collectKey",
+        "key": "tower-end"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "startCrumble",
+          "target": "tower-return",
+          "delayTicks": 12
+        }
+      ]
+    }
+  ],
+  "lasers": [
+    {
+      "id": "upper-flight",
+      "cells": [
+        [
+          20,
+          4
+        ],
+        [
+          20,
+          5
+        ],
+        [
+          20,
+          6
+        ],
+        [
+          20,
+          7
+        ],
+        [
+          20,
+          8
+        ],
+        [
+          20,
+          9
+        ],
+        [
+          20,
+          10
+        ],
+        [
+          20,
+          11
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 120,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": true
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+import {LEVELS} from '../src/neon/levels';import {replaySolution} from './solver';import {readFileSync} from 'node:fs';
+for(const n of [84,139]){const p=JSON.parse(readFileSync(`artifacts/campaign-completion/partial-${n}.json`,'utf8'));const m=LEVELS[n-1],w=replaySolution(m.def,p.partialActions??[]);console.log(n,{tick:w.t,x:w.x/40,y:w.y/40,vx:w.vx,vy:w.vy,key:w.keyMask,cool:w.cool,dead:w.dead,rev:w.rev},'lasers',m.def.lasers,'bindings',m.def.bindings,'triggers',m.def.triggers,'tape',p.partialActions?.length);}

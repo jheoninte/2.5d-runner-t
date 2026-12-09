@@ -1,0 +1,87 @@
+{
+  "id": 31,
+  "name": {
+    "en": "Summit Breather",
+    "ko": "정상에서 숨 고르기",
+    "ja": "空への階段 1",
+    "zh": "天空阶梯 1",
+    "zh-TW": "天空階梯 1",
+    "id": "Menuju Langit 1",
+    "ms": "Menuju Langit 1",
+    "cs": "Vzhůru k nebi 1",
+    "de": "Himmelwärts 1",
+    "es": "Hacia el cielo 1",
+    "fr": "Vers le ciel 1",
+    "it": "Verso il cielo 1",
+    "pl": "Ku niebu 1",
+    "pt": "Rumo ao céu 1",
+    "vi": "Lên trời cao 1",
+    "tr": "Gökyüzüne 1",
+    "ru": "Ввысь 1",
+    "th": "สู่ท้องฟ้า 1",
+    "hi": "आकाश की ओर 1"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..P...........................#",
+    "########NNNNNNNNNNN#####.......#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#...........K..................#",
+    "#........#######...............#",
+    "#..E...........................#",
+    "########.......................#",
+    "#..............................#",
+    "####################B###########"
+  ],
+  "zones": [],
+  "route": [
+    [
+      6,
+      6
+    ],
+    [
+      12,
+      12
+    ],
+    [
+      3,
+      14
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      3,
+      16
+    ]
+  ],
+  "design": {
+    "structure": "beneficial-fall-basin",
+    "chapter": 7,
+    "lesson": "introduce",
+    "spatialProfile": "offset-ledges",
+    "decision": "Read the key below, fall onto its balcony, then return left; recover missed landings via the spring",
+    "signature": {
+      "route": "beneficial-fall-basin",
+      "primaryMechanic": "ghost-floor",
+      "secondaryMechanics": [
+        "keys",
+        "spring"
+      ],
+      "trick": "The false bridge drops the player toward the real objective rather than killing them",
+      "decision": "Read the key below, fall onto its balcony, then return left; recover missed landings via the spring",
+      "retryChange": "Stop pushing right during the fall and aim at the central balcony"
+    }
+  },
+  "bindings": [],
+  "triggers": []
+}

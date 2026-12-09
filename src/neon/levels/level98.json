@@ -1,0 +1,223 @@
+{
+  "id": 98,
+  "name": {
+    "en": "The Final Loop",
+    "ko": "최후의 고리",
+    "ja": "トリックスターの王冠 3",
+    "zh": "捣蛋鬼王冠 3",
+    "zh-TW": "搗蛋鬼王冠 3",
+    "id": "Mahkota Penipu 3",
+    "ms": "Mahkota Penipu 3",
+    "cs": "Koruna šibala 3",
+    "de": "Krone des Tricksters 3",
+    "es": "Corona del bromista 3",
+    "fr": "Couronne du farceur 3",
+    "it": "Corona del burlone 3",
+    "pl": "Korona oszusta 3",
+    "pt": "Coroa do trapaceiro 3",
+    "vi": "Vương miện tinh quái 3",
+    "tr": "Düzenbazın Tacı 3",
+    "ru": "Корона трикстера 3",
+    "th": "มงกุฎจอมป่วน 3",
+    "hi": "चालबाज़ का ताज 3"
+  },
+  "rows": [
+    "################################",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#..P.......K.a..#..b...........#",
+    "###############.#.####>>>>>#...#",
+    "#...............#.......L......#",
+    "#...............#.......L......#",
+    "#...............#.......L......#",
+    "#...............#.......L......#",
+    "#...............#.......L......#",
+    "#...............#.......L......#",
+    "#..E........2...#..1....L..K...#",
+    "###############.#.##FF##########",
+    "#...............#..............#",
+    "#...............#..............#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      11,
+      6
+    ],
+    [
+      13,
+      6
+    ],
+    [
+      19,
+      6
+    ],
+    [
+      29,
+      6
+    ],
+    [
+      30,
+      10
+    ],
+    [
+      27,
+      14
+    ],
+    [
+      23,
+      14
+    ],
+    [
+      19,
+      14
+    ],
+    [
+      12,
+      14
+    ],
+    [
+      3,
+      14
+    ]
+  ],
+  "tombs": 1,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      24,
+      8
+    ],
+    [
+      24,
+      9
+    ],
+    [
+      24,
+      10
+    ],
+    [
+      24,
+      11
+    ],
+    [
+      24,
+      12
+    ],
+    [
+      24,
+      13
+    ],
+    [
+      24,
+      14
+    ]
+  ],
+  "design": {
+    "structure": "portal-return-seam-after-beam",
+    "chapter": 20,
+    "lesson": "twist",
+    "spatialProfile": "return-spur",
+    "decision": "Cross the beam, settle on the surviving bank, and jump the portal approach instead of holding left",
+    "signature": {
+      "route": "portal-return-seam-after-beam",
+      "primaryMechanic": "portal",
+      "secondaryMechanics": [
+        "laser",
+        "belt",
+        "keys",
+        "triggered-crumble"
+      ],
+      "trick": "The lower key opens the return-portal seam after the tall beam; a permanent two-cell bank survives",
+      "decision": "Cross the beam, settle on the surviving bank, and jump the portal approach instead of holding left",
+      "retryChange": "The return portal is still usable; choose a jump from the bank instead of following the missing floor"
+    }
+  },
+  "bindings": [
+    {
+      "id": "lower-key",
+      "type": "key",
+      "cell": [
+        27,
+        14
+      ]
+    },
+    {
+      "id": "portal-seam",
+      "type": "crumble",
+      "cells": [
+        [
+          20,
+          15
+        ],
+        [
+          21,
+          15
+        ]
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "portal-approach-opens",
+      "condition": {
+        "event": "collectKey",
+        "key": "lower-key"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "startCrumble",
+          "target": "portal-seam",
+          "delayTicks": 36
+        }
+      ]
+    }
+  ],
+  "lasers": [
+    {
+      "id": "lower-loop",
+      "cells": [
+        [
+          24,
+          8
+        ],
+        [
+          24,
+          9
+        ],
+        [
+          24,
+          10
+        ],
+        [
+          24,
+          11
+        ],
+        [
+          24,
+          12
+        ],
+        [
+          24,
+          13
+        ],
+        [
+          24,
+          14
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 120,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 30,
+      "initiallyEnabled": true
+    }
+  ]
+}

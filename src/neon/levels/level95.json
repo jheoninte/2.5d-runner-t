@@ -1,0 +1,232 @@
+{
+  "id": 95,
+  "name": {
+    "en": "Two-World Trial",
+    "ko": "두 세계의 시험",
+    "ja": "試練の炉 5",
+    "zh": "试炼熔炉 5",
+    "zh-TW": "試煉熔爐 5",
+    "id": "Ujian Berat 5",
+    "ms": "Ujian Getir 5",
+    "cs": "Zkouška ohněm 5",
+    "de": "Feuerprobe 5",
+    "es": "El crisol 5",
+    "fr": "Le creuset 5",
+    "it": "Il crogiolo 5",
+    "pl": "Próba ognia 5",
+    "pt": "O crisol 5",
+    "vi": "Lò thử thách 5",
+    "tr": "Sınav Ocağı 5",
+    "ru": "Горнило 5",
+    "th": "บททดสอบ 5",
+    "hi": "कड़ी परीक्षा 5"
+  },
+  "rows": [
+    "################################",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#......########.#..............#",
+    "#..........K.a..#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#.......L......#",
+    "#...............#.......L......#",
+    "#...............#..E....L......#",
+    "#...............#.######L......#",
+    "#...............#.......L...K..#",
+    "#...............#........#######",
+    "#...............#...b..........#",
+    "#..P............#.##############",
+    "###############.#..............#",
+    "#...............#..............#"
+  ],
+  "zones": [
+    {
+      "type": "g",
+      "c0": 8,
+      "c1": 14,
+      "r0": 4,
+      "r1": 16
+    }
+  ],
+  "route": [
+    [
+      6,
+      15
+    ],
+    [
+      11,
+      5
+    ],
+    [
+      13,
+      5
+    ],
+    [
+      20,
+      14
+    ],
+    [
+      28,
+      12
+    ],
+    [
+      26,
+      12
+    ],
+    [
+      19,
+      10
+    ]
+  ],
+  "tombs": 1,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      24,
+      8
+    ],
+    [
+      24,
+      9
+    ],
+    [
+      24,
+      10
+    ],
+    [
+      24,
+      11
+    ],
+    [
+      24,
+      12
+    ],
+    [
+      25,
+      12
+    ],
+    [
+      23,
+      10
+    ],
+    [
+      26,
+      12
+    ],
+    [
+      22,
+      10
+    ],
+    [
+      20,
+      13
+    ],
+    [
+      24,
+      14
+    ],
+    [
+      28,
+      14
+    ]
+  ],
+  "design": {
+    "structure": "ceiling-portal-normal-return-stair",
+    "chapter": 19,
+    "lesson": "master",
+    "spatialProfile": "return-spur",
+    "decision": "Reset the idea of floor at the portal, then read the changed beam height from the far stone bank",
+    "signature": {
+      "route": "ceiling-portal-normal-return-stair",
+      "primaryMechanic": "gravity",
+      "secondaryMechanics": [
+        "portal",
+        "keys",
+        "laser"
+      ],
+      "trick": "The portal ends inverted gravity; the far key switches the beam from the low outward line to the high return",
+      "decision": "Reset the idea of floor at the portal, then read the changed beam height from the far stone bank",
+      "retryChange": "Wait on the far permanent stair before jumping back toward the upper exit"
+    }
+  },
+  "bindings": [
+    {
+      "id": "normal-key",
+      "type": "key",
+      "cell": [
+        28,
+        12
+      ]
+    }
+  ],
+  "triggers": [
+    {
+      "id": "normal-room-changes-height",
+      "condition": {
+        "event": "collectKey",
+        "key": "normal-key"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "setLaserEnabled",
+          "target": "outward-low",
+          "enabled": false,
+          "delayTicks": 1
+        },
+        {
+          "cmd": "setLaserEnabled",
+          "target": "normal-world-return",
+          "enabled": true,
+          "delayTicks": 1
+        }
+      ]
+    }
+  ],
+  "lasers": [
+    {
+      "id": "outward-low",
+      "cells": [
+        [
+          24,
+          12
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 108,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 90,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "normal-world-return",
+      "cells": [
+        [
+          24,
+          8
+        ],
+        [
+          24,
+          9
+        ],
+        [
+          24,
+          10
+        ],
+        [
+          24,
+          11
+        ]
+      ],
+      "periodTicks": 160,
+      "safeTicks": 90,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": false
+    }
+  ]
+}

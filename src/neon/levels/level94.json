@@ -1,0 +1,249 @@
+{
+  "id": 94,
+  "name": {
+    "en": "Sealed Wall",
+    "ko": "봉인된 벽",
+    "ja": "試練の炉 4",
+    "zh": "试炼熔炉 4",
+    "zh-TW": "試煉熔爐 4",
+    "id": "Ujian Berat 4",
+    "ms": "Ujian Getir 4",
+    "cs": "Zkouška ohněm 4",
+    "de": "Feuerprobe 4",
+    "es": "El crisol 4",
+    "fr": "Le creuset 4",
+    "it": "Il crogiolo 4",
+    "pl": "Próba ognia 4",
+    "pt": "O crisol 4",
+    "vi": "Lò thử thách 4",
+    "tr": "Sınav Ocağı 4",
+    "ru": "Горнило 4",
+    "th": "บททดสอบ 4",
+    "hi": "कड़ी परीक्षा 4"
+  },
+  "rows": [
+    "################################",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#........L.....#",
+    "#.E...2.........#........L.....#",
+    "#########.......#........L.K.1.#",
+    "#...............#........L######",
+    "#...............#........L.....#",
+    "#.........K.Ga..#........L.....#",
+    "#........#FF###.#........L.....#",
+    "#..P............#...b....L.....#",
+    "###############.#.#####B########",
+    "#...............#..............#",
+    "#...............#..............#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      10,
+      12
+    ],
+    [
+      13,
+      12
+    ],
+    [
+      20,
+      14
+    ],
+    [
+      22,
+      14
+    ],
+    [
+      27,
+      9
+    ],
+    [
+      29,
+      9
+    ],
+    [
+      6,
+      8
+    ],
+    [
+      2,
+      8
+    ]
+  ],
+  "tombs": 1,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      25,
+      7
+    ],
+    [
+      25,
+      8
+    ],
+    [
+      25,
+      9
+    ],
+    [
+      25,
+      10
+    ],
+    [
+      25,
+      11
+    ],
+    [
+      25,
+      12
+    ],
+    [
+      25,
+      13
+    ],
+    [
+      25,
+      14
+    ],
+    [
+      10,
+      14
+    ],
+    [
+      12,
+      14
+    ],
+    [
+      13,
+      14
+    ]
+  ],
+  "design": {
+    "structure": "sealed-wall-key-and-launch-loop",
+    "chapter": 19,
+    "lesson": "combine",
+    "spatialProfile": "return-spur",
+    "decision": "Leave the cracked key stair onto the permanent portal bank, then stop and reread the far flight clock",
+    "signature": {
+      "route": "sealed-wall-key-and-launch-loop",
+      "primaryMechanic": "portal",
+      "secondaryMechanics": [
+        "keys",
+        "gate",
+        "spring",
+        "laser",
+        "crumble"
+      ],
+      "trick": "The first key opens the portal while cracking its own stair; the far room requires a separate launch rhythm",
+      "decision": "Leave the cracked key stair onto the permanent portal bank, then stop and reread the far flight clock",
+      "retryChange": "Stop on the far arrival bank before contacting its spring"
+    }
+  },
+  "bindings": [
+    {
+      "id": "stair-key",
+      "type": "key",
+      "cell": [
+        10,
+        12
+      ]
+    },
+    {
+      "id": "portal-lock",
+      "type": "gate",
+      "cells": [
+        [
+          12,
+          12
+        ]
+      ],
+      "requiredKeys": [
+        "stair-key"
+      ]
+    },
+    {
+      "id": "portal-stair",
+      "type": "crumble",
+      "cells": [
+        [
+          10,
+          13
+        ],
+        [
+          11,
+          13
+        ]
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "stair-key-no-loiter",
+      "condition": {
+        "event": "collectKey",
+        "key": "stair-key"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "startCrumble",
+          "target": "portal-stair",
+          "delayTicks": 20
+        }
+      ]
+    }
+  ],
+  "lasers": [
+    {
+      "id": "far-flight",
+      "cells": [
+        [
+          25,
+          7
+        ],
+        [
+          25,
+          8
+        ],
+        [
+          25,
+          9
+        ],
+        [
+          25,
+          10
+        ],
+        [
+          25,
+          11
+        ],
+        [
+          25,
+          12
+        ],
+        [
+          25,
+          13
+        ],
+        [
+          25,
+          14
+        ]
+      ],
+      "periodTicks": 150,
+      "safeTicks": 86,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 60,
+      "initiallyEnabled": true
+    }
+  ]
+}

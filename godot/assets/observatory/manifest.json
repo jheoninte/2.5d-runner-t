@@ -1,0 +1,61 @@
+{
+  "authorship": "local deterministic relief painting; no reference pixels",
+  "logical_size": [
+    1536,
+    1024
+  ],
+  "bleed": [
+    128,
+    86
+  ],
+  "scale": 1.5,
+  "sites": [
+    {
+      "x": 86,
+      "y": 405,
+      "height": 67,
+      "width": 20
+    },
+    {
+      "x": 394,
+      "y": 556,
+      "height": 92,
+      "width": 25
+    },
+    {
+      "x": 918,
+      "y": 495,
+      "height": 40,
+      "width": 12
+    },
+    {
+      "x": 1090,
+      "y": 609,
+      "height": 67,
+      "width": 22
+    },
+    {
+      "x": 1200,
+      "y": 270,
+      "height": 72,
+      "width": 22
+    },
+    {
+      "x": 250,
+      "y": 190,
+      "height": 44,
+      "width": 13
+    }
+  ],
+  "layers": [
+    "atmosphere",
+    "far-vaults",
+    "instrument-terraces",
+    "rooted-foreground"
+  ],
+  "hero_center": [
+    647,
+    286
+  ],
+  "hero_radius": 220
+}

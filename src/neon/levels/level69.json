@@ -1,0 +1,168 @@
+{
+  "id": 69,
+  "name": {
+    "en": "Neon U-Turn",
+    "ko": "네온 유턴",
+    "ja": "ネオン飛行 4",
+    "zh": "霓虹飞行 4",
+    "zh-TW": "霓虹飛行 4",
+    "id": "Terbang Neon 4",
+    "ms": "Penerbangan Neon 4",
+    "cs": "Neonový let 4",
+    "de": "Neonflug 4",
+    "es": "Vuelo neón 4",
+    "fr": "Vol néon 4",
+    "it": "Volo al neon 4",
+    "pl": "Neonowy lot 4",
+    "pt": "Voo neon 4",
+    "vi": "Chuyến bay neon 4",
+    "tr": "Neon Uçuş 4",
+    "ru": "Неоновый полёт 4",
+    "th": "บินนีออน 4",
+    "hi": "नियॉन उड़ान 4"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#................L.............#",
+    "#................L.............#",
+    "#................L.............#",
+    "#................L.............#",
+    "#........r....#######..........#",
+    "#.....######.............K..R..#",
+    "#.......................########",
+    "#..............................#",
+    "#..............K...............#",
+    "#...........#########B.........#",
+    "#..............................#",
+    "#..............................#",
+    "#...P..........................#",
+    "#######B###....................#",
+    "#..............................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      6,
+      14
+    ],
+    [
+      15,
+      10
+    ],
+    [
+      20,
+      10
+    ],
+    [
+      25,
+      7
+    ],
+    [
+      24,
+      7
+    ],
+    [
+      19,
+      5
+    ],
+    [
+      18,
+      5
+    ],
+    [
+      15,
+      5
+    ],
+    [
+      9,
+      6
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      17,
+      2
+    ],
+    [
+      17,
+      3
+    ],
+    [
+      17,
+      4
+    ],
+    [
+      17,
+      5
+    ],
+    [
+      24,
+      7
+    ],
+    [
+      20,
+      5
+    ],
+    [
+      25,
+      7
+    ],
+    [
+      19,
+      5
+    ]
+  ],
+  "design": {
+    "structure": "neon-u-turn-fleeing-summit",
+    "chapter": 14,
+    "lesson": "combine",
+    "spatialProfile": "split-level",
+    "decision": "Link two launches, turn toward the moved goal, and observe from the permanent right end of the return bridge",
+    "signature": {
+      "route": "neon-u-turn-fleeing-summit",
+      "primaryMechanic": "spring",
+      "secondaryMechanics": [
+        "laser",
+        "keys",
+        "fleeing-exit"
+      ],
+      "trick": "The summit door flees left, but the higher return bridge has its own timed column",
+      "decision": "Link two launches, turn toward the moved goal, and observe from the permanent right end of the return bridge",
+      "retryChange": "Brake on the summit before committing to the upward-left return jump"
+    }
+  },
+  "bindings": [],
+  "triggers": [],
+  "lasers": [
+    {
+      "id": "return-window",
+      "cells": [
+        [
+          17,
+          2
+        ],
+        [
+          17,
+          3
+        ],
+        [
+          17,
+          4
+        ],
+        [
+          17,
+          5
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 120,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 90,
+      "initiallyEnabled": true
+    }
+  ]
+}

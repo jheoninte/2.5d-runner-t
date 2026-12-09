@@ -1,0 +1,173 @@
+{
+  "id": 52,
+  "name": {
+    "en": "Crumbling Summits",
+    "ko": "무너지는 봉우리",
+    "ja": "崩れる足跡 2",
+    "zh": "崩塌足迹 2",
+    "zh-TW": "崩塌足跡 2",
+    "id": "Langkah Runtuh 2",
+    "ms": "Jejak Runtuh 2",
+    "cs": "Křehké kroky 2",
+    "de": "Brüchige Schritte 2",
+    "es": "Pasos que caen 2",
+    "fr": "Pas fragiles 2",
+    "it": "Passi fragili 2",
+    "pl": "Kruche kroki 2",
+    "pt": "Passos frágeis 2",
+    "vi": "Bước chân sụp đổ 2",
+    "tr": "Çöken Adımlar 2",
+    "ru": "Хрупкие шаги 2",
+    "th": "รอยเท้าถล่ม 2",
+    "hi": "ढहते कदम 2"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............K...............#",
+    "#............##FF##........K...#",
+    "#........................#######",
+    "#......##F##...................#",
+    "#.EP................##B##......#",
+    "######.........................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      9,
+      13
+    ],
+    [
+      15,
+      11
+    ],
+    [
+      27,
+      12
+    ],
+    [
+      22,
+      14
+    ],
+    [
+      17,
+      11
+    ],
+    [
+      9,
+      13
+    ],
+    [
+      2,
+      15
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      15
+    ],
+    [
+      7,
+      13
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      8,
+      13
+    ],
+    [
+      11,
+      13
+    ],
+    [
+      13,
+      11
+    ],
+    [
+      10,
+      13
+    ],
+    [
+      14,
+      11
+    ]
+  ],
+  "design": {
+    "structure": "two-crumbling-peaks-home",
+    "chapter": 11,
+    "lesson": "develop",
+    "spatialProfile": "offset-ledges",
+    "decision": "Link the first pickup to the far peak, then use the basin spring to return",
+    "signature": {
+      "route": "two-crumbling-peaks-home",
+      "primaryMechanic": "crumble",
+      "secondaryMechanics": [
+        "keys",
+        "spring"
+      ],
+      "trick": "The first summit key starts its central floor while the second summit still waits",
+      "decision": "Link the first pickup to the far peak, then use the basin spring to return",
+      "retryChange": "Leave the shaking summit center and use the permanent edges on the return"
+    }
+  },
+  "bindings": [
+    {
+      "id": "summit",
+      "type": "key",
+      "cell": [
+        15,
+        11
+      ]
+    },
+    {
+      "id": "summit-floor",
+      "type": "crumble",
+      "cells": [
+        [
+          15,
+          12
+        ],
+        [
+          16,
+          12
+        ]
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "summit-reaction",
+      "condition": {
+        "event": "collectKey",
+        "key": "summit"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "startCrumble",
+          "target": "summit-floor",
+          "delayTicks": 12
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "id": 49,
+  "name": {
+    "en": "Returning Beam",
+    "ko": "돌아오는 광선",
+    "ja": "レーザーのリズム 4",
+    "zh": "激光节奏 4",
+    "zh-TW": "雷射節奏 4",
+    "id": "Irama Laser 4",
+    "ms": "Irama Laser 4",
+    "cs": "Laserový rytmus 4",
+    "de": "Lasertakt 4",
+    "es": "Ritmo láser 4",
+    "fr": "Rythme laser 4",
+    "it": "Ritmo laser 4",
+    "pl": "Laserowy rytm 4",
+    "pt": "Ritmo laser 4",
+    "vi": "Nhịp laser 4",
+    "tr": "Lazer Ritmi 4",
+    "ru": "Лазерный ритм 4",
+    "th": "จังหวะเลเซอร์ 4",
+    "hi": "लेज़र की लय 4"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#.......................L......#",
+    "#.......................L......#",
+    "#.......................L......#",
+    "#.......................L......#",
+    "#.........L.............L.K....#",
+    "#.........L...........########.#",
+    "#.........L....................#",
+    "#.........L.....####...........#",
+    "#.EG.P....L....................#",
+    "###########FF###################",
+    "#..............................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      9,
+      14
+    ],
+    [
+      12,
+      14
+    ],
+    [
+      17,
+      12
+    ],
+    [
+      23,
+      10
+    ],
+    [
+      26,
+      10
+    ],
+    [
+      29,
+      14
+    ],
+    [
+      17,
+      14
+    ],
+    [
+      13,
+      14
+    ],
+    [
+      9,
+      14
+    ],
+    [
+      2,
+      14
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      24,
+      6
+    ],
+    [
+      24,
+      7
+    ],
+    [
+      24,
+      8
+    ],
+    [
+      24,
+      9
+    ],
+    [
+      10,
+      10
+    ],
+    [
+      24,
+      10
+    ],
+    [
+      10,
+      11
+    ],
+    [
+      10,
+      12
+    ],
+    [
+      10,
+      13
+    ],
+    [
+      10,
+      14
+    ],
+    [
+      19,
+      12
+    ],
+    [
+      22,
+      10
+    ],
+    [
+      18,
+      12
+    ],
+    [
+      23,
+      10
+    ]
+  ],
+  "design": {
+    "structure": "extinguished-beam-return-gap",
+    "chapter": 10,
+    "lesson": "combine",
+    "spatialProfile": "wide-landings",
+    "decision": "Use the cleared beam as landing space after jumping the changed lower seam",
+    "signature": {
+      "route": "extinguished-beam-return-gap",
+      "primaryMechanic": "laser",
+      "secondaryMechanics": [
+        "keys",
+        "vertical-route",
+        "triggered-crumble"
+      ],
+      "trick": "The key still extinguishes the home beam but opens a visibly cracked seam on the lower return",
+      "decision": "Use the cleared beam as landing space after jumping the changed lower seam",
+      "retryChange": "The extinguished column is a reward; the missing floor is the new decision"
+    }
+  },
+  "bindings": [
+    {
+      "id": "balcony",
+      "type": "key",
+      "cell": [
+        26,
+        10
+      ]
+    },
+    {
+      "id": "reward-seam",
+      "type": "crumble",
+      "cells": [
+        [
+          11,
+          15
+        ],
+        [
+          12,
+          15
+        ]
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "clear-home",
+      "condition": {
+        "event": "collectKey",
+        "key": "balcony"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "setLaserEnabled",
+          "target": "home",
+          "enabled": false,
+          "delayTicks": 1
+        }
+      ]
+    },
+    {
+      "id": "open-return-seam",
+      "condition": {
+        "event": "collectKey",
+        "key": "balcony"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "startCrumble",
+          "target": "reward-seam",
+          "delayTicks": 36
+        }
+      ]
+    }
+  ],
+  "lasers": [
+    {
+      "id": "home",
+      "cells": [
+        [
+          10,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          10,
+          14
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 20,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "balcony-beam",
+      "cells": [
+        [
+          24,
+          6
+        ],
+        [
+          24,
+          7
+        ],
+        [
+          24,
+          8
+        ],
+        [
+          24,
+          9
+        ],
+        [
+          24,
+          10
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 20,
+      "phaseOffsetTicks": 90,
+      "initiallyEnabled": true
+    }
+  ]
+}

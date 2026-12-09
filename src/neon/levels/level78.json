@@ -1,0 +1,149 @@
+{
+  "id": 78,
+  "name": {
+    "en": "Under the Canopy",
+    "ko": "잎사귀 아래",
+    "ja": "重力の庭 3",
+    "zh": "重力花园 3",
+    "zh-TW": "重力花園 3",
+    "id": "Taman Gravitasi 3",
+    "ms": "Taman Graviti 3",
+    "cs": "Zahrada gravitace 3",
+    "de": "Schwerkraftgarten 3",
+    "es": "Jardín de gravedad 3",
+    "fr": "Jardin de gravité 3",
+    "it": "Giardino gravitazionale 3",
+    "pl": "Ogród grawitacji 3",
+    "pt": "Jardim da gravidade 3",
+    "vi": "Vườn trọng lực 3",
+    "tr": "Yerçekimi Bahçesi 3",
+    "ru": "Сад гравитации 3",
+    "th": "สวนแรงโน้มถ่วง 3",
+    "hi": "गुरुत्व का बगीचा 3"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#......##################......#",
+    "#.........K.........K..........#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............G...............#",
+    "#..............G...............#",
+    "#..............G...............#",
+    "#..............G...............#",
+    "#..P...E.......G.........^..K..#",
+    "######B#########################",
+    "#..............................#"
+  ],
+  "zones": [
+    {
+      "type": "g",
+      "c0": 8,
+      "c1": 22,
+      "r0": 6,
+      "r1": 13
+    }
+  ],
+  "route": [
+    [
+      5,
+      15
+    ],
+    [
+      10,
+      7
+    ],
+    [
+      20,
+      7
+    ],
+    [
+      24,
+      13
+    ],
+    [
+      28,
+      15
+    ],
+    [
+      20,
+      15
+    ],
+    [
+      10,
+      15
+    ],
+    [
+      7,
+      15
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [],
+  "design": {
+    "structure": "spring-canopy-opens-low-home-corridor",
+    "chapter": 16,
+    "lesson": "twist",
+    "spatialProfile": "split-level",
+    "decision": "Use one assisted launch for both ceiling objectives, leave the field east, then return below its lower boundary",
+    "signature": {
+      "route": "spring-canopy-opens-low-home-corridor",
+      "primaryMechanic": "gravity",
+      "secondaryMechanics": [
+        "spring",
+        "keys",
+        "gates"
+      ],
+      "trick": "The far ground pickup opens the lower wall after a spring has carried the outward route into the canopy",
+      "decision": "Use one assisted launch for both ceiling objectives, leave the field east, then return below its lower boundary",
+      "retryChange": "The unlocked floor corridor replaces another ceiling journey; stay grounded on the homeward leg"
+    }
+  },
+  "bindings": [
+    {
+      "id": "ground-return",
+      "type": "key",
+      "cell": [
+        28,
+        15
+      ]
+    },
+    {
+      "id": "lower-shortcut",
+      "type": "gate",
+      "cells": [
+        [
+          15,
+          11
+        ],
+        [
+          15,
+          12
+        ],
+        [
+          15,
+          13
+        ],
+        [
+          15,
+          14
+        ],
+        [
+          15,
+          15
+        ]
+      ],
+      "requiredKeys": [
+        "ground-return"
+      ]
+    }
+  ],
+  "triggers": []
+}

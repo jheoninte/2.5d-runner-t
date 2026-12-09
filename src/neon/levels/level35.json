@@ -1,0 +1,86 @@
+{
+  "id": 35,
+  "name": {
+    "en": "Stairway to Stars",
+    "ko": "별을 향한 계단",
+    "ja": "空への階段 5",
+    "zh": "天空阶梯 5",
+    "zh-TW": "天空階梯 5",
+    "id": "Menuju Langit 5",
+    "ms": "Menuju Langit 5",
+    "cs": "Vzhůru k nebi 5",
+    "de": "Himmelwärts 5",
+    "es": "Hacia el cielo 5",
+    "fr": "Vers le ciel 5",
+    "it": "Verso il cielo 5",
+    "pl": "Ku niebu 5",
+    "pt": "Rumo ao céu 5",
+    "vi": "Lên trời cao 5",
+    "tr": "Gökyüzüne 5",
+    "ru": "Ввысь 5",
+    "th": "สู่ท้องฟ้า 5",
+    "hi": "आकाश की ओर 5"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#.........................R....#",
+    "#......................#########",
+    "#..............................#",
+    "#..............K...............#",
+    "#...........#####B#............#",
+    "#..............................#",
+    "#..............................#",
+    "#..P...r.......................#",
+    "######B####....................#",
+    "#..............................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      5,
+      14
+    ],
+    [
+      15,
+      10
+    ],
+    [
+      25,
+      7
+    ],
+    [
+      7,
+      14
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [],
+  "design": {
+    "structure": "spring-summit-homecoming",
+    "chapter": 7,
+    "lesson": "master",
+    "spatialProfile": "offset-ledges",
+    "decision": "Steer two spring arcs, then reverse the journey through broad landing balconies",
+    "signature": {
+      "route": "spring-summit-homecoming",
+      "primaryMechanic": "spring",
+      "secondaryMechanics": [
+        "fleeing-exit",
+        "keys"
+      ],
+      "trick": "The summit goal flees all the way back to the starting balcony",
+      "decision": "Steer two spring arcs, then reverse the journey through broad landing balconies",
+      "retryChange": "After the goal moves, drop left in stages instead of jumping farther right"
+    }
+  },
+  "bindings": [],
+  "triggers": []
+}

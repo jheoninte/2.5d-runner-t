@@ -1,0 +1,106 @@
+{
+  "id": 42,
+  "name": {
+    "en": "Ravine Key",
+    "ko": "계곡의 열쇠",
+    "ja": "鍵の金庫 2",
+    "zh": "钥匙宝库 2",
+    "zh-TW": "鑰匙寶庫 2",
+    "id": "Brankas Kunci 2",
+    "ms": "Bilik Kebal Kunci 2",
+    "cs": "Trezor klíčů 2",
+    "de": "Der Schlüsseltresor 2",
+    "es": "La bóveda de llaves 2",
+    "fr": "Le coffre aux clés 2",
+    "it": "La cassaforte 2",
+    "pl": "Skarbiec kluczy 2",
+    "pt": "O cofre das chaves 2",
+    "vi": "Kho chìa khóa 2",
+    "tr": "Anahtar Kasası 2",
+    "ru": "Хранилище ключей 2",
+    "th": "ห้องนิรภัยกุญแจ 2",
+    "hi": "चाबी का खजाना 2"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..P...........................#",
+    "#########......................#",
+    "#..............................#",
+    "#..............................#",
+    "#.......................K......#",
+    "#.....................######...#",
+    "#..............................#",
+    "#................####..........#",
+    "#....K......................E..#",
+    "################################",
+    "#..............................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      9,
+      9
+    ],
+    [
+      5,
+      14
+    ],
+    [
+      18,
+      12
+    ],
+    [
+      24,
+      10
+    ],
+    [
+      28,
+      14
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      20,
+      12
+    ],
+    [
+      22,
+      10
+    ],
+    [
+      19,
+      12
+    ],
+    [
+      23,
+      10
+    ]
+  ],
+  "design": {
+    "structure": "ravine-under-spawn-detour",
+    "chapter": 9,
+    "lesson": "develop",
+    "spatialProfile": "wide-landings",
+    "decision": "Steer back under the starting ledge during the descent before climbing the far bank",
+    "signature": {
+      "route": "ravine-under-spawn-detour",
+      "primaryMechanic": "keys",
+      "secondaryMechanics": [
+        "vertical-route"
+      ],
+      "trick": "The first key waits below the starting balcony rather than ahead",
+      "decision": "Steer back under the starting ledge during the descent before climbing the far bank",
+      "retryChange": "Use the broad basin floor to retrieve the missed near key before the far climb"
+    }
+  },
+  "bindings": [],
+  "triggers": []
+}

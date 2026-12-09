@@ -1,0 +1,94 @@
+{
+  "id": 38,
+  "name": {
+    "en": "Downward Shortcut",
+    "ko": "아래로 가는 지름길",
+    "ja": "ポータル交差点 3",
+    "zh": "传送交叉口 3",
+    "zh-TW": "傳送交叉口 3",
+    "id": "Simpang Portal 3",
+    "ms": "Simpang Portal 3",
+    "cs": "Křižovatka portálů 3",
+    "de": "Portalkreuzung 3",
+    "es": "Cruce de portales 3",
+    "fr": "Carrefour des portails 3",
+    "it": "Incrocio di portali 3",
+    "pl": "Skrzyżowanie portali 3",
+    "pt": "Encruzilhada de portais 3",
+    "vi": "Giao lộ dịch chuyển 3",
+    "tr": "Portal Kavşağı 3",
+    "ru": "Перекрёсток порталов 3",
+    "th": "ทางแยกประตูมิติ 3",
+    "hi": "पोर्टल चौराहा 3"
+  },
+  "rows": [
+    "################################",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#..P............#......b.......#",
+    "#########.......#...#######NN..#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#..E...2.....a..#...1.......K..#",
+    "###############.#.##############",
+    "#...............#..............#",
+    "#...............#..............#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      12,
+      14
+    ],
+    [
+      23,
+      5
+    ],
+    [
+      28,
+      14
+    ],
+    [
+      21,
+      14
+    ],
+    [
+      7,
+      14
+    ],
+    [
+      3,
+      14
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [],
+  "design": {
+    "structure": "two-pair-downward-shortcut",
+    "chapter": 8,
+    "lesson": "twist",
+    "spatialProfile": "offset-ledges",
+    "decision": "Follow the objective downward, then use the lower portal pair to return home",
+    "signature": {
+      "route": "two-pair-downward-shortcut",
+      "primaryMechanic": "portal",
+      "secondaryMechanics": [
+        "ghost-floor",
+        "keys"
+      ],
+      "trick": "The apparent upper extension drops onto the key and a different portal pair closes the loop",
+      "decision": "Follow the objective downward, then use the lower portal pair to return home",
+      "retryChange": "Do not try to climb back to the high arrival; read the lower return portal"
+    }
+  },
+  "bindings": [],
+  "triggers": []
+}

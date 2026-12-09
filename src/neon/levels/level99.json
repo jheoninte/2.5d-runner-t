@@ -1,0 +1,220 @@
+{
+  "id": 99,
+  "name": {
+    "en": "Folded Space",
+    "ko": "공간을 접어",
+    "ja": "トリックスターの王冠 4",
+    "zh": "捣蛋鬼王冠 4",
+    "zh-TW": "搗蛋鬼王冠 4",
+    "id": "Mahkota Penipu 4",
+    "ms": "Mahkota Penipu 4",
+    "cs": "Koruna šibala 4",
+    "de": "Krone des Tricksters 4",
+    "es": "Corona del bromista 4",
+    "fr": "Couronne du farceur 4",
+    "it": "Corona del burlone 4",
+    "pl": "Korona oszusta 4",
+    "pt": "Coroa do trapaceiro 4",
+    "vi": "Vương miện tinh quái 4",
+    "tr": "Düzenbazın Tacı 4",
+    "ru": "Корона трикстера 4",
+    "th": "มงกุฎจอมป่วน 4",
+    "hi": "चालबाज़ का ताज 4"
+  },
+  "rows": [
+    "################################",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#..E.2.....K....#..............#",
+    "######FFFF#####.#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#.........K.Ga..#........K.G.1.#",
+    "#.......#######.#.......########",
+    "#....P..........#..b...........#",
+    "###############.#.##############",
+    "#...............#..............#",
+    "#...............#..............#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      10,
+      12
+    ],
+    [
+      13,
+      12
+    ],
+    [
+      25,
+      12
+    ],
+    [
+      29,
+      12
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      11,
+      6
+    ],
+    [
+      10,
+      6
+    ],
+    [
+      3,
+      6
+    ]
+  ],
+  "tombs": 1,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      10,
+      14
+    ],
+    [
+      12,
+      14
+    ],
+    [
+      13,
+      14
+    ],
+    [
+      25,
+      14
+    ],
+    [
+      27,
+      14
+    ],
+    [
+      29,
+      14
+    ]
+  ],
+  "design": {
+    "structure": "three-key-roof-gap-return-or-portal-recovery",
+    "chapter": 20,
+    "lesson": "combine",
+    "spatialProfile": "return-spur",
+    "decision": "Turn on the eastern stone bank and jump the warned roof seam; a missed jump can recover through the lower portal circuit",
+    "signature": {
+      "route": "three-key-roof-gap-return-or-portal-recovery",
+      "primaryMechanic": "portal",
+      "secondaryMechanics": [
+        "keys",
+        "gates",
+        "crumble"
+      ],
+      "trick": "The third key cracks the roof between the player and the now-visible high home exit",
+      "decision": "Turn on the eastern stone bank and jump the warned roof seam; a missed jump can recover through the lower portal circuit",
+      "retryChange": "A lower fall is recoverable through the two-room portal circuit even after the entire roof seam is gone"
+    }
+  },
+  "bindings": [
+    {
+      "id": "near",
+      "type": "key",
+      "cell": [
+        10,
+        12
+      ]
+    },
+    {
+      "id": "far",
+      "type": "key",
+      "cell": [
+        25,
+        12
+      ]
+    },
+    {
+      "id": "roof",
+      "type": "key",
+      "cell": [
+        11,
+        6
+      ]
+    },
+    {
+      "id": "first-lock",
+      "type": "gate",
+      "cells": [
+        [
+          12,
+          12
+        ]
+      ],
+      "requiredKeys": [
+        "near"
+      ]
+    },
+    {
+      "id": "second-lock",
+      "type": "gate",
+      "cells": [
+        [
+          27,
+          12
+        ]
+      ],
+      "requiredKeys": [
+        "far"
+      ]
+    },
+    {
+      "id": "roof-middle",
+      "type": "crumble",
+      "cells": [
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          7
+        ]
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "roof-release",
+      "condition": {
+        "event": "collectKey",
+        "key": "roof"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "startCrumble",
+          "target": "roof-middle",
+          "delayTicks": 12
+        }
+      ]
+    }
+  ]
+}

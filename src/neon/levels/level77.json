@@ -1,0 +1,164 @@
+{
+  "id": 77,
+  "name": {
+    "en": "Inverted Vault",
+    "ko": "거꾸로 된 금고",
+    "ja": "重力の庭 2",
+    "zh": "重力花园 2",
+    "zh-TW": "重力花園 2",
+    "id": "Taman Gravitasi 2",
+    "ms": "Taman Graviti 2",
+    "cs": "Zahrada gravitace 2",
+    "de": "Schwerkraftgarten 2",
+    "es": "Jardín de gravedad 2",
+    "fr": "Jardin de gravité 2",
+    "it": "Giardino gravitazionale 2",
+    "pl": "Ogród grawitacji 2",
+    "pt": "Jardim da gravidade 2",
+    "vi": "Vườn trọng lực 2",
+    "tr": "Yerçekimi Bahçesi 2",
+    "ru": "Сад гравитации 2",
+    "th": "สวนแรงโน้มถ่วง 2",
+    "hi": "गुरुत्व का बगीचा 2"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#......##################......#",
+    "#.........K.....L...K..........#",
+    "#...............L..............#",
+    "#...............L..............#",
+    "#...............L..............#",
+    "#..............#L..............#",
+    "#..............#L..............#",
+    "#..............#...............#",
+    "#..............#...............#",
+    "#.P............#.........^..E..#",
+    "################################",
+    "#..............................#"
+  ],
+  "zones": [
+    {
+      "type": "g",
+      "c0": 8,
+      "r0": 6,
+      "r1": 16,
+      "c1": 22
+    }
+  ],
+  "route": [
+    [
+      6,
+      15
+    ],
+    [
+      10,
+      7
+    ],
+    [
+      14,
+      7
+    ],
+    [
+      20,
+      7
+    ],
+    [
+      24,
+      13
+    ],
+    [
+      28,
+      15
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      16,
+      7
+    ],
+    [
+      16,
+      8
+    ],
+    [
+      16,
+      9
+    ],
+    [
+      16,
+      10
+    ],
+    [
+      16,
+      11
+    ],
+    [
+      16,
+      12
+    ]
+  ],
+  "design": {
+    "structure": "gravity-vault-ceiling-observation-clock",
+    "chapter": 16,
+    "lesson": "develop",
+    "spatialProfile": "split-level",
+    "decision": "Settle on the near ceiling bank, read the column, then cross to the far ceiling key before choosing the descent",
+    "signature": {
+      "route": "gravity-vault-ceiling-observation-clock",
+      "primaryMechanic": "gravity",
+      "secondaryMechanics": [
+        "laser",
+        "keys",
+        "spikes"
+      ],
+      "trick": "A tall column divides the inverted vault, so a higher jump cannot replace observing its phase",
+      "decision": "Settle on the near ceiling bank, read the column, then cross to the far ceiling key before choosing the descent",
+      "retryChange": "Wait while attached to the permanent ceiling instead of committing to the column during the first upward flight"
+    }
+  },
+  "bindings": [],
+  "triggers": [],
+  "lasers": [
+    {
+      "id": "inverted-vault-clock",
+      "cells": [
+        [
+          16,
+          7
+        ],
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          9
+        ],
+        [
+          16,
+          10
+        ],
+        [
+          16,
+          11
+        ],
+        [
+          16,
+          12
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 120,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 100,
+      "initiallyEnabled": true
+    }
+  ]
+}

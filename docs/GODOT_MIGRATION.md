@@ -1,0 +1,11 @@
+# Godot premium edition
+
+Owner authorized Godot migration on 2026-12-09. Commercial model: approximately KRW 30,000 paid app; no advertising, rewarded ads, purchases, currencies, shop, receipts or commercial SDKs. Price is a product target, not a verified quality rating.
+
+Keep the original 150 stage definitions, deterministic 60Hz rules, 1280x720 board and lower 132px touch deck, original 5x4 paginated selection, HUD locations and pause/retry/clear flows. User-selected robot/cape and stone ruin references remain the art targets. Keep the TypeScript version as a runnable behavioral reference during migration; do not modify the original sibling project.
+
+Native architecture: root `project.godot`; Godot runtime/UI/art under `godot/`; rule port under `src/core/godot/`. Data tool exports the validated original Level/compiled overlay data, all localized names/hints, tomb caps and routes. GDScript owns deterministic simulation; CharacterBody3D physics must not replace the source movement. Renderer reads World, fixed simulation and visual animation clocks remain separate. Pixel-preserving orthographic camera uses a sheared basis to reveal depth without moving the z=0 grid.
+
+Acceptance for migration: all 150 definitions exported intact; source/Godot tick and event parity across adversarial input cases and original clean witness; menu pagination/locks, save isolation, movement/jump, pause, retry/remnants and clear in native runtime; real render capture, sound/input and no parse/shader errors. Art acceptance requires native frame inspection; portable release also needs real iPhone/controller profiling, final asset rights and executable/package testing. Windows validation does not establish iOS readiness.
+
+Art direction: rounded ivory/gold robot with readable black visor and expressive cyan eyes; yellow fabric with motion overlap; layered blue slate ruins and monumental ring machinery; warm pale walkable stone, teal crystals and mint portal, restrained violet secondary energy. Prioritize material depth, coherent focal lighting, silhouette and visual hierarchy over adding screen-wide bloom. Original UI layout is preserved, with native scalable controls. Production assets remain subject to owner approval.

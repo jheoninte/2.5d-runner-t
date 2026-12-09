@@ -1,0 +1,259 @@
+{
+  "id": 48,
+  "name": {
+    "en": "One Beat Later",
+    "ko": "한 박자 쉬고",
+    "ja": "レーザーのリズム 3",
+    "zh": "激光节奏 3",
+    "zh-TW": "雷射節奏 3",
+    "id": "Irama Laser 3",
+    "ms": "Irama Laser 3",
+    "cs": "Laserový rytmus 3",
+    "de": "Lasertakt 3",
+    "es": "Ritmo láser 3",
+    "fr": "Rythme laser 3",
+    "it": "Ritmo laser 3",
+    "pl": "Laserowy rytm 3",
+    "pt": "Ritmo laser 3",
+    "vi": "Nhịp laser 3",
+    "tr": "Lazer Ritmi 3",
+    "ru": "Лазерный ритм 3",
+    "th": "จังหวะเลเซอร์ 3",
+    "hi": "लेज़र की लय 3"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#............L........L........#",
+    "#............L........L........#",
+    "#............L........L........#",
+    "#............L........L........#",
+    "#.EG..P......L........L.....K..#",
+    "#################FF#############",
+    "#..............................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      12,
+      14
+    ],
+    [
+      15,
+      14
+    ],
+    [
+      21,
+      14
+    ],
+    [
+      24,
+      14
+    ],
+    [
+      28,
+      14
+    ],
+    [
+      24,
+      14
+    ],
+    [
+      20,
+      14
+    ],
+    [
+      16,
+      14
+    ],
+    [
+      14,
+      14
+    ],
+    [
+      11,
+      14
+    ],
+    [
+      2,
+      14
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      13,
+      10
+    ],
+    [
+      22,
+      10
+    ],
+    [
+      13,
+      11
+    ],
+    [
+      22,
+      11
+    ],
+    [
+      13,
+      12
+    ],
+    [
+      22,
+      12
+    ],
+    [
+      13,
+      13
+    ],
+    [
+      22,
+      13
+    ],
+    [
+      13,
+      14
+    ],
+    [
+      22,
+      14
+    ]
+  ],
+  "design": {
+    "structure": "opposed-clocks-split-refuge",
+    "chapter": 10,
+    "lesson": "twist",
+    "spatialProfile": "wide-landings",
+    "decision": "Separate the far beam, seam jump and near beam instead of treating the middle as one safe corridor",
+    "signature": {
+      "route": "opposed-clocks-split-refuge",
+      "primaryMechanic": "laser",
+      "secondaryMechanics": [
+        "keys",
+        "triggered-crumble"
+      ],
+      "trick": "The central refuge splits into two permanent observation banks after the far pickup",
+      "decision": "Separate the far beam, seam jump and near beam instead of treating the middle as one safe corridor",
+      "retryChange": "Stop on either surviving bank and choose the next clock after landing"
+    }
+  },
+  "bindings": [
+    {
+      "id": "airlock-key",
+      "type": "key",
+      "cell": [
+        28,
+        14
+      ]
+    },
+    {
+      "id": "airlock-seam",
+      "type": "crumble",
+      "cells": [
+        [
+          17,
+          15
+        ],
+        [
+          18,
+          15
+        ]
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "airlock-seam-opens",
+      "condition": {
+        "event": "collectKey",
+        "key": "airlock-key"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "startCrumble",
+          "target": "airlock-seam",
+          "delayTicks": 36
+        }
+      ]
+    }
+  ],
+  "lasers": [
+    {
+      "id": "near",
+      "cells": [
+        [
+          13,
+          10
+        ],
+        [
+          13,
+          11
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          13,
+          14
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 90,
+      "warningTicks": 20,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "far",
+      "cells": [
+        [
+          22,
+          10
+        ],
+        [
+          22,
+          11
+        ],
+        [
+          22,
+          12
+        ],
+        [
+          22,
+          13
+        ],
+        [
+          22,
+          14
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 90,
+      "warningTicks": 20,
+      "phaseOffsetTicks": 90,
+      "initiallyEnabled": true
+    }
+  ]
+}

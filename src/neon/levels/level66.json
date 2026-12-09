@@ -1,0 +1,155 @@
+{
+  "id": 66,
+  "name": {
+    "en": "Leap over Light",
+    "ko": "빛을 넘는 도약",
+    "ja": "ネオン飛行 1",
+    "zh": "霓虹飞行 1",
+    "zh-TW": "霓虹飛行 1",
+    "id": "Terbang Neon 1",
+    "ms": "Penerbangan Neon 1",
+    "cs": "Neonový let 1",
+    "de": "Neonflug 1",
+    "es": "Vuelo neón 1",
+    "fr": "Vol néon 1",
+    "it": "Volo al neon 1",
+    "pl": "Neonowy lot 1",
+    "pt": "Voo neon 1",
+    "vi": "Chuyến bay neon 1",
+    "tr": "Neon Uçuş 1",
+    "ru": "Неоновый полёт 1",
+    "th": "บินนีออน 1",
+    "hi": "नियॉन उड़ान 1"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#.........L....................#",
+    "#.........L....................#",
+    "#.........L...K...........E....#",
+    "#.........L#######...###########",
+    "#.........L....................#",
+    "#.........L....................#",
+    "#..P......L....................#",
+    "#######B###....................#",
+    "#..............................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      6,
+      14
+    ],
+    [
+      14,
+      10
+    ],
+    [
+      17,
+      10
+    ],
+    [
+      26,
+      10
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      10,
+      8
+    ],
+    [
+      10,
+      9
+    ],
+    [
+      10,
+      10
+    ],
+    [
+      10,
+      11
+    ],
+    [
+      10,
+      12
+    ],
+    [
+      10,
+      13
+    ],
+    [
+      10,
+      14
+    ]
+  ],
+  "design": {
+    "structure": "timed-spring-viaduct",
+    "chapter": 14,
+    "lesson": "introduce",
+    "spatialProfile": "split-level",
+    "decision": "Read the column from the permanent spring approach, then steer onto the wide key balcony",
+    "signature": {
+      "route": "timed-spring-viaduct",
+      "primaryMechanic": "spring",
+      "secondaryMechanics": [
+        "laser",
+        "keys"
+      ],
+      "trick": "The tall column cannot be avoided by jumping higher; the launch needs a clear flight interval",
+      "decision": "Read the column from the permanent spring approach, then steer onto the wide key balcony",
+      "retryChange": "Wait before contacting the spring instead of trying to brake inside the beam"
+    }
+  },
+  "bindings": [],
+  "triggers": [],
+  "lasers": [
+    {
+      "id": "launch-window",
+      "cells": [
+        [
+          10,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          10,
+          14
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 120,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 90,
+      "initiallyEnabled": true
+    }
+  ]
+}

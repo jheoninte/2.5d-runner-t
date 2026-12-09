@@ -1,0 +1,185 @@
+{
+  "id": 33,
+  "name": {
+    "en": "Second Climb",
+    "ko": "두 번째 등반",
+    "ja": "空への階段 3",
+    "zh": "天空阶梯 3",
+    "zh-TW": "天空階梯 3",
+    "id": "Menuju Langit 3",
+    "ms": "Menuju Langit 3",
+    "cs": "Vzhůru k nebi 3",
+    "de": "Himmelwärts 3",
+    "es": "Hacia el cielo 3",
+    "fr": "Vers le ciel 3",
+    "it": "Verso il cielo 3",
+    "pl": "Ku niebu 3",
+    "pt": "Rumo ao céu 3",
+    "vi": "Lên trời cao 3",
+    "tr": "Gökyüzüne 3",
+    "ru": "Ввысь 3",
+    "th": "สู่ท้องฟ้า 3",
+    "hi": "आकाश की ओर 3"
+  },
+  "rows": [
+    "################################",
+    "#..............G...............#",
+    "#..............G...............#",
+    "#..............G...............#",
+    "#..............G...............#",
+    "#..............G...............#",
+    "#..............G...............#",
+    "#..............G...............#",
+    "#..............G...............#",
+    "#..............G...............#",
+    "#..........K...G...............#",
+    "#........#####.G...............#",
+    "#..............G...............#",
+    "#...####.......G...............#",
+    "#.EP...........G.........K.....#",
+    "################################",
+    "#..............................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      5,
+      12
+    ],
+    [
+      11,
+      10
+    ],
+    [
+      25,
+      14
+    ],
+    [
+      2,
+      14
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      7,
+      12
+    ],
+    [
+      9,
+      10
+    ],
+    [
+      6,
+      12
+    ],
+    [
+      10,
+      10
+    ]
+  ],
+  "design": {
+    "structure": "two-key-stair-underpass",
+    "chapter": 7,
+    "lesson": "twist",
+    "spatialProfile": "offset-ledges",
+    "decision": "Visit the raised key first and return beneath the stairs after retrieving the far key",
+    "signature": {
+      "route": "two-key-stair-underpass",
+      "primaryMechanic": "keys",
+      "secondaryMechanics": [
+        "gates",
+        "vertical-route"
+      ],
+      "trick": "The first key opens the divider but the home exit still needs the second",
+      "decision": "Visit the raised key first and return beneath the stairs after retrieving the far key",
+      "retryChange": "Resolve the visible gate dependency before running toward the far side"
+    }
+  },
+  "bindings": [
+    {
+      "id": "balcony-key",
+      "type": "key",
+      "cell": [
+        11,
+        10
+      ]
+    },
+    {
+      "id": "far-key",
+      "type": "key",
+      "cell": [
+        25,
+        14
+      ]
+    },
+    {
+      "id": "room-gate",
+      "type": "gate",
+      "cells": [
+        [
+          15,
+          1
+        ],
+        [
+          15,
+          2
+        ],
+        [
+          15,
+          3
+        ],
+        [
+          15,
+          4
+        ],
+        [
+          15,
+          5
+        ],
+        [
+          15,
+          6
+        ],
+        [
+          15,
+          7
+        ],
+        [
+          15,
+          8
+        ],
+        [
+          15,
+          9
+        ],
+        [
+          15,
+          10
+        ],
+        [
+          15,
+          11
+        ],
+        [
+          15,
+          12
+        ],
+        [
+          15,
+          13
+        ],
+        [
+          15,
+          14
+        ]
+      ],
+      "requiredKeys": [
+        "balcony-key"
+      ]
+    }
+  ],
+  "triggers": []
+}

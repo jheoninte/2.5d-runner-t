@@ -1,0 +1,209 @@
+{
+  "id": 87,
+  "name": {
+    "en": "The Real Ridge",
+    "ko": "진짜 능선",
+    "ja": "偽りの地平線 2",
+    "zh": "虚假地平线 2",
+    "zh-TW": "虛假地平線 2",
+    "id": "Cakrawala Palsu 2",
+    "ms": "Ufuk Palsu 2",
+    "cs": "Falešné obzory 2",
+    "de": "Falsche Horizonte 2",
+    "es": "Falsos horizontes 2",
+    "fr": "Faux horizons 2",
+    "it": "Falsi orizzonti 2",
+    "pl": "Fałszywe horyzonty 2",
+    "pt": "Falsos horizontes 2",
+    "vi": "Chân trời giả 2",
+    "tr": "Sahte Ufuklar 2",
+    "ru": "Ложные горизонты 2",
+    "th": "ขอบฟ้าลวง 2",
+    "hi": "झूठे क्षितिज 2"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#.......................L......#",
+    "#...................K...L......#",
+    "#...............##HHHHH##......#",
+    "#.........K....................#",
+    "#.......#####..................#",
+    "#..P........................E..#",
+    "########NNNNNNNNNNNNNNNNN#######",
+    "#..............................#",
+    "#.......#######B#########......#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      10,
+      12
+    ],
+    [
+      17,
+      10
+    ],
+    [
+      20,
+      10
+    ],
+    [
+      28,
+      14
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      24,
+      9
+    ],
+    [
+      24,
+      10
+    ],
+    [
+      12,
+      12
+    ],
+    [
+      16,
+      10
+    ],
+    [
+      11,
+      12
+    ],
+    [
+      17,
+      10
+    ],
+    [
+      10,
+      14
+    ]
+  ],
+  "design": {
+    "structure": "true-high-ridge-false-low-line",
+    "chapter": 18,
+    "lesson": "develop",
+    "spatialProfile": "return-spur",
+    "decision": "Use the genuine ridge, then choose an observed departure or a high jump before the low finish",
+    "signature": {
+      "route": "true-high-ridge-false-low-line",
+      "primaryMechanic": "ghost-floor",
+      "secondaryMechanics": [
+        "hidden-block",
+        "spring",
+        "keys",
+        "laser"
+      ],
+      "trick": "The first key reveals the true ridge and also wakes the far departure clock",
+      "decision": "Use the genuine ridge, then choose an observed departure or a high jump before the low finish",
+      "retryChange": "If the low line drops away, steer the catch spring back toward the near step"
+    }
+  },
+  "bindings": [
+    {
+      "id": "near",
+      "type": "key",
+      "cell": [
+        10,
+        12
+      ]
+    },
+    {
+      "id": "true-ridge",
+      "type": "hiddenBlock",
+      "cells": [
+        [
+          18,
+          11
+        ],
+        [
+          19,
+          11
+        ],
+        [
+          20,
+          11
+        ],
+        [
+          21,
+          11
+        ],
+        [
+          22,
+          11
+        ]
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "show-ridge",
+      "condition": {
+        "event": "collectKey",
+        "key": "near"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "reveal",
+          "target": "true-ridge",
+          "delayTicks": 1
+        }
+      ]
+    },
+    {
+      "id": "confirm-ridge-clock",
+      "condition": {
+        "event": "collectKey",
+        "key": "near"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "setLaserEnabled",
+          "target": "ridge-descent",
+          "enabled": true,
+          "delayTicks": 1
+        }
+      ]
+    }
+  ],
+  "lasers": [
+    {
+      "id": "ridge-descent",
+      "cells": [
+        [
+          24,
+          9
+        ],
+        [
+          24,
+          10
+        ]
+      ],
+      "periodTicks": 160,
+      "safeTicks": 100,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": false
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "id": 27,
+  "name": {
+    "en": "Against the Belt",
+    "ko": "역류를 거슬러",
+    "ja": "逆流 2",
+    "zh": "交错流向 2",
+    "zh-TW": "交錯流向 2",
+    "id": "Arus Silang 2",
+    "ms": "Arus Bersilang 2",
+    "cs": "Protiproudy 2",
+    "de": "Gegenströmung 2",
+    "es": "Corrientes cruzadas 2",
+    "fr": "Contre-courants 2",
+    "it": "Controcorrente 2",
+    "pl": "Przeciwprądy 2",
+    "pt": "Correntes cruzadas 2",
+    "vi": "Dòng chảy ngược 2",
+    "tr": "Ters Akıntılar 2",
+    "ru": "Встречные потоки 2",
+    "th": "กระแสสวนทาง 2",
+    "hi": "उलटी धाराएँ 2"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#.........................X....#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#.......................E...K..#",
+    "#.....................##########",
+    "#.............P................#",
+    "#.........<<<<<<<<<##..........#",
+    "#...K..........................#",
+    "#########......................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      11,
+      13
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      7,
+      15
+    ],
+    [
+      12,
+      13
+    ],
+    [
+      19,
+      13
+    ],
+    [
+      25,
+      11
+    ],
+    [
+      28,
+      11
+    ],
+    [
+      24,
+      11
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      8,
+      15
+    ],
+    [
+      10,
+      13
+    ],
+    [
+      7,
+      15
+    ],
+    [
+      11,
+      13
+    ],
+    [
+      20,
+      13
+    ],
+    [
+      22,
+      11
+    ],
+    [
+      19,
+      13
+    ],
+    [
+      23,
+      11
+    ]
+  ],
+  "design": {
+    "structure": "counterflow-start-backtrack-then-ascent",
+    "chapter": 6,
+    "lesson": "develop",
+    "spatialProfile": "wide-landings",
+    "decision": "Take the low west branch first, run against the current, then launch from the permanent eastern corner",
+    "signature": {
+      "route": "counterflow-start-backtrack-then-ascent",
+      "primaryMechanic": "belt",
+      "secondaryMechanics": [
+        "keys",
+        "vertical-route"
+      ],
+      "trick": "The first objective is down and behind the conveyor spawn rather than toward the visible high exit",
+      "decision": "Take the low west branch first, run against the current, then launch from the permanent eastern corner",
+      "retryChange": "The two-cell stone takeoff prevents the belt from deciding the final uphill jump"
+    }
+  },
+  "bindings": [],
+  "triggers": []
+}

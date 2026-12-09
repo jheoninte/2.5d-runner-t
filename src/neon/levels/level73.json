@@ -1,0 +1,158 @@
+{
+  "id": 73,
+  "name": {
+    "en": "Escape Skyward",
+    "ko": "하늘로 도망",
+    "ja": "逃げる線路 3",
+    "zh": "逃跑轨道 3",
+    "zh-TW": "逃跑軌道 3",
+    "id": "Rel Pelarian 3",
+    "ms": "Landasan Lari 3",
+    "cs": "Prchající koleje 3",
+    "de": "Flüchtende Gleise 3",
+    "es": "Raíles en fuga 3",
+    "fr": "Rails en fuite 3",
+    "it": "Binari in fuga 3",
+    "pl": "Uciekające tory 3",
+    "pt": "Trilhos em fuga 3",
+    "vi": "Đường ray bỏ chạy 3",
+    "tr": "Kaçan Raylar 3",
+    "ru": "Бегущие рельсы 3",
+    "th": "รางหลบหนี 3",
+    "hi": "भागती पटरियाँ 3"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#.............uK.....R......Kr.#",
+    "#............<<<<...>>>...######",
+    "#..............................#",
+    "#..............................#",
+    "#......>BB.....................#",
+    "#..............................#",
+    "#..P...........................#",
+    "####BB##.......................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      7,
+      12
+    ],
+    [
+      15,
+      9
+    ],
+    [
+      21,
+      9
+    ],
+    [
+      28,
+      9
+    ],
+    [
+      14,
+      9
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      7,
+      15
+    ]
+  ],
+  "design": {
+    "structure": "spring-summit-door-double-back",
+    "chapter": 15,
+    "lesson": "twist",
+    "spatialProfile": "split-level",
+    "decision": "Land for the first key, follow the far stop, then brake and cross back to the middle door",
+    "signature": {
+      "route": "spring-summit-door-double-back",
+      "primaryMechanic": "fleeing-exit",
+      "secondaryMechanics": [
+        "spring",
+        "belt",
+        "keys"
+      ],
+      "trick": "The summit door escapes east before returning across the high ledges as their arrows turn west",
+      "decision": "Land for the first key, follow the far stop, then brake and cross back to the middle door",
+      "retryChange": "Use the far stone bank to release the spring-flight input before the westward return"
+    }
+  },
+  "bindings": [
+    {
+      "id": "far-summit",
+      "type": "key",
+      "cell": [
+        28,
+        9
+      ]
+    },
+    {
+      "id": "home-current",
+      "type": "belt",
+      "cells": [
+        [
+          13,
+          10
+        ],
+        [
+          14,
+          10
+        ],
+        [
+          15,
+          10
+        ],
+        [
+          16,
+          10
+        ],
+        [
+          20,
+          10
+        ],
+        [
+          21,
+          10
+        ],
+        [
+          22,
+          10
+        ]
+      ]
+    }
+  ],
+  "triggers": [
+    {
+      "id": "far-turn",
+      "condition": {
+        "event": "collectKey",
+        "key": "far-summit"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "setBeltDirection",
+          "target": "home-current",
+          "direction": -1,
+          "delayTicks": 1
+        }
+      ]
+    }
+  ]
+}

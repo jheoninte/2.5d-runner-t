@@ -1,0 +1,175 @@
+{
+  "id": 54,
+  "name": {
+    "en": "Brief Refuge",
+    "ko": "잠깐의 안식",
+    "ja": "崩れる足跡 4",
+    "zh": "崩塌足迹 4",
+    "zh-TW": "崩塌足跡 4",
+    "id": "Langkah Runtuh 4",
+    "ms": "Jejak Runtuh 4",
+    "cs": "Křehké kroky 4",
+    "de": "Brüchige Schritte 4",
+    "es": "Pasos que caen 4",
+    "fr": "Pas fragiles 4",
+    "it": "Passi fragili 4",
+    "pl": "Kruche kroki 4",
+    "pt": "Passos frágeis 4",
+    "vi": "Bước chân sụp đổ 4",
+    "tr": "Çöken Adımlar 4",
+    "ru": "Хрупкие шаги 4",
+    "th": "รอยเท้าถล่ม 4",
+    "hi": "ढहते कदम 4"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#................L.............#",
+    "#................L.............#",
+    "#................L.............#",
+    "#................L.............#",
+    "#..E.P...........L..........K..#",
+    "#..####FFFFFF#######FFFFFF######",
+    "#..............................#",
+    "################################"
+  ],
+  "zones": [],
+  "route": [
+    [
+      10,
+      14
+    ],
+    [
+      15,
+      14
+    ],
+    [
+      18,
+      14
+    ],
+    [
+      23,
+      14
+    ],
+    [
+      28,
+      14
+    ],
+    [
+      22,
+      16
+    ],
+    [
+      2,
+      16
+    ],
+    [
+      4,
+      14
+    ],
+    [
+      3,
+      14
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      17,
+      10
+    ],
+    [
+      17,
+      11
+    ],
+    [
+      17,
+      12
+    ],
+    [
+      17,
+      13
+    ],
+    [
+      17,
+      14
+    ],
+    [
+      3,
+      16
+    ],
+    [
+      5,
+      16
+    ],
+    [
+      17,
+      16
+    ],
+    [
+      28,
+      16
+    ]
+  ],
+  "design": {
+    "structure": "permanent-observation-refuge",
+    "chapter": 11,
+    "lesson": "combine",
+    "spatialProfile": "offset-ledges",
+    "decision": "Cross temporary floors without pausing, wait on stone, and use the lower return after the bridge falls",
+    "signature": {
+      "route": "permanent-observation-refuge",
+      "primaryMechanic": "crumble",
+      "secondaryMechanics": [
+        "laser",
+        "keys"
+      ],
+      "trick": "Only the middle permanent island is a sensible place to wait for the beam",
+      "decision": "Cross temporary floors without pausing, wait on stone, and use the lower return after the bridge falls",
+      "retryChange": "Stop before the beam on permanent floor rather than on the cracking approach"
+    }
+  },
+  "bindings": [],
+  "triggers": [],
+  "lasers": [
+    {
+      "id": "refuge",
+      "cells": [
+        [
+          17,
+          10
+        ],
+        [
+          17,
+          11
+        ],
+        [
+          17,
+          12
+        ],
+        [
+          17,
+          13
+        ],
+        [
+          17,
+          14
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 120,
+      "warningTicks": 24,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": true
+    }
+  ]
+}

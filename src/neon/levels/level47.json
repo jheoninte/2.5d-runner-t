@@ -1,0 +1,335 @@
+{
+  "id": 47,
+  "name": {
+    "en": "Lightfall",
+    "ko": "빛의 폭포",
+    "ja": "レーザーのリズム 2",
+    "zh": "激光节奏 2",
+    "zh-TW": "雷射節奏 2",
+    "id": "Irama Laser 2",
+    "ms": "Irama Laser 2",
+    "cs": "Laserový rytmus 2",
+    "de": "Lasertakt 2",
+    "es": "Ritmo láser 2",
+    "fr": "Rythme laser 2",
+    "it": "Ritmo laser 2",
+    "pl": "Laserowy rytm 2",
+    "pt": "Ritmo laser 2",
+    "vi": "Nhịp laser 2",
+    "tr": "Lazer Ritmi 2",
+    "ru": "Лазерный ритм 2",
+    "th": "จังหวะเลเซอร์ 2",
+    "hi": "लेज़र की लय 2"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#.....L........................#",
+    "#.....L........................#",
+    "#.....L........................#",
+    "#.bP..L.K......................#",
+    "##########......L..............#",
+    "#...............L..............#",
+    "#...............L..............#",
+    "#...............L...K..........#",
+    "#.........L#####FF####.........#",
+    "#.........L....................#",
+    "#.........L....................#",
+    "#.........L....................#",
+    "#..E...S..L.................a..#",
+    "#########################B######",
+    "#..............................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      8,
+      5
+    ],
+    [
+      13,
+      9
+    ],
+    [
+      20,
+      9
+    ],
+    [
+      23,
+      14
+    ],
+    [
+      12,
+      14
+    ],
+    [
+      9,
+      14
+    ],
+    [
+      5,
+      14
+    ],
+    [
+      3,
+      14
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      6,
+      2
+    ],
+    [
+      6,
+      3
+    ],
+    [
+      6,
+      4
+    ],
+    [
+      6,
+      5
+    ],
+    [
+      16,
+      6
+    ],
+    [
+      16,
+      7
+    ],
+    [
+      16,
+      8
+    ],
+    [
+      16,
+      9
+    ],
+    [
+      10,
+      10
+    ],
+    [
+      10,
+      11
+    ],
+    [
+      10,
+      12
+    ],
+    [
+      10,
+      13
+    ],
+    [
+      10,
+      14
+    ]
+  ],
+  "design": {
+    "structure": "waterfall-danger-changes-floor",
+    "chapter": 10,
+    "lesson": "develop",
+    "spatialProfile": "wide-landings",
+    "decision": "Read the new floor after each descent; recover missed objectives through the portal or time the basin return",
+    "signature": {
+      "route": "waterfall-danger-changes-floor",
+      "primaryMechanic": "laser",
+      "secondaryMechanics": [
+        "keys",
+        "portal",
+        "triggered-crumble",
+        "hidden-spike"
+      ],
+      "trick": "Collected terraces go quiet while a lower return clock wakes and the old middle seam opens",
+      "decision": "Read the new floor after each descent; recover missed objectives through the portal or time the basin return",
+      "retryChange": "Look down before leaving a cleared terrace, and jump the revealed home teeth after the lower crossing"
+    }
+  },
+  "bindings": [
+    {
+      "id": "upper-key",
+      "type": "key",
+      "cell": [
+        8,
+        5
+      ]
+    },
+    {
+      "id": "middle-key",
+      "type": "key",
+      "cell": [
+        20,
+        9
+      ]
+    },
+    {
+      "id": "middle-seam",
+      "type": "crumble",
+      "cells": [
+        [
+          16,
+          10
+        ],
+        [
+          17,
+          10
+        ]
+      ],
+      "activation": "trigger"
+    },
+    {
+      "id": "basin-teeth",
+      "type": "hiddenSpike",
+      "cell": [
+        7,
+        14
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "upper-key-quiets-its-floor",
+      "condition": {
+        "event": "collectKey",
+        "key": "upper-key"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "setLaserEnabled",
+          "target": "upper",
+          "enabled": false,
+          "delayTicks": 1
+        }
+      ]
+    },
+    {
+      "id": "middle-key-moves-danger-down",
+      "condition": {
+        "event": "collectKey",
+        "key": "middle-key"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "setLaserEnabled",
+          "target": "lower",
+          "enabled": false,
+          "delayTicks": 1
+        },
+        {
+          "cmd": "setLaserEnabled",
+          "target": "basin-return",
+          "enabled": true,
+          "delayTicks": 18
+        },
+        {
+          "cmd": "startCrumble",
+          "target": "middle-seam",
+          "delayTicks": 36
+        },
+        {
+          "cmd": "reveal",
+          "target": "basin-teeth",
+          "delayTicks": 18
+        }
+      ]
+    }
+  ],
+  "lasers": [
+    {
+      "id": "upper",
+      "cells": [
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 20,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "lower",
+      "cells": [
+        [
+          16,
+          6
+        ],
+        [
+          16,
+          7
+        ],
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          9
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 20,
+      "phaseOffsetTicks": 90,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "basin-return",
+      "cells": [
+        [
+          10,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          10,
+          14
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 120,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": false
+    }
+  ]
+}

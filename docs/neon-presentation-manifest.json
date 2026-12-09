@@ -1,0 +1,1360 @@
+[
+  {
+    "source": "src/visuals.ts",
+    "destination": "src/neon/visuals.ts",
+    "sourceSha256": "4b332c242d8a2c9a8b887f4306d3a5443d986d9a88847599acc08b27b5e3f61d",
+    "destinationSha256": "4b332c242d8a2c9a8b887f4306d3a5443d986d9a88847599acc08b27b5e3f61d",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/cavernArt.ts",
+    "destination": "src/neon/cavernArt.ts",
+    "sourceSha256": "64c2122bfff8bbc0a580fe0d47934cdcca7b262e85efcdd95f6e8ec39d251541",
+    "destinationSha256": "64c2122bfff8bbc0a580fe0d47934cdcca7b262e85efcdd95f6e8ec39d251541",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/digitalArt.ts",
+    "destination": "src/neon/digitalArt.ts",
+    "sourceSha256": "04496ab1fa968beed64875fbb59f022de6b24596c81402612d5ae879437bd104",
+    "destinationSha256": "04496ab1fa968beed64875fbb59f022de6b24596c81402612d5ae879437bd104",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/art.ts",
+    "destination": "src/neon/art.ts",
+    "sourceSha256": "57bd5429dd31fc0edd12ed1f6ec2e3610dffc4129a74effb7e41eeb04fbb2b77",
+    "destinationSha256": "57bd5429dd31fc0edd12ed1f6ec2e3610dffc4129a74effb7e41eeb04fbb2b77",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/langs.ts",
+    "destination": "src/neon/langs.ts",
+    "sourceSha256": "906e0b432dfe2802b7b88abc618333e0e79487559da2f432e4941a539b09f0a2",
+    "destinationSha256": "906e0b432dfe2802b7b88abc618333e0e79487559da2f432e4941a539b09f0a2",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/zhTW.ts",
+    "destination": "src/neon/zhTW.ts",
+    "sourceSha256": "4b19af7d94033ebf6da8aa3451a836bd661856e6f8ee46bf061137c77106ec9c",
+    "destinationSha256": "4b19af7d94033ebf6da8aa3451a836bd661856e6f8ee46bf061137c77106ec9c",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/typography.ts",
+    "destination": "src/neon/typography.ts",
+    "sourceSha256": "da53db6f2b0ac544db4405df59479b6d35c84189e2a471cb297506099c703b84",
+    "destinationSha256": "da53db6f2b0ac544db4405df59479b6d35c84189e2a471cb297506099c703b84",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/locales/id.json",
+    "destination": "src/neon/locales/id.json",
+    "sourceSha256": "24dcbdfbaeaf3918500f30aaddc4169dd6eba8bf2ec1b2b53ab71ed04b57013a",
+    "destinationSha256": "24dcbdfbaeaf3918500f30aaddc4169dd6eba8bf2ec1b2b53ab71ed04b57013a",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/locales/th.json",
+    "destination": "src/neon/locales/th.json",
+    "sourceSha256": "a859c6a7f3df00bd1dbdc766ea1a0fc50132ad66efa6d535f45728ee2e1b979d",
+    "destinationSha256": "a859c6a7f3df00bd1dbdc766ea1a0fc50132ad66efa6d535f45728ee2e1b979d",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/locales/cs.json",
+    "destination": "src/neon/locales/cs.json",
+    "sourceSha256": "b75450143bbe3e93f6af851a2ad8e024ef01c4875628f1d8c37993b16bbea0fe",
+    "destinationSha256": "b75450143bbe3e93f6af851a2ad8e024ef01c4875628f1d8c37993b16bbea0fe",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/locales/hi.json",
+    "destination": "src/neon/locales/hi.json",
+    "sourceSha256": "ce828684a8a03c28cf8483b0ab4076ed46e9b6c0e858ce14fa62903b88773bce",
+    "destinationSha256": "ce828684a8a03c28cf8483b0ab4076ed46e9b6c0e858ce14fa62903b88773bce",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/locales/vi.json",
+    "destination": "src/neon/locales/vi.json",
+    "sourceSha256": "bc1d0c69a7b117131af0ca5af2ca83c88bc14e608b99672348ea99bf515b6586",
+    "destinationSha256": "bc1d0c69a7b117131af0ca5af2ca83c88bc14e608b99672348ea99bf515b6586",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/locales/pl.json",
+    "destination": "src/neon/locales/pl.json",
+    "sourceSha256": "39a1754fce818e6a708966615c7c8c0f562a49268b81d478b9396867e2e010bd",
+    "destinationSha256": "39a1754fce818e6a708966615c7c8c0f562a49268b81d478b9396867e2e010bd",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/locales/ms.json",
+    "destination": "src/neon/locales/ms.json",
+    "sourceSha256": "2daab6e54118cd3fb8d1e030a9d5af4f7f6962dabd9ae77e2ff19b15438349bf",
+    "destinationSha256": "2daab6e54118cd3fb8d1e030a9d5af4f7f6962dabd9ae77e2ff19b15438349bf",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/locales/extra.ts",
+    "destination": "src/neon/locales/extra.ts",
+    "sourceSha256": "43074e58a2bd5a743ee8b43775dffae39efc4dab9f478acc99df6e247c8eb069",
+    "destinationSha256": "43074e58a2bd5a743ee8b43775dffae39efc4dab9f478acc99df6e247c8eb069",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/i18n.ts",
+    "destination": "src/neon/i18n.ts",
+    "sourceSha256": "0e4138fd0000069c1b54600ca02a291aea5e02623bff19a439de0c6c8d6df169",
+    "destinationSha256": "0e4138fd0000069c1b54600ca02a291aea5e02623bff19a439de0c6c8d6df169",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/sfx-kit.ts",
+    "destination": "src/neon/sfx-kit.ts",
+    "sourceSha256": "f015be024b5823be8deb9754a77ba409f131ae57c4d4fdf0ff42578685e83e3f",
+    "destinationSha256": "f015be024b5823be8deb9754a77ba409f131ae57c4d4fdf0ff42578685e83e3f",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/audio.ts",
+    "destination": "src/neon/audio.ts",
+    "sourceSha256": "4ec82312a494e38493876d0ef5401862deb018514235e35f043809d0c18fc977",
+    "destinationSha256": "4ec82312a494e38493876d0ef5401862deb018514235e35f043809d0c18fc977",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/locales/levels.json",
+    "destination": "src/neon/locales/levels.json",
+    "sourceSha256": "815722f6d300a9f78815875320dfc44e76ba60d341d7ea1837115ac7903fca04",
+    "destinationSha256": "815722f6d300a9f78815875320dfc44e76ba60d341d7ea1837115ac7903fca04",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level21.json",
+    "destination": "src/neon/levels/level21.json",
+    "sourceSha256": "a4401f5a72b25c3211954921f5e8849b24f6df2c5fde67b9493fa0109cd1daf7",
+    "destinationSha256": "a4401f5a72b25c3211954921f5e8849b24f6df2c5fde67b9493fa0109cd1daf7",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level22.json",
+    "destination": "src/neon/levels/level22.json",
+    "sourceSha256": "0d612c2f26a24cf9c2f1a8e248080da1a4642fc47cc3828ea985a7eb1b4f50bc",
+    "destinationSha256": "0d612c2f26a24cf9c2f1a8e248080da1a4642fc47cc3828ea985a7eb1b4f50bc",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level23.json",
+    "destination": "src/neon/levels/level23.json",
+    "sourceSha256": "4ba0a67e3560d303b30073c27efa56b667e0c83e5afade7b8e2c7919ba21dd61",
+    "destinationSha256": "4ba0a67e3560d303b30073c27efa56b667e0c83e5afade7b8e2c7919ba21dd61",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level24.json",
+    "destination": "src/neon/levels/level24.json",
+    "sourceSha256": "76e45fe8ce4c5746682fcd4e43e850abe8cfe2ce16fb3b1ac08306501963f89c",
+    "destinationSha256": "76e45fe8ce4c5746682fcd4e43e850abe8cfe2ce16fb3b1ac08306501963f89c",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level25.json",
+    "destination": "src/neon/levels/level25.json",
+    "sourceSha256": "aec7c9245a816471f3a0e67406916c57173e61bf107cc3301721995c061417f0",
+    "destinationSha256": "aec7c9245a816471f3a0e67406916c57173e61bf107cc3301721995c061417f0",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level26.json",
+    "destination": "src/neon/levels/level26.json",
+    "sourceSha256": "10b096ddb57a3c2123c5abac9ebf9e8d1ffd23e0aecea99643a813fbecb2526d",
+    "destinationSha256": "10b096ddb57a3c2123c5abac9ebf9e8d1ffd23e0aecea99643a813fbecb2526d",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level27.json",
+    "destination": "src/neon/levels/level27.json",
+    "sourceSha256": "612eb10595a3a52c1f45572016ec134819988f442a02c4d09c0ae6777aa11187",
+    "destinationSha256": "612eb10595a3a52c1f45572016ec134819988f442a02c4d09c0ae6777aa11187",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level28.json",
+    "destination": "src/neon/levels/level28.json",
+    "sourceSha256": "0c94ead5b56d46cdac9600bfe790994b875e6fa37e6c606519a8d37ae3eb8664",
+    "destinationSha256": "0c94ead5b56d46cdac9600bfe790994b875e6fa37e6c606519a8d37ae3eb8664",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level29.json",
+    "destination": "src/neon/levels/level29.json",
+    "sourceSha256": "8c556b15112228c3a4570fe9c6a68eb95b5eae848b055addd4fbca0ddaff3fba",
+    "destinationSha256": "8c556b15112228c3a4570fe9c6a68eb95b5eae848b055addd4fbca0ddaff3fba",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level30.json",
+    "destination": "src/neon/levels/level30.json",
+    "sourceSha256": "c993b1b6e0aa047536ad0eba9a183df8fe76eee41a66faa2325c63ce4ea05fad",
+    "destinationSha256": "c993b1b6e0aa047536ad0eba9a183df8fe76eee41a66faa2325c63ce4ea05fad",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level31.json",
+    "destination": "src/neon/levels/level31.json",
+    "sourceSha256": "b7f8f2a83993a6a0adadb06f4e3c508064331fafd7bb3691b871c14f80e26299",
+    "destinationSha256": "b7f8f2a83993a6a0adadb06f4e3c508064331fafd7bb3691b871c14f80e26299",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level32.json",
+    "destination": "src/neon/levels/level32.json",
+    "sourceSha256": "ced3466822d1cefce256c964f3bef2a3479611ffce9fdc95bd66faa407566b27",
+    "destinationSha256": "ced3466822d1cefce256c964f3bef2a3479611ffce9fdc95bd66faa407566b27",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level33.json",
+    "destination": "src/neon/levels/level33.json",
+    "sourceSha256": "ed7c37137ae0ee4c91cc431c514231a82573378c994336a30769bd6052c67bfc",
+    "destinationSha256": "ed7c37137ae0ee4c91cc431c514231a82573378c994336a30769bd6052c67bfc",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level34.json",
+    "destination": "src/neon/levels/level34.json",
+    "sourceSha256": "1420e9d67a52d58dbdb1dee2cd00e3581700e4d4366b7130dfb6eccf1a50fd46",
+    "destinationSha256": "1420e9d67a52d58dbdb1dee2cd00e3581700e4d4366b7130dfb6eccf1a50fd46",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level35.json",
+    "destination": "src/neon/levels/level35.json",
+    "sourceSha256": "515dc568cec2063e9f2fb0add0b3504b036d3ba91880dfddbfe2d641d3f1596c",
+    "destinationSha256": "515dc568cec2063e9f2fb0add0b3504b036d3ba91880dfddbfe2d641d3f1596c",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level36.json",
+    "destination": "src/neon/levels/level36.json",
+    "sourceSha256": "dfa0d18ca2682011c22656111e645e0009dad5ed52c61c9f9175a8f7331f2dae",
+    "destinationSha256": "dfa0d18ca2682011c22656111e645e0009dad5ed52c61c9f9175a8f7331f2dae",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level37.json",
+    "destination": "src/neon/levels/level37.json",
+    "sourceSha256": "8508734df91581357b156d46728dc10634316cdb1ab5e17d1a09545ea2e836d0",
+    "destinationSha256": "8508734df91581357b156d46728dc10634316cdb1ab5e17d1a09545ea2e836d0",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level38.json",
+    "destination": "src/neon/levels/level38.json",
+    "sourceSha256": "ae789b559d1a1c807096b323b52eecc05182cbd3c2dd3d6115b092dd417606f4",
+    "destinationSha256": "ae789b559d1a1c807096b323b52eecc05182cbd3c2dd3d6115b092dd417606f4",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level39.json",
+    "destination": "src/neon/levels/level39.json",
+    "sourceSha256": "a899e4ce331fb733c52325f9167677a05f24fde29aaf45ccdd3a13b7ae0cd783",
+    "destinationSha256": "a899e4ce331fb733c52325f9167677a05f24fde29aaf45ccdd3a13b7ae0cd783",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level40.json",
+    "destination": "src/neon/levels/level40.json",
+    "sourceSha256": "5b1e0161b7a5b3aeae166ac8bf8fbdce99501da353d08eba58737a00e2786bb1",
+    "destinationSha256": "5b1e0161b7a5b3aeae166ac8bf8fbdce99501da353d08eba58737a00e2786bb1",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level41.json",
+    "destination": "src/neon/levels/level41.json",
+    "sourceSha256": "3847cce2d70e70fb9393899d4df82c0fa11cb7d61566d4b57d8fc7b42e79e259",
+    "destinationSha256": "3847cce2d70e70fb9393899d4df82c0fa11cb7d61566d4b57d8fc7b42e79e259",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level42.json",
+    "destination": "src/neon/levels/level42.json",
+    "sourceSha256": "7809cf8f5b0849c56c3c7d6e06da97d2d888746f48001a2ac8374b677a73f0d9",
+    "destinationSha256": "7809cf8f5b0849c56c3c7d6e06da97d2d888746f48001a2ac8374b677a73f0d9",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level43.json",
+    "destination": "src/neon/levels/level43.json",
+    "sourceSha256": "544591845c4696395a113561a09a19245dc345efae73b5a1d4f605e6e9efdff4",
+    "destinationSha256": "544591845c4696395a113561a09a19245dc345efae73b5a1d4f605e6e9efdff4",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level44.json",
+    "destination": "src/neon/levels/level44.json",
+    "sourceSha256": "cd1d1d74d4e6ef2936f349f46259182a07c3da45ab67e9df177f92c7d7a79b6f",
+    "destinationSha256": "cd1d1d74d4e6ef2936f349f46259182a07c3da45ab67e9df177f92c7d7a79b6f",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level45.json",
+    "destination": "src/neon/levels/level45.json",
+    "sourceSha256": "6188f8a6cc2cd63af36768803f9daac3541df040970e5591fd1f2b4b1b7b21b7",
+    "destinationSha256": "6188f8a6cc2cd63af36768803f9daac3541df040970e5591fd1f2b4b1b7b21b7",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level46.json",
+    "destination": "src/neon/levels/level46.json",
+    "sourceSha256": "46b09d5cf4a4c6f23e09f00ac26f7e839b41730e39f994ab0c44f8bd40abaae8",
+    "destinationSha256": "46b09d5cf4a4c6f23e09f00ac26f7e839b41730e39f994ab0c44f8bd40abaae8",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level47.json",
+    "destination": "src/neon/levels/level47.json",
+    "sourceSha256": "1fefb3d28e846330453712a087b2e8492b15b325ebf9dadf50c235d6eaed24cb",
+    "destinationSha256": "1fefb3d28e846330453712a087b2e8492b15b325ebf9dadf50c235d6eaed24cb",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level48.json",
+    "destination": "src/neon/levels/level48.json",
+    "sourceSha256": "6af2ce1f1b028f7b13ef46f3e642fb62bbf4989c403e000e9b0513f0c2e94fd5",
+    "destinationSha256": "6af2ce1f1b028f7b13ef46f3e642fb62bbf4989c403e000e9b0513f0c2e94fd5",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level49.json",
+    "destination": "src/neon/levels/level49.json",
+    "sourceSha256": "78954fc658da2822100351556d4bf8ca8a6010ba4e6e29f14799876f20b68f0d",
+    "destinationSha256": "78954fc658da2822100351556d4bf8ca8a6010ba4e6e29f14799876f20b68f0d",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level50.json",
+    "destination": "src/neon/levels/level50.json",
+    "sourceSha256": "5186b3e62de33633639304db0b5bb698ca1a698cf4749ec418879f8c30ca520f",
+    "destinationSha256": "5186b3e62de33633639304db0b5bb698ca1a698cf4749ec418879f8c30ca520f",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level51.json",
+    "destination": "src/neon/levels/level51.json",
+    "sourceSha256": "88e5edc4ac3fc629aabb82adb002199ab59046c40b6e58a4476a6ce7f75d8ce9",
+    "destinationSha256": "88e5edc4ac3fc629aabb82adb002199ab59046c40b6e58a4476a6ce7f75d8ce9",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level52.json",
+    "destination": "src/neon/levels/level52.json",
+    "sourceSha256": "b732c8b08468d620324081f2c36b2caa21b758c2c0a521d7935521beafb0e402",
+    "destinationSha256": "b732c8b08468d620324081f2c36b2caa21b758c2c0a521d7935521beafb0e402",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level53.json",
+    "destination": "src/neon/levels/level53.json",
+    "sourceSha256": "ff68c7dcccab8908abbac510b71c92cb4a283db417b0e3b7eda783605586eaee",
+    "destinationSha256": "ff68c7dcccab8908abbac510b71c92cb4a283db417b0e3b7eda783605586eaee",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level54.json",
+    "destination": "src/neon/levels/level54.json",
+    "sourceSha256": "2e7badc6b7074aa93177f5e391e825cfdc10e79f347411c908cc439dd2757063",
+    "destinationSha256": "2e7badc6b7074aa93177f5e391e825cfdc10e79f347411c908cc439dd2757063",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level55.json",
+    "destination": "src/neon/levels/level55.json",
+    "sourceSha256": "d8f6b9207eee1c9ff33792f7a1228f236e6acbe83dd239ed2c6e76c4940a33b9",
+    "destinationSha256": "d8f6b9207eee1c9ff33792f7a1228f236e6acbe83dd239ed2c6e76c4940a33b9",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level56.json",
+    "destination": "src/neon/levels/level56.json",
+    "sourceSha256": "79c6b6a99577f172a1acd10195d2bcb29fb1e4dc63b91de82ab6235fc0f775f7",
+    "destinationSha256": "79c6b6a99577f172a1acd10195d2bcb29fb1e4dc63b91de82ab6235fc0f775f7",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level57.json",
+    "destination": "src/neon/levels/level57.json",
+    "sourceSha256": "483a0aa5ba9d7df08a2474699c6f1bb24c32facbcfa39e8eb37628297de42969",
+    "destinationSha256": "483a0aa5ba9d7df08a2474699c6f1bb24c32facbcfa39e8eb37628297de42969",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level58.json",
+    "destination": "src/neon/levels/level58.json",
+    "sourceSha256": "4260e03d77aea749182e580639ce03e191b322be0c5eca29f445f156450887d5",
+    "destinationSha256": "4260e03d77aea749182e580639ce03e191b322be0c5eca29f445f156450887d5",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level59.json",
+    "destination": "src/neon/levels/level59.json",
+    "sourceSha256": "ef0842f95d8aead3705b9dc3b77a6020c9e2b67533956a49b26d8398f5e1787d",
+    "destinationSha256": "ef0842f95d8aead3705b9dc3b77a6020c9e2b67533956a49b26d8398f5e1787d",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level60.json",
+    "destination": "src/neon/levels/level60.json",
+    "sourceSha256": "2351fed2a2bee914eb27e520884df610071507196c14b7b4789fa6411b7840b6",
+    "destinationSha256": "2351fed2a2bee914eb27e520884df610071507196c14b7b4789fa6411b7840b6",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level61.json",
+    "destination": "src/neon/levels/level61.json",
+    "sourceSha256": "5a5049f6ad9f604583f85b2ab27359e7ac28d4b1ecc65a0c27c9d9f4767ae00d",
+    "destinationSha256": "5a5049f6ad9f604583f85b2ab27359e7ac28d4b1ecc65a0c27c9d9f4767ae00d",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level62.json",
+    "destination": "src/neon/levels/level62.json",
+    "sourceSha256": "85be6c899ebc5f17748ec526e9d97c23f817d58c350242c9f00fc4e14412d9da",
+    "destinationSha256": "85be6c899ebc5f17748ec526e9d97c23f817d58c350242c9f00fc4e14412d9da",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level63.json",
+    "destination": "src/neon/levels/level63.json",
+    "sourceSha256": "c2a5cafd593f9a0e1f64c677d1007534e78e4207a773170f7e05e0af68b3df59",
+    "destinationSha256": "c2a5cafd593f9a0e1f64c677d1007534e78e4207a773170f7e05e0af68b3df59",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level64.json",
+    "destination": "src/neon/levels/level64.json",
+    "sourceSha256": "1738406dc9eebdacf88766d2e145778bab03d2b1ae05aa479ba45cdb84275cc2",
+    "destinationSha256": "1738406dc9eebdacf88766d2e145778bab03d2b1ae05aa479ba45cdb84275cc2",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level65.json",
+    "destination": "src/neon/levels/level65.json",
+    "sourceSha256": "e575ac9488e89e7eb96f1353e1cc0424d32c47e4370bc581be79a2cc65593759",
+    "destinationSha256": "e575ac9488e89e7eb96f1353e1cc0424d32c47e4370bc581be79a2cc65593759",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level66.json",
+    "destination": "src/neon/levels/level66.json",
+    "sourceSha256": "5f556684aaf99bb0eb855a5ba9bce447f37f24aa2e62a40e730433d6dd857bc1",
+    "destinationSha256": "5f556684aaf99bb0eb855a5ba9bce447f37f24aa2e62a40e730433d6dd857bc1",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level67.json",
+    "destination": "src/neon/levels/level67.json",
+    "sourceSha256": "a6f229b0685a92bbeffb8a0f12dd0609d4a27af08ec00f9feb677bde1d6021fa",
+    "destinationSha256": "a6f229b0685a92bbeffb8a0f12dd0609d4a27af08ec00f9feb677bde1d6021fa",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level68.json",
+    "destination": "src/neon/levels/level68.json",
+    "sourceSha256": "a33ec61342fc03ccfaf985ebfd64db33c86354006c8c91e98f0f4b4ed6138c00",
+    "destinationSha256": "a33ec61342fc03ccfaf985ebfd64db33c86354006c8c91e98f0f4b4ed6138c00",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level69.json",
+    "destination": "src/neon/levels/level69.json",
+    "sourceSha256": "6395fbee6d29b9abeaedef9e04d3c9f5e53e7da395e26611b646eda21b10313e",
+    "destinationSha256": "6395fbee6d29b9abeaedef9e04d3c9f5e53e7da395e26611b646eda21b10313e",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level70.json",
+    "destination": "src/neon/levels/level70.json",
+    "sourceSha256": "10765241cfde63de87d0fdbbd113664c81415ec07f15952aa6d429f540a8e22d",
+    "destinationSha256": "10765241cfde63de87d0fdbbd113664c81415ec07f15952aa6d429f540a8e22d",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level71.json",
+    "destination": "src/neon/levels/level71.json",
+    "sourceSha256": "f7b7966d6f0eaa6b40f4309e9902ad5b0f4803e981b870ecf6ea8f28de192bcf",
+    "destinationSha256": "f7b7966d6f0eaa6b40f4309e9902ad5b0f4803e981b870ecf6ea8f28de192bcf",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level72.json",
+    "destination": "src/neon/levels/level72.json",
+    "sourceSha256": "8521a0dd2c8f42c7b3d4568381fc007d795d9e74ddc11b19ea1a131b7afc09c1",
+    "destinationSha256": "8521a0dd2c8f42c7b3d4568381fc007d795d9e74ddc11b19ea1a131b7afc09c1",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level73.json",
+    "destination": "src/neon/levels/level73.json",
+    "sourceSha256": "81839863ef3303869df36094e07536a521f8cf1891ab577cc46de090d179e4f3",
+    "destinationSha256": "81839863ef3303869df36094e07536a521f8cf1891ab577cc46de090d179e4f3",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level74.json",
+    "destination": "src/neon/levels/level74.json",
+    "sourceSha256": "abc64bc3a389468ad6b670d26a5cf17cae2554be19e9528fec3fe9bcb822caf9",
+    "destinationSha256": "abc64bc3a389468ad6b670d26a5cf17cae2554be19e9528fec3fe9bcb822caf9",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level75.json",
+    "destination": "src/neon/levels/level75.json",
+    "sourceSha256": "3169dd9511a2a8b4ba1605689ddfe668213a69c6323ab8af1443d56dd2221c3f",
+    "destinationSha256": "3169dd9511a2a8b4ba1605689ddfe668213a69c6323ab8af1443d56dd2221c3f",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level76.json",
+    "destination": "src/neon/levels/level76.json",
+    "sourceSha256": "37bd740658e8c0dd04f83355d73f0b4b6af2aed52779e4b16f988bedfec225d1",
+    "destinationSha256": "37bd740658e8c0dd04f83355d73f0b4b6af2aed52779e4b16f988bedfec225d1",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level77.json",
+    "destination": "src/neon/levels/level77.json",
+    "sourceSha256": "dafb1010709617e9753c86939c025f95f381ff5e11c9f08ce5027f64c1beba07",
+    "destinationSha256": "dafb1010709617e9753c86939c025f95f381ff5e11c9f08ce5027f64c1beba07",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level78.json",
+    "destination": "src/neon/levels/level78.json",
+    "sourceSha256": "b3cb745b80ab56bd2007d54ed1df4e103a9a3f55b1c6560d6021e4bcfc930ed7",
+    "destinationSha256": "b3cb745b80ab56bd2007d54ed1df4e103a9a3f55b1c6560d6021e4bcfc930ed7",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level79.json",
+    "destination": "src/neon/levels/level79.json",
+    "sourceSha256": "617e1ec8efa644f3a2875cdc83c2f645463892a8ba1b93a8fe6e9c3b2d6e0c2a",
+    "destinationSha256": "617e1ec8efa644f3a2875cdc83c2f645463892a8ba1b93a8fe6e9c3b2d6e0c2a",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level80.json",
+    "destination": "src/neon/levels/level80.json",
+    "sourceSha256": "74f197aa71054a6a1161f91edfdcf024db34a26a8653d25a8fd931d10e39ff52",
+    "destinationSha256": "74f197aa71054a6a1161f91edfdcf024db34a26a8653d25a8fd931d10e39ff52",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level81.json",
+    "destination": "src/neon/levels/level81.json",
+    "sourceSha256": "de14071c266c09f78e29ec3c30db96b3466d51ff9fb6246d925512273683ee9f",
+    "destinationSha256": "de14071c266c09f78e29ec3c30db96b3466d51ff9fb6246d925512273683ee9f",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level82.json",
+    "destination": "src/neon/levels/level82.json",
+    "sourceSha256": "afd240091e6db14611b7e30e4c9166e18867f7d04bc3129c841d2ab37c3de42c",
+    "destinationSha256": "afd240091e6db14611b7e30e4c9166e18867f7d04bc3129c841d2ab37c3de42c",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level83.json",
+    "destination": "src/neon/levels/level83.json",
+    "sourceSha256": "e0761bd0ab08ef083f20108f1f7db9e975289d0fd27be2f87ba1551c4b11f75f",
+    "destinationSha256": "e0761bd0ab08ef083f20108f1f7db9e975289d0fd27be2f87ba1551c4b11f75f",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level84.json",
+    "destination": "src/neon/levels/level84.json",
+    "sourceSha256": "e71665d5326a0dc625a4db9d4512c2a39aaefcc0408ea8e84e8beed9f9855a16",
+    "destinationSha256": "e71665d5326a0dc625a4db9d4512c2a39aaefcc0408ea8e84e8beed9f9855a16",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level85.json",
+    "destination": "src/neon/levels/level85.json",
+    "sourceSha256": "d62f6604c722b4bf6e033237508fb2e1a46cf5a60f089be329979e497c1eedf7",
+    "destinationSha256": "d62f6604c722b4bf6e033237508fb2e1a46cf5a60f089be329979e497c1eedf7",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level86.json",
+    "destination": "src/neon/levels/level86.json",
+    "sourceSha256": "60a84cbef0f983dbb25db1e852ad33470b736872c1949b2b45430ae1079d42d6",
+    "destinationSha256": "60a84cbef0f983dbb25db1e852ad33470b736872c1949b2b45430ae1079d42d6",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level87.json",
+    "destination": "src/neon/levels/level87.json",
+    "sourceSha256": "c05ef7185594a3391daa4e582d8609fce823654817ffe1c75461c8a554d2e1e4",
+    "destinationSha256": "c05ef7185594a3391daa4e582d8609fce823654817ffe1c75461c8a554d2e1e4",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level88.json",
+    "destination": "src/neon/levels/level88.json",
+    "sourceSha256": "da62c84d4021ae3fa398b39ec5c94339a6a2e298fb3016f4ab62ee3aa99789fc",
+    "destinationSha256": "da62c84d4021ae3fa398b39ec5c94339a6a2e298fb3016f4ab62ee3aa99789fc",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level89.json",
+    "destination": "src/neon/levels/level89.json",
+    "sourceSha256": "03de0a2053f467d50378d2ac1e9d49afd3ebfa7c61588d395225dd73adefe5cf",
+    "destinationSha256": "03de0a2053f467d50378d2ac1e9d49afd3ebfa7c61588d395225dd73adefe5cf",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level90.json",
+    "destination": "src/neon/levels/level90.json",
+    "sourceSha256": "08657e8a8e90df90cd26b1438d5abedbfc7e5dd2087bac6371c4d81e35d785fa",
+    "destinationSha256": "08657e8a8e90df90cd26b1438d5abedbfc7e5dd2087bac6371c4d81e35d785fa",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level91.json",
+    "destination": "src/neon/levels/level91.json",
+    "sourceSha256": "b5a31901185f79683a1e822b925e61d4acaed6b9b6049d8a2fa13e76738d50ec",
+    "destinationSha256": "b5a31901185f79683a1e822b925e61d4acaed6b9b6049d8a2fa13e76738d50ec",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level92.json",
+    "destination": "src/neon/levels/level92.json",
+    "sourceSha256": "d83d0fe9a8e4f962568aab7c9aeeecb2cb19b093f5103af672c9f4f7ce141567",
+    "destinationSha256": "d83d0fe9a8e4f962568aab7c9aeeecb2cb19b093f5103af672c9f4f7ce141567",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level93.json",
+    "destination": "src/neon/levels/level93.json",
+    "sourceSha256": "82496d4cd96eb73c0482bccc87c22f9ed29c3cc7829fa7d6aff48175d595683c",
+    "destinationSha256": "82496d4cd96eb73c0482bccc87c22f9ed29c3cc7829fa7d6aff48175d595683c",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level94.json",
+    "destination": "src/neon/levels/level94.json",
+    "sourceSha256": "4d0465bc27164c4016c90e8c66b6c4a0b8b997d9eea7b15050ec873ffee83f18",
+    "destinationSha256": "4d0465bc27164c4016c90e8c66b6c4a0b8b997d9eea7b15050ec873ffee83f18",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level95.json",
+    "destination": "src/neon/levels/level95.json",
+    "sourceSha256": "0ffe2415b24c25e12a725d5d615aa120b29ddbcf81447085add692d35be004fa",
+    "destinationSha256": "0ffe2415b24c25e12a725d5d615aa120b29ddbcf81447085add692d35be004fa",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level96.json",
+    "destination": "src/neon/levels/level96.json",
+    "sourceSha256": "64893237e543606de0f588c6eb5e916cc26388675a3ac3f30d01e420921f658f",
+    "destinationSha256": "64893237e543606de0f588c6eb5e916cc26388675a3ac3f30d01e420921f658f",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level97.json",
+    "destination": "src/neon/levels/level97.json",
+    "sourceSha256": "25c78bd0cbbd66c0ad7477cb1221813ca5113ea7ca711696f0513730ce8a85db",
+    "destinationSha256": "25c78bd0cbbd66c0ad7477cb1221813ca5113ea7ca711696f0513730ce8a85db",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level98.json",
+    "destination": "src/neon/levels/level98.json",
+    "sourceSha256": "f50b3d9a456b6dab34bc5422978200b6b56be4c7f23a2f060567453697b25bee",
+    "destinationSha256": "f50b3d9a456b6dab34bc5422978200b6b56be4c7f23a2f060567453697b25bee",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level99.json",
+    "destination": "src/neon/levels/level99.json",
+    "sourceSha256": "3e5733fda227be1b34a8f7e166882db0e1bfd167a4d8c70d72524be0da85d741",
+    "destinationSha256": "3e5733fda227be1b34a8f7e166882db0e1bfd167a4d8c70d72524be0da85d741",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level100.json",
+    "destination": "src/neon/levels/level100.json",
+    "sourceSha256": "ec8630073d6e82c9d313a7d3bf4aee572e4b6e8b6748a4a803f1e4ec2fa283c5",
+    "destinationSha256": "ec8630073d6e82c9d313a7d3bf4aee572e4b6e8b6748a4a803f1e4ec2fa283c5",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/expansion.ts",
+    "destination": "src/neon/levels/expansion.ts",
+    "sourceSha256": "3e9f5cb7dcddca667a9f0f826fdaf327357b62b31ac534be4bc859d11e84f248",
+    "destinationSha256": "3e9f5cb7dcddca667a9f0f826fdaf327357b62b31ac534be4bc859d11e84f248",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/updates/afterhours.json",
+    "destination": "src/neon/updates/afterhours.json",
+    "sourceSha256": "5115152927a8085ff9ec3be1742d6ddd24766d2d033d48f4c0d66e181cb01a33",
+    "destinationSha256": "5115152927a8085ff9ec3be1742d6ddd24766d2d033d48f4c0d66e181cb01a33",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/updates/encore.json",
+    "destination": "src/neon/updates/encore.json",
+    "sourceSha256": "a177fa0c6b48d9566e8eaa973757f874e67539e981d42cd1428cb525ff6f6214",
+    "destinationSha256": "a177fa0c6b48d9566e8eaa973757f874e67539e981d42cd1428cb525ff6f6214",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/content-manifest.json",
+    "destination": "src/neon/content-manifest.json",
+    "sourceSha256": "df60dd0543248bb3e9d581856c020bdf12f71f04ff988b48d866730ec8847a06",
+    "destinationSha256": "858e56fed4cca2adc289aacca646c2ff02c9f434860328fe1d12c06cdf049d52",
+    "mode": "adapted premium/offline boundary"
+  },
+  {
+    "source": "src/levels/level01.json",
+    "destination": "src/neon/levels/level01.json",
+    "sourceSha256": "b60133ecec6650f54e96b42284910498ea6a91ba36499836f21c1571935daf64",
+    "destinationSha256": "b60133ecec6650f54e96b42284910498ea6a91ba36499836f21c1571935daf64",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level02.json",
+    "destination": "src/neon/levels/level02.json",
+    "sourceSha256": "4566d8aadcf75215b1ced4a657af6c81671f05b77a7482f78a3b516760084e22",
+    "destinationSha256": "4566d8aadcf75215b1ced4a657af6c81671f05b77a7482f78a3b516760084e22",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level03.json",
+    "destination": "src/neon/levels/level03.json",
+    "sourceSha256": "8ed8b661fc03aa1486d7a27607295c629f4b99f8e008ead203d38ac65ffa255c",
+    "destinationSha256": "8ed8b661fc03aa1486d7a27607295c629f4b99f8e008ead203d38ac65ffa255c",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level04.json",
+    "destination": "src/neon/levels/level04.json",
+    "sourceSha256": "c7921b897e1ab8e934e5dfd8f20173d38e01a4bc0335bdf4841308cd3fd25848",
+    "destinationSha256": "c7921b897e1ab8e934e5dfd8f20173d38e01a4bc0335bdf4841308cd3fd25848",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level05.json",
+    "destination": "src/neon/levels/level05.json",
+    "sourceSha256": "fc4f37f942441b290bc6e7d2d44892b8d83208ec929dcff29e386f6d3b0cd6b8",
+    "destinationSha256": "fc4f37f942441b290bc6e7d2d44892b8d83208ec929dcff29e386f6d3b0cd6b8",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level06.json",
+    "destination": "src/neon/levels/level06.json",
+    "sourceSha256": "c17d8605ef61c842847ab8879f705cebfb9231de10e7ea97e75a8e553ad1dc74",
+    "destinationSha256": "c17d8605ef61c842847ab8879f705cebfb9231de10e7ea97e75a8e553ad1dc74",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level07.json",
+    "destination": "src/neon/levels/level07.json",
+    "sourceSha256": "fe402d65adb852ee41be952fb5d658d163be8e18270fc362d0ba66bd7ec36ce5",
+    "destinationSha256": "fe402d65adb852ee41be952fb5d658d163be8e18270fc362d0ba66bd7ec36ce5",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level08.json",
+    "destination": "src/neon/levels/level08.json",
+    "sourceSha256": "abe9fd51345d8297fa915350fb2e15d8804a9cc41d5f443fdfce15a03c65c7f3",
+    "destinationSha256": "abe9fd51345d8297fa915350fb2e15d8804a9cc41d5f443fdfce15a03c65c7f3",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level09.json",
+    "destination": "src/neon/levels/level09.json",
+    "sourceSha256": "62609d6a5950a39666f763f8dcbc6f3f78e055d30338d470418a9db4f7385d9b",
+    "destinationSha256": "62609d6a5950a39666f763f8dcbc6f3f78e055d30338d470418a9db4f7385d9b",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level10.json",
+    "destination": "src/neon/levels/level10.json",
+    "sourceSha256": "e0c38bcd9a71bbeaac6f5de6aab4c983d817ccdc99af4527af0b42ee2b332567",
+    "destinationSha256": "e0c38bcd9a71bbeaac6f5de6aab4c983d817ccdc99af4527af0b42ee2b332567",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level11.json",
+    "destination": "src/neon/levels/level11.json",
+    "sourceSha256": "48334dc642771af49b88f8101c98d14efab88b47f501fa4c2ccee695b78cfc14",
+    "destinationSha256": "48334dc642771af49b88f8101c98d14efab88b47f501fa4c2ccee695b78cfc14",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level12.json",
+    "destination": "src/neon/levels/level12.json",
+    "sourceSha256": "a4ce07fe5da5fc154cdd779cd511f9478c504c55cca9683f1919bb5b96192b3b",
+    "destinationSha256": "a4ce07fe5da5fc154cdd779cd511f9478c504c55cca9683f1919bb5b96192b3b",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level13.json",
+    "destination": "src/neon/levels/level13.json",
+    "sourceSha256": "680e189b3b2e6029c46f5dfeba627d88aa24f7bcd5ac94f021a178177304e8ab",
+    "destinationSha256": "680e189b3b2e6029c46f5dfeba627d88aa24f7bcd5ac94f021a178177304e8ab",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level14.json",
+    "destination": "src/neon/levels/level14.json",
+    "sourceSha256": "8883c67dde3b6b4910b6aa097232e7b1b3b7f89ba3af443c5c32fa6f6d9d715f",
+    "destinationSha256": "8883c67dde3b6b4910b6aa097232e7b1b3b7f89ba3af443c5c32fa6f6d9d715f",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level15.json",
+    "destination": "src/neon/levels/level15.json",
+    "sourceSha256": "2ee96f4cd19415db1e5c3a972746af935377f32498616b6a921d580e0f2b6160",
+    "destinationSha256": "2ee96f4cd19415db1e5c3a972746af935377f32498616b6a921d580e0f2b6160",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level16.json",
+    "destination": "src/neon/levels/level16.json",
+    "sourceSha256": "6fd9326dc3a7a3d79c568a650c667fe4722ef36bed328a67c567331980b3c1cb",
+    "destinationSha256": "6fd9326dc3a7a3d79c568a650c667fe4722ef36bed328a67c567331980b3c1cb",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level17.json",
+    "destination": "src/neon/levels/level17.json",
+    "sourceSha256": "e432c2e1d7996d1a2c9d535c357d0dcd0d12651991aeaa9062eaf980b931da79",
+    "destinationSha256": "e432c2e1d7996d1a2c9d535c357d0dcd0d12651991aeaa9062eaf980b931da79",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level18.json",
+    "destination": "src/neon/levels/level18.json",
+    "sourceSha256": "56508fecce58712849a0e63da2ccb4397b04199d1fdb21d2c79bbf9dbf0e952e",
+    "destinationSha256": "56508fecce58712849a0e63da2ccb4397b04199d1fdb21d2c79bbf9dbf0e952e",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level19.json",
+    "destination": "src/neon/levels/level19.json",
+    "sourceSha256": "da753409d0e81a57a991c5e0f144f7364a6cbfa23c63e2883c7a8a2c87e511c1",
+    "destinationSha256": "da753409d0e81a57a991c5e0f144f7364a6cbfa23c63e2883c7a8a2c87e511c1",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels/level20.json",
+    "destination": "src/neon/levels/level20.json",
+    "sourceSha256": "d6f0ec483af15f0cad22af5752d308b4a37556fa8c7b83d2b10925c448dbd2cf",
+    "destinationSha256": "d6f0ec483af15f0cad22af5752d308b4a37556fa8c7b83d2b10925c448dbd2cf",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/levels.ts",
+    "destination": "src/neon/levels.ts",
+    "sourceSha256": "3dde39cf2abd3730642dc3d86ca98477534e4cdc71993fbbf87c7a18aca9c22d",
+    "destinationSha256": "3dde39cf2abd3730642dc3d86ca98477534e4cdc71993fbbf87c7a18aca9c22d",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/titleArt.ts",
+    "destination": "src/neon/titleArt.ts",
+    "sourceSha256": "fb2996b5cb46bc0aafa6fadea917c8ee4e9421db8cc692a1b3c9346d933bec89",
+    "destinationSha256": "fb2996b5cb46bc0aafa6fadea917c8ee4e9421db8cc692a1b3c9346d933bec89",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/scenes/BootScene.ts",
+    "destination": "src/neon/scenes/BootScene.ts",
+    "sourceSha256": "b0c753527d54e21deaaf07df3b838093f2e01298b0fc181facf6d30959499ffb",
+    "destinationSha256": "b627d2a290d2b69657659437a257b2110140e02d76f6396bfc2a7f3b630d0fbc",
+    "mode": "adapted premium/offline boundary"
+  },
+  {
+    "source": "src/ui-skin.ts",
+    "destination": "src/neon/ui-skin.ts",
+    "sourceSha256": "f64270307accf676f0960264864d6d7e6151bbd6c4aebb29c9655619c7b539fc",
+    "destinationSha256": "f64270307accf676f0960264864d6d7e6151bbd6c4aebb29c9655619c7b539fc",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/ui.ts",
+    "destination": "src/neon/ui.ts",
+    "sourceSha256": "2858a47f4c62bc18175ffdb7e0b596cfe05575ca4e627b8384bfe0299bf84a4b",
+    "destinationSha256": "7dc0581beb632800586d3d8d71168841893c25dd6b607036990cc1b6258f3454",
+    "mode": "adapted premium/offline boundary"
+  },
+  {
+    "source": "src/fullBleed.ts",
+    "destination": "src/neon/fullBleed.ts",
+    "sourceSha256": "fb62107dd5012e0240530fa6e8a793d80cfc1909ae62c8326fb0aa01d367a8e1",
+    "destinationSha256": "fb62107dd5012e0240530fa6e8a793d80cfc1909ae62c8326fb0aa01d367a8e1",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/scenes/TitleScene.ts",
+    "destination": "src/neon/scenes/TitleScene.ts",
+    "sourceSha256": "02128c8b6f4088def4ce2a5fe24af8e4e45145b7c31b79f7acdfe5a98b2baafb",
+    "destinationSha256": "6ae4d34d0d48b84a5d69ce0c8ae91b1608fe041b205c7a8c9f2bc96ba054b438",
+    "mode": "adapted premium/offline boundary"
+  },
+  {
+    "source": "src/locales/campaign.json",
+    "destination": "src/neon/locales/campaign.json",
+    "sourceSha256": "a21a1cee9c7b7a6c8cbfb114d70b30559563f6a931cb9614ac599b141843d1d5",
+    "destinationSha256": "a21a1cee9c7b7a6c8cbfb114d70b30559563f6a931cb9614ac599b141843d1d5",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/campaign.ts",
+    "destination": "src/neon/campaign.ts",
+    "sourceSha256": "49b262604d1f1d12f4e71834ef37bfca110579c6ef1bcfe5c7f3c37fe5524ac0",
+    "destinationSha256": "49b262604d1f1d12f4e71834ef37bfca110579c6ef1bcfe5c7f3c37fe5524ac0",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/chapters.ts",
+    "destination": "src/neon/chapters.ts",
+    "sourceSha256": "3fcb5ec8b25c5bebfdb1bd23791c6f534a43ea75681d5eae8ad4662d6c19620b",
+    "destinationSha256": "3fcb5ec8b25c5bebfdb1bd23791c6f534a43ea75681d5eae8ad4662d6c19620b",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/progression.ts",
+    "destination": "src/neon/progression.ts",
+    "sourceSha256": "fbfb0fb7a289eb0669eba7b0b086ed44e63708d8a8f687e835760d60bd4a6b4e",
+    "destinationSha256": "fbfb0fb7a289eb0669eba7b0b086ed44e63708d8a8f687e835760d60bd4a6b4e",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/haptics.ts",
+    "destination": "src/neon/haptics.ts",
+    "sourceSha256": "133537c2641c8106848b4458780823ab9f2d63b0d153dc1dc22f2a5f08173c99",
+    "destinationSha256": "1e0bdca19e3ba34c2b563ed6cef1b35f485680198201478111fb4282733b4c92",
+    "mode": "adapted premium/offline boundary"
+  },
+  {
+    "source": "src/locales/scenery.json",
+    "destination": "src/neon/locales/scenery.json",
+    "sourceSha256": "b1724d3931c565c1d9dbc2abb9991b14d95c68dbd1bd6f1ce1069c0224bc3001",
+    "destinationSha256": "b1724d3931c565c1d9dbc2abb9991b14d95c68dbd1bd6f1ce1069c0224bc3001",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/settings.ts",
+    "destination": "src/neon/settings.ts",
+    "sourceSha256": "aeb1fd48c3bd68228e9fdc942cd9c1c9e99b433c9077073423e3b31f2db725e7",
+    "destinationSha256": "8f6e7bfa8bea312ff27c9e5d6cf7f640babf187dd99f53116a1259abf907b924",
+    "mode": "adapted premium/offline boundary"
+  },
+  {
+    "source": "src/atmospheres.ts",
+    "destination": "src/neon/atmospheres.ts",
+    "sourceSha256": "71efe01b0edfc8fbcb10da4027a477f0a062bced095feeed70691c7a6d7c7d51",
+    "destinationSha256": "71efe01b0edfc8fbcb10da4027a477f0a062bced095feeed70691c7a6d7c7d51",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/place-art.ts",
+    "destination": "src/neon/place-art.ts",
+    "sourceSha256": "065bd43375322104a297f9b191208d14df8403827f7931348ed2cb60abd2fb71",
+    "destinationSha256": "065bd43375322104a297f9b191208d14df8403827f7931348ed2cb60abd2fb71",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/place-style.ts",
+    "destination": "src/neon/place-style.ts",
+    "sourceSha256": "a7fff2ab36f9705699b67a55dc9c627a0b0a5602ca41f506d6b73417d89dc1d3",
+    "destinationSha256": "a7fff2ab36f9705699b67a55dc9c627a0b0a5602ca41f506d6b73417d89dc1d3",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/scenery.ts",
+    "destination": "src/neon/scenery.ts",
+    "sourceSha256": "e7b7bf72728d58654b1fd67ea793468d5742b26cad4787ebf157530a0c52c476",
+    "destinationSha256": "e7b7bf72728d58654b1fd67ea793468d5742b26cad4787ebf157530a0c52c476",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/scenery-motion.ts",
+    "destination": "src/neon/scenery-motion.ts",
+    "sourceSha256": "4373f7dbbde803a93e4c1522575c19c62a31805044e6bdcc9bfdef1dcd023e9a",
+    "destinationSha256": "4373f7dbbde803a93e4c1522575c19c62a31805044e6bdcc9bfdef1dcd023e9a",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/scenes/MenuScene.ts",
+    "destination": "src/neon/scenes/MenuScene.ts",
+    "sourceSha256": "fa887e29892e166cca4bc49f662187c9ace864e5e1a45d29894c959b1f2f6c4c",
+    "destinationSha256": "9dcce27c0bc28a5fb8afe8f4130a0ddc3987ee87b404eb88bbe3963123c0e290",
+    "mode": "adapted premium/offline boundary"
+  },
+  {
+    "source": "src/place-dressing.ts",
+    "destination": "src/neon/place-dressing.ts",
+    "sourceSha256": "51663daa1b9bbafb4d38980492c5d2cd519a1490257b41ba76249db41d2a7eb0",
+    "destinationSha256": "51663daa1b9bbafb4d38980492c5d2cd519a1490257b41ba76249db41d2a7eb0",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/radiance.ts",
+    "destination": "src/neon/radiance.ts",
+    "sourceSha256": "c79e47fbc9b9f79d1b7580b66d9df84ba6c982937185bb7ec11dfd7bf4a690fa",
+    "destinationSha256": "c79e47fbc9b9f79d1b7580b66d9df84ba6c982937185bb7ec11dfd7bf4a690fa",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/run-effects.ts",
+    "destination": "src/neon/run-effects.ts",
+    "sourceSha256": "4b1eb926d72d00026447fd6fe7ce716635c0055f29c370c02f1f473e58be4051",
+    "destinationSha256": "4b1eb926d72d00026447fd6fe7ce716635c0055f29c370c02f1f473e58be4051",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/neon-accents.ts",
+    "destination": "src/neon/neon-accents.ts",
+    "sourceSha256": "2ba68bedbc756c560917a08bc357596a053efde178cd00217dacf4d9f4a733a5",
+    "destinationSha256": "2ba68bedbc756c560917a08bc357596a053efde178cd00217dacf4d9f4a733a5",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/visual-spring.ts",
+    "destination": "src/neon/visual-spring.ts",
+    "sourceSha256": "c3bd701acfc3d05983d257b7b6be292c71da4c4ef66dc5fe55bdf590a4126cdb",
+    "destinationSha256": "c3bd701acfc3d05983d257b7b6be292c71da4c4ef66dc5fe55bdf590a4126cdb",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/studio-effects.ts",
+    "destination": "src/neon/studio-effects.ts",
+    "sourceSha256": "881600f196993f310fe30337e3e106710306c703286b59f60d8ec5eaf9cda946",
+    "destinationSha256": "881600f196993f310fe30337e3e106710306c703286b59f60d8ec5eaf9cda946",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/bounce-sparks.ts",
+    "destination": "src/neon/bounce-sparks.ts",
+    "sourceSha256": "4e1ae60c4084ff65514d19c665987ede807a07b49a05b20fdac171f435e4e7ac",
+    "destinationSha256": "4e1ae60c4084ff65514d19c665987ede807a07b49a05b20fdac171f435e4e7ac",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/juice-renderer.ts",
+    "destination": "src/neon/juice-renderer.ts",
+    "sourceSha256": "3e95d90d0311341ea8b9d58207c1293a3c035532bfc6d0ff3255204b2373fc6f",
+    "destinationSha256": "3e95d90d0311341ea8b9d58207c1293a3c035532bfc6d0ff3255204b2373fc6f",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/player-pose.ts",
+    "destination": "src/neon/player-pose.ts",
+    "sourceSha256": "4446abc754158d5e04d7ac7e96473df7eedf8ab2a366cdf9dfe76229dda1f298",
+    "destinationSha256": "4446abc754158d5e04d7ac7e96473df7eedf8ab2a366cdf9dfe76229dda1f298",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/goal-label-layout.ts",
+    "destination": "src/neon/goal-label-layout.ts",
+    "sourceSha256": "be989795311982a7191b3e0a0e44d7499514f60115acb889e1bae35b6af6184b",
+    "destinationSha256": "be989795311982a7191b3e0a0e44d7499514f60115acb889e1bae35b6af6184b",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/clip.ts",
+    "destination": "src/neon/clip.ts",
+    "sourceSha256": "974953902da9fcb7f9451a36408d0cfe4165b69548f821f40595363be38f7280",
+    "destinationSha256": "974953902da9fcb7f9451a36408d0cfe4165b69548f821f40595363be38f7280",
+    "mode": "unchanged"
+  },
+  {
+    "source": "src/scenes/GameScene.ts",
+    "destination": "src/neon/scenes/GameScene.ts",
+    "sourceSha256": "7fdbc6a55e591fa19e18246b768b15fe80c572cc30db459647a9b50527ad10dd",
+    "destinationSha256": "2a6799e218e6c33c108f4d0e2342d56c58b1f30365b75394884e50187a2da344",
+    "mode": "adapted premium/offline boundary"
+  },
+  {
+    "source": "src/styles.css",
+    "destination": "src/neon/styles.css",
+    "sourceSha256": "55a15ae0fd7d03526fa05e3ba3b74937f175d00f6a9af4e205b8c80f81d346e8",
+    "destinationSha256": "55a15ae0fd7d03526fa05e3ba3b74937f175d00f6a9af4e205b8c80f81d346e8",
+    "mode": "unchanged"
+  },
+  {
+    "source": "public/fonts/deva-bold.woff2",
+    "destination": "public/fonts/deva-bold.woff2",
+    "sourceSha256": "320cff53b7ccfca3e947b454fed622eeac87eeb81ba93099429ae12eafac1b2d",
+    "destinationSha256": "320cff53b7ccfca3e947b454fed622eeac87eeb81ba93099429ae12eafac1b2d",
+    "mode": "unchanged"
+  },
+  {
+    "source": "public/fonts/deva-OFL.txt",
+    "destination": "public/fonts/deva-OFL.txt",
+    "sourceSha256": "ad09b05dc8bc678c9daf7c4c5f7ef1f55e5726127f4330b2e98e40b9dffcb860",
+    "destinationSha256": "ad09b05dc8bc678c9daf7c4c5f7ef1f55e5726127f4330b2e98e40b9dffcb860",
+    "mode": "unchanged"
+  },
+  {
+    "source": "public/fonts/deva.woff2",
+    "destination": "public/fonts/deva.woff2",
+    "sourceSha256": "6302a42a95dab74adf284b938c2ef4002e24a379b82930dfd2487c4c4ddf4bef",
+    "destinationSha256": "6302a42a95dab74adf284b938c2ef4002e24a379b82930dfd2487c4c4ddf4bef",
+    "mode": "unchanged"
+  },
+  {
+    "source": "public/fonts/lilita-OFL.txt",
+    "destination": "public/fonts/lilita-OFL.txt",
+    "sourceSha256": "255d5debbb80eb2ea762644311f266a279e8778f00156655a516e2b7781a63e1",
+    "destinationSha256": "255d5debbb80eb2ea762644311f266a279e8778f00156655a516e2b7781a63e1",
+    "mode": "unchanged"
+  },
+  {
+    "source": "public/fonts/lilita.woff2",
+    "destination": "public/fonts/lilita.woff2",
+    "sourceSha256": "7646690b70727f9dfe3bb87d067f26bf6e1e0f04c70415007cade3f78f08eec2",
+    "destinationSha256": "7646690b70727f9dfe3bb87d067f26bf6e1e0f04c70415007cade3f78f08eec2",
+    "mode": "unchanged"
+  },
+  {
+    "source": "public/fonts/mplus-rounded-OFL.txt",
+    "destination": "public/fonts/mplus-rounded-OFL.txt",
+    "sourceSha256": "687b0862b229b43e4d653d86f3cd518b400be2a40e31e38306798714a3272f89",
+    "destinationSha256": "687b0862b229b43e4d653d86f3cd518b400be2a40e31e38306798714a3272f89",
+    "mode": "unchanged"
+  },
+  {
+    "source": "public/fonts/nanum-square-round-OFL.txt",
+    "destination": "public/fonts/nanum-square-round-OFL.txt",
+    "sourceSha256": "e2d1bf1afb7888ece4960c92bdeeb207431a5f9f2e23c2be0624f0d70adee8dd",
+    "destinationSha256": "e2d1bf1afb7888ece4960c92bdeeb207431a5f9f2e23c2be0624f0d70adee8dd",
+    "mode": "unchanged"
+  },
+  {
+    "source": "public/fonts/nunito-bold.woff2",
+    "destination": "public/fonts/nunito-bold.woff2",
+    "sourceSha256": "5773b310ae242dce885583fa6a4228328cd4ad7a2b2c03570cce021fc5122d88",
+    "destinationSha256": "5773b310ae242dce885583fa6a4228328cd4ad7a2b2c03570cce021fc5122d88",
+    "mode": "unchanged"
+  },
+  {
+    "source": "public/fonts/nunito-OFL.txt",
+    "destination": "public/fonts/nunito-OFL.txt",
+    "sourceSha256": "580df76c95a1ec5ab878ceb25bb3d85c6a076804e9c970c8c6972aea775fdf65",
+    "destinationSha256": "580df76c95a1ec5ab878ceb25bb3d85c6a076804e9c970c8c6972aea775fdf65",
+    "mode": "unchanged"
+  },
+  {
+    "source": "public/fonts/nunito.woff2",
+    "destination": "public/fonts/nunito.woff2",
+    "sourceSha256": "4fbc946f6aaa145f67cd237c8b9a90ec47904e92c7c6c50026840188170341e4",
+    "destinationSha256": "4fbc946f6aaa145f67cd237c8b9a90ec47904e92c7c6c50026840188170341e4",
+    "mode": "unchanged"
+  },
+  {
+    "source": "public/fonts/round-jp-bold.woff2",
+    "destination": "public/fonts/round-jp-bold.woff2",
+    "sourceSha256": "f8795b0e121451c7f9b43befe6935f4f9fc5ffc9bcc7e6a049d28865a02950f5",
+    "destinationSha256": "f8795b0e121451c7f9b43befe6935f4f9fc5ffc9bcc7e6a049d28865a02950f5",
+    "mode": "unchanged"
+  },
+  {
+    "source": "public/fonts/round-jp.woff2",
+    "destination": "public/fonts/round-jp.woff2",
+    "sourceSha256": "432bc77f98fc60b46b9f4d440b05061774c1c99bbd474b60b7a7cf478022ba98",
+    "destinationSha256": "432bc77f98fc60b46b9f4d440b05061774c1c99bbd474b60b7a7cf478022ba98",
+    "mode": "unchanged"
+  },
+  {
+    "source": "public/fonts/round-kr-bold.woff2",
+    "destination": "public/fonts/round-kr-bold.woff2",
+    "sourceSha256": "f66e90a27d75832c265dbed9c917844548321ddb1b5a52c9ea4c76e8299dae5c",
+    "destinationSha256": "f66e90a27d75832c265dbed9c917844548321ddb1b5a52c9ea4c76e8299dae5c",
+    "mode": "unchanged"
+  },
+  {
+    "source": "public/fonts/round-kr.woff2",
+    "destination": "public/fonts/round-kr.woff2",
+    "sourceSha256": "a52c15b394391c89d5e66a79d85b8a4bb494774e39d1e8605c5d6f5f310b8887",
+    "destinationSha256": "a52c15b394391c89d5e66a79d85b8a4bb494774e39d1e8605c5d6f5f310b8887",
+    "mode": "unchanged"
+  },
+  {
+    "source": "public/fonts/round-sc-bold.woff2",
+    "destination": "public/fonts/round-sc-bold.woff2",
+    "sourceSha256": "a9c9825908498bce0d45d4a472756f33f984d53ce5b96a2c4439b347833d7c31",
+    "destinationSha256": "a9c9825908498bce0d45d4a472756f33f984d53ce5b96a2c4439b347833d7c31",
+    "mode": "unchanged"
+  },
+  {
+    "source": "public/fonts/round-sc-OFL.txt",
+    "destination": "public/fonts/round-sc-OFL.txt",
+    "sourceSha256": "586a072c53a12f6e4389f0eb6034f9780afcb9f0a49558e9ed299664ab1107d8",
+    "destinationSha256": "586a072c53a12f6e4389f0eb6034f9780afcb9f0a49558e9ed299664ab1107d8",
+    "mode": "unchanged"
+  },
+  {
+    "source": "public/fonts/round-sc.woff2",
+    "destination": "public/fonts/round-sc.woff2",
+    "sourceSha256": "681970d87ea3cbc08f05f75399bdb10ed94ccb75340b6087a700d547a20468b7",
+    "destinationSha256": "681970d87ea3cbc08f05f75399bdb10ed94ccb75340b6087a700d547a20468b7",
+    "mode": "unchanged"
+  },
+  {
+    "source": "public/fonts/round-tc-bold.woff2",
+    "destination": "public/fonts/round-tc-bold.woff2",
+    "sourceSha256": "e325fcf05e4f8056415b876c60f658a902503ce362c7a2e5365db7b64b5f1aaa",
+    "destinationSha256": "e325fcf05e4f8056415b876c60f658a902503ce362c7a2e5365db7b64b5f1aaa",
+    "mode": "unchanged"
+  },
+  {
+    "source": "public/fonts/round-tc-OFL.txt",
+    "destination": "public/fonts/round-tc-OFL.txt",
+    "sourceSha256": "d84b652ca46586043946969a33c1dbf5a43028440825ae744a325965bec4c8fb",
+    "destinationSha256": "d84b652ca46586043946969a33c1dbf5a43028440825ae744a325965bec4c8fb",
+    "mode": "unchanged"
+  },
+  {
+    "source": "public/fonts/round-tc.woff2",
+    "destination": "public/fonts/round-tc.woff2",
+    "sourceSha256": "f999dc962724068fd597280d3917f18fc22e73b56212cf1530e1acb87d1bd84d",
+    "destinationSha256": "f999dc962724068fd597280d3917f18fc22e73b56212cf1530e1acb87d1bd84d",
+    "mode": "unchanged"
+  },
+  {
+    "source": "public/fonts/SOURCES.json",
+    "destination": "public/fonts/SOURCES.json",
+    "sourceSha256": "bf1fe02600a497f0bed5bd0a9a0f83196216a7582385de10386194e1ee14c88c",
+    "destinationSha256": "bf1fe02600a497f0bed5bd0a9a0f83196216a7582385de10386194e1ee14c88c",
+    "mode": "unchanged"
+  },
+  {
+    "source": "public/fonts/thai-bold.woff2",
+    "destination": "public/fonts/thai-bold.woff2",
+    "sourceSha256": "1a9da3426ba401232d05dd13a136407c4863012d6c1da5d9ee39492c80e6d90a",
+    "destinationSha256": "1a9da3426ba401232d05dd13a136407c4863012d6c1da5d9ee39492c80e6d90a",
+    "mode": "unchanged"
+  },
+  {
+    "source": "public/fonts/thai-OFL.txt",
+    "destination": "public/fonts/thai-OFL.txt",
+    "sourceSha256": "427ae4ac208b3cb1930bc2398141bed5880f0c057af4d2fc91b2f7ba8dcffb7d",
+    "destinationSha256": "427ae4ac208b3cb1930bc2398141bed5880f0c057af4d2fc91b2f7ba8dcffb7d",
+    "mode": "unchanged"
+  },
+  {
+    "source": "public/fonts/thai.woff2",
+    "destination": "public/fonts/thai.woff2",
+    "sourceSha256": "3809cbcdbaa5ce59acc70b20c3071224f0efe483864b8f69c3bb5a77cbc85173",
+    "destinationSha256": "3809cbcdbaa5ce59acc70b20c3071224f0efe483864b8f69c3bb5a77cbc85173",
+    "mode": "unchanged"
+  },
+  {
+    "source": "public/art/title/chamber.webp",
+    "destination": "public/art/title/chamber.webp",
+    "sourceSha256": "26763e64571c1b069dc770f53b088a166b6b4e30738ad6a082f466bf416121e0",
+    "destinationSha256": "26763e64571c1b069dc770f53b088a166b6b4e30738ad6a082f466bf416121e0",
+    "mode": "unchanged"
+  },
+  {
+    "source": "public/art/title/logo-en.webp",
+    "destination": "public/art/title/logo-en.webp",
+    "sourceSha256": "c8b3edeb91ba17d4766dbd9b13cf0fcd46546c78901d0582c028dbe12b2902ba",
+    "destinationSha256": "c8b3edeb91ba17d4766dbd9b13cf0fcd46546c78901d0582c028dbe12b2902ba",
+    "mode": "unchanged"
+  },
+  {
+    "source": "public/art/title/logo-ja.webp",
+    "destination": "public/art/title/logo-ja.webp",
+    "sourceSha256": "f9616ac93a08e98fd58ea068844f8fdfdf92a0667e9b2185e080a6d3128cbded",
+    "destinationSha256": "f9616ac93a08e98fd58ea068844f8fdfdf92a0667e9b2185e080a6d3128cbded",
+    "mode": "unchanged"
+  },
+  {
+    "source": "public/art/title/logo-ko.webp",
+    "destination": "public/art/title/logo-ko.webp",
+    "sourceSha256": "115cf6bd5b8cbe5b208fd0ef30f121b1baf9d6392edd3c6e179658245e94283e",
+    "destinationSha256": "115cf6bd5b8cbe5b208fd0ef30f121b1baf9d6392edd3c6e179658245e94283e",
+    "mode": "unchanged"
+  },
+  {
+    "source": "public/art/title/logo-zh.webp",
+    "destination": "public/art/title/logo-zh.webp",
+    "sourceSha256": "8ea90676a931f7d27cd35ed8f4c70816e2244a428076e1a972c86d7398ec6e21",
+    "destinationSha256": "8ea90676a931f7d27cd35ed8f4c70816e2244a428076e1a972c86d7398ec6e21",
+    "mode": "unchanged"
+  },
+  {
+    "source": "public/art/title/robot.webp",
+    "destination": "public/art/title/robot.webp",
+    "sourceSha256": "c53c571117771d53ec57ee0556746d8100b17b11a81fea44aeb4b31ba8a83240",
+    "destinationSha256": "c53c571117771d53ec57ee0556746d8100b17b11a81fea44aeb4b31ba8a83240",
+    "mode": "unchanged"
+  },
+  {
+    "source": "public/art/cavern/crystal-cluster.png",
+    "destination": "public/art/cavern/crystal-cluster.png",
+    "sourceSha256": "1858ad27ce449719620c71f2f4f2455a5be9a2ff6c8b435c90dd2cbe5bd47164",
+    "destinationSha256": "1858ad27ce449719620c71f2f4f2455a5be9a2ff6c8b435c90dd2cbe5bd47164",
+    "mode": "unchanged"
+  },
+  {
+    "source": "public/art/cavern/lantern.png",
+    "destination": "public/art/cavern/lantern.png",
+    "sourceSha256": "47e651882efc90bd8247efca19853bc584e2f96916fd97d7d93bd7cdf3e26b1b",
+    "destinationSha256": "47e651882efc90bd8247efca19853bc584e2f96916fd97d7d93bd7cdf3e26b1b",
+    "mode": "unchanged"
+  },
+  {
+    "source": "public/art/cavern/platform-face.png",
+    "destination": "public/art/cavern/platform-face.png",
+    "sourceSha256": "248964563e7fa4d3f0d3a84b6f8b591347d2638254c8f5f1d69d7cd23585ed2e",
+    "destinationSha256": "248964563e7fa4d3f0d3a84b6f8b591347d2638254c8f5f1d69d7cd23585ed2e",
+    "mode": "unchanged"
+  },
+  {
+    "source": "public/audio/bgm_menu.mp3",
+    "destination": "public/audio/bgm_menu.mp3",
+    "sourceSha256": "e49c125b1e2bc67a86e0668fad100e3c6882adb43ef5b285d8db360a5f588ecb",
+    "destinationSha256": "e49c125b1e2bc67a86e0668fad100e3c6882adb43ef5b285d8db360a5f588ecb",
+    "mode": "unchanged"
+  },
+  {
+    "source": "public/audio/bgm_stage_1.mp3",
+    "destination": "public/audio/bgm_stage_1.mp3",
+    "sourceSha256": "b6fa6fa25812fef4519292293e019637083fc35ba07ff8d62813d2f4697ba68e",
+    "destinationSha256": "b6fa6fa25812fef4519292293e019637083fc35ba07ff8d62813d2f4697ba68e",
+    "mode": "unchanged"
+  },
+  {
+    "source": "public/audio/bgm_stage_2.mp3",
+    "destination": "public/audio/bgm_stage_2.mp3",
+    "sourceSha256": "ac7a9dfe5b2addd72a7b733b42fd589adfb9172d80ba9fee902f7a996d370b0a",
+    "destinationSha256": "ac7a9dfe5b2addd72a7b733b42fd589adfb9172d80ba9fee902f7a996d370b0a",
+    "mode": "unchanged"
+  },
+  {
+    "source": "public/audio/bgm_stage_3.mp3",
+    "destination": "public/audio/bgm_stage_3.mp3",
+    "sourceSha256": "401f8dd96eac02988dd9b24de6f54614bde1e2074349bcbadc2bee1dcc92e797",
+    "destinationSha256": "401f8dd96eac02988dd9b24de6f54614bde1e2074349bcbadc2bee1dcc92e797",
+    "mode": "unchanged"
+  },
+  {
+    "source": "public/audio/bgm_stage_4.mp3",
+    "destination": "public/audio/bgm_stage_4.mp3",
+    "sourceSha256": "4322ecd84afd45470cef95a880132df9b8106dd766a3997cb2aae04519d13b4b",
+    "destinationSha256": "4322ecd84afd45470cef95a880132df9b8106dd766a3997cb2aae04519d13b4b",
+    "mode": "unchanged"
+  }
+]

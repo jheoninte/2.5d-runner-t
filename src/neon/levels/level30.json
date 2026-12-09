@@ -1,0 +1,156 @@
+{
+  "id": 30,
+  "name": {
+    "en": "Speed Gap",
+    "ko": "속도의 틈",
+    "ja": "逆流 5",
+    "zh": "交错流向 5",
+    "zh-TW": "交錯流向 5",
+    "id": "Arus Silang 5",
+    "ms": "Arus Bersilang 5",
+    "cs": "Protiproudy 5",
+    "de": "Gegenströmung 5",
+    "es": "Corrientes cruzadas 5",
+    "fr": "Contre-courants 5",
+    "it": "Controcorrente 5",
+    "pl": "Przeciwprądy 5",
+    "pt": "Correntes cruzadas 5",
+    "vi": "Dòng chảy ngược 5",
+    "tr": "Ters Akıntılar 5",
+    "ru": "Встречные потоки 5",
+    "th": "กระแสสวนทาง 5",
+    "hi": "उलटी धाराएँ 5"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#.EG.P.....................K...#",
+    "##########..>>>>>>>>..#t########",
+    "#..............................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      8,
+      14
+    ],
+    [
+      15,
+      14
+    ],
+    [
+      27,
+      14
+    ],
+    [
+      15,
+      14
+    ],
+    [
+      2,
+      14
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [],
+  "design": {
+    "structure": "belt-out-and-back",
+    "chapter": 6,
+    "lesson": "master",
+    "spatialProfile": "wide-landings",
+    "decision": "Plan two gap crossings in each direction; brake before the home landing",
+    "signature": {
+      "route": "belt-out-and-back",
+      "primaryMechanic": "belt",
+      "secondaryMechanics": [
+        "keys",
+        "gaps"
+      ],
+      "trick": "The outward conveyor reverses when the far key is collected",
+      "decision": "Plan two gap crossings in each direction; brake before the home landing",
+      "retryChange": "Turn with the reversed arrows instead of fighting the return current"
+    }
+  },
+  "bindings": [
+    {
+      "id": "return-key",
+      "type": "key",
+      "cell": [
+        27,
+        14
+      ]
+    },
+    {
+      "id": "return-belt",
+      "type": "belt",
+      "cells": [
+        [
+          12,
+          15
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          18,
+          15
+        ],
+        [
+          19,
+          15
+        ]
+      ]
+    }
+  ],
+  "triggers": [
+    {
+      "id": "reverse-on-key",
+      "condition": {
+        "event": "collectKey",
+        "key": "return-key"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "setBeltDirection",
+          "target": "return-belt",
+          "direction": -1,
+          "delayTicks": 1
+        }
+      ]
+    }
+  ]
+}

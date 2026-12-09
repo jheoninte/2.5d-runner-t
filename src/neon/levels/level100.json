@@ -1,0 +1,401 @@
+{
+  "id": 100,
+  "name": {
+    "en": "The Hundredth Trick",
+    "ko": "백 번째 장난",
+    "ja": "トリックスターの王冠 5",
+    "zh": "捣蛋鬼王冠 5",
+    "zh-TW": "搗蛋鬼王冠 5",
+    "id": "Mahkota Penipu 5",
+    "ms": "Mahkota Penipu 5",
+    "cs": "Koruna šibala 5",
+    "de": "Krone des Tricksters 5",
+    "es": "Corona del bromista 5",
+    "fr": "Couronne du farceur 5",
+    "it": "Corona del burlone 5",
+    "pl": "Korona oszusta 5",
+    "pt": "Coroa do trapaceiro 5",
+    "vi": "Vương miện tinh quái 5",
+    "tr": "Düzenbazın Tacı 5",
+    "ru": "Корона трикстера 5",
+    "th": "มงกุฎจอมป่วน 5",
+    "hi": "चालबाज़ का ताज 5"
+  },
+  "rows": [
+    "################################",
+    "#.......L.......#..............#",
+    "#.......L.......#..............#",
+    "#.......L.......#..............#",
+    "#.......L.......#..............#",
+    "#..r....L...2...#..............#",
+    "####FF##..#####.#..............#",
+    "#........L......#........L.....#",
+    "#........L......#........L.....#",
+    "#........L..Ka..#........L.KR.1#",
+    "#........L#####.#........L######",
+    "#........L......#........L.....#",
+    "#........L......#........L.....#",
+    "#........L......#........L.....#",
+    "#..P.K...L......#...b....L.....#",
+    "#######B#######.#.#####B########",
+    "#...............#..............#",
+    "#...............#..............#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      5,
+      14
+    ],
+    [
+      6,
+      14
+    ],
+    [
+      12,
+      9
+    ],
+    [
+      13,
+      9
+    ],
+    [
+      20,
+      14
+    ],
+    [
+      22,
+      14
+    ],
+    [
+      27,
+      9
+    ],
+    [
+      28,
+      9
+    ],
+    [
+      30,
+      9
+    ],
+    [
+      12,
+      5
+    ],
+    [
+      10,
+      5
+    ],
+    [
+      7,
+      5
+    ],
+    [
+      3,
+      5
+    ]
+  ],
+  "tombs": 1,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      8,
+      1
+    ],
+    [
+      8,
+      2
+    ],
+    [
+      8,
+      3
+    ],
+    [
+      8,
+      4
+    ],
+    [
+      8,
+      5
+    ],
+    [
+      9,
+      7
+    ],
+    [
+      25,
+      7
+    ],
+    [
+      9,
+      8
+    ],
+    [
+      25,
+      8
+    ],
+    [
+      9,
+      9
+    ],
+    [
+      25,
+      9
+    ],
+    [
+      9,
+      10
+    ],
+    [
+      25,
+      10
+    ],
+    [
+      9,
+      11
+    ],
+    [
+      25,
+      11
+    ],
+    [
+      9,
+      12
+    ],
+    [
+      25,
+      12
+    ],
+    [
+      9,
+      13
+    ],
+    [
+      25,
+      13
+    ],
+    [
+      9,
+      14
+    ],
+    [
+      25,
+      14
+    ],
+    [
+      12,
+      8
+    ],
+    [
+      13,
+      8
+    ]
+  ],
+  "design": {
+    "structure": "hundredth-trick-three-key-fleeing-loop",
+    "chapter": 20,
+    "lesson": "master",
+    "spatialProfile": "return-spur",
+    "decision": "Read both launch clocks, stop on the permanent final arrival bank and combine the last beam crossing with the reacted home seam",
+    "signature": {
+      "route": "hundredth-trick-three-key-fleeing-loop",
+      "primaryMechanic": "combined-route",
+      "secondaryMechanics": [
+        "spring",
+        "portal",
+        "laser",
+        "fleeing-exit",
+        "crumble",
+        "keys",
+        "switched-clock"
+      ],
+      "trick": "The final far key wakes a tall home clock before the return portal reaches the already-cracked finish bridge",
+      "decision": "Read both launch clocks, stop on the permanent final arrival bank and combine the last beam crossing with the reacted home seam",
+      "retryChange": "Pause on room banks and aim beyond the final cracked middle rather than rushing the last portal"
+    }
+  },
+  "bindings": [
+    {
+      "id": "last-home-gap",
+      "type": "crumble",
+      "cells": [
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "activation": "trigger"
+    },
+    {
+      "id": "last-summit-key",
+      "type": "key",
+      "cell": [
+        27,
+        9
+      ]
+    }
+  ],
+  "triggers": [
+    {
+      "id": "last-arrival",
+      "condition": {
+        "event": "enterZone",
+        "region": {
+          "c0": 10,
+          "c1": 14,
+          "r0": 4,
+          "r1": 5
+        }
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "startCrumble",
+          "target": "last-home-gap",
+          "delayTicks": 18
+        }
+      ]
+    },
+    {
+      "id": "last-key-home-clock",
+      "condition": {
+        "event": "collectKey",
+        "key": "last-summit-key"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "setLaserEnabled",
+          "target": "home-finale-clock",
+          "enabled": true,
+          "delayTicks": 1
+        }
+      ]
+    }
+  ],
+  "lasers": [
+    {
+      "id": "near-flight",
+      "cells": [
+        [
+          9,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          9,
+          14
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 108,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 90,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "far-flight",
+      "cells": [
+        [
+          25,
+          7
+        ],
+        [
+          25,
+          8
+        ],
+        [
+          25,
+          9
+        ],
+        [
+          25,
+          10
+        ],
+        [
+          25,
+          11
+        ],
+        [
+          25,
+          12
+        ],
+        [
+          25,
+          13
+        ],
+        [
+          25,
+          14
+        ]
+      ],
+      "periodTicks": 150,
+      "safeTicks": 88,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 60,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "home-finale-clock",
+      "cells": [
+        [
+          8,
+          1
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          8,
+          5
+        ]
+      ],
+      "periodTicks": 160,
+      "safeTicks": 82,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": false
+    }
+  ]
+}

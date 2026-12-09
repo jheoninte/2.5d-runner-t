@@ -1,0 +1,229 @@
+{
+  "id": 97,
+  "name": {
+    "en": "Flight to the Crown",
+    "ko": "왕관을 향한 비상",
+    "ja": "トリックスターの王冠 2",
+    "zh": "捣蛋鬼王冠 2",
+    "zh-TW": "搗蛋鬼王冠 2",
+    "id": "Mahkota Penipu 2",
+    "ms": "Mahkota Penipu 2",
+    "cs": "Koruna šibala 2",
+    "de": "Krone des Tricksters 2",
+    "es": "Corona del bromista 2",
+    "fr": "Couronne du farceur 2",
+    "it": "Corona del burlone 2",
+    "pl": "Korona oszusta 2",
+    "pt": "Coroa do trapaceiro 2",
+    "vi": "Vương miện tinh quái 2",
+    "tr": "Düzenbazın Tacı 2",
+    "ru": "Корона трикстера 2",
+    "th": "มงกุฎจอมป่วน 2",
+    "hi": "चालबाज़ का ताज 2"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#....................###########",
+    "#....................E.s..L.K..#",
+    "#.........................L....#",
+    "#.........................L....#",
+    "#.........................L....#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#............K.................#",
+    "#..........######B#............#",
+    "#..............................#",
+    "#..............................#",
+    "#..P...........................#",
+    "######B###.....................#",
+    "#..............................#"
+  ],
+  "zones": [
+    {
+      "type": "g",
+      "c0": 21,
+      "c1": 30,
+      "r0": 3,
+      "r1": 12
+    }
+  ],
+  "route": [
+    [
+      5,
+      15
+    ],
+    [
+      13,
+      11
+    ],
+    [
+      16,
+      11
+    ],
+    [
+      24,
+      4
+    ],
+    [
+      28,
+      4
+    ],
+    [
+      25,
+      4
+    ],
+    [
+      21,
+      4
+    ]
+  ],
+  "tombs": 1,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      26,
+      4
+    ],
+    [
+      26,
+      5
+    ],
+    [
+      26,
+      6
+    ],
+    [
+      26,
+      7
+    ],
+    [
+      21,
+      2
+    ],
+    [
+      22,
+      2
+    ],
+    [
+      23,
+      2
+    ],
+    [
+      24,
+      2
+    ],
+    [
+      25,
+      2
+    ],
+    [
+      26,
+      2
+    ],
+    [
+      27,
+      2
+    ],
+    [
+      28,
+      2
+    ],
+    [
+      29,
+      2
+    ],
+    [
+      30,
+      2
+    ]
+  ],
+  "design": {
+    "structure": "spring-ceiling-return-jump",
+    "chapter": 20,
+    "lesson": "develop",
+    "spatialProfile": "return-spur",
+    "decision": "Keep the automatic launches separate from an intentional inverted return jump",
+    "signature": {
+      "route": "spring-ceiling-return-jump",
+      "primaryMechanic": "spring",
+      "secondaryMechanics": [
+        "gravity",
+        "laser",
+        "keys",
+        "hidden-spike"
+      ],
+      "trick": "The ceiling objective wakes downward teeth between the beam and the western exit",
+      "decision": "Keep the automatic launches separate from an intentional inverted return jump",
+      "retryChange": "Use the two ceiling cells after the beam to prepare the reversed jump, rather than simply walking home"
+    }
+  },
+  "bindings": [
+    {
+      "id": "ceiling-key",
+      "type": "key",
+      "cell": [
+        28,
+        4
+      ]
+    },
+    {
+      "id": "ceiling-teeth",
+      "type": "hiddenSpike",
+      "cell": [
+        23,
+        4
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "ceiling-return-wakes",
+      "condition": {
+        "event": "collectKey",
+        "key": "ceiling-key"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "reveal",
+          "target": "ceiling-teeth",
+          "delayTicks": 18
+        }
+      ]
+    }
+  ],
+  "lasers": [
+    {
+      "id": "ceiling-roundtrip",
+      "cells": [
+        [
+          26,
+          4
+        ],
+        [
+          26,
+          5
+        ],
+        [
+          26,
+          6
+        ],
+        [
+          26,
+          7
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 120,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 90,
+      "initiallyEnabled": true
+    }
+  ]
+}

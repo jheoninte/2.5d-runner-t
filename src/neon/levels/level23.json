@@ -1,0 +1,136 @@
+{
+  "id": 23,
+  "name": {
+    "en": "Dive After Flight",
+    "ko": "높이 날아 낮게",
+    "ja": "ばねの洞窟 3",
+    "zh": "弹簧洞穴 3",
+    "zh-TW": "彈簧洞穴 3",
+    "id": "Gua Pegas 3",
+    "ms": "Gua Spring 3",
+    "cs": "Pružinové jeskyně 3",
+    "de": "Federhöhlen 3",
+    "es": "Cuevas elásticas 3",
+    "fr": "Grottes à ressorts 3",
+    "it": "Caverne a molla 3",
+    "pl": "Jaskinie sprężyn 3",
+    "pt": "Cavernas de molas 3",
+    "vi": "Hang lò xo 3",
+    "tr": "Yaylı Mağaralar 3",
+    "ru": "Пружинные пещеры 3",
+    "th": "ถ้ำสปริง 3",
+    "hi": "स्प्रिंग गुफाएँ 3"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#.........................K....#",
+    "#....................######FF###",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#........#####BB#..............#",
+    "#..............................#",
+    "#......................ES......#",
+    "#..................#############",
+    "#..P...........................#",
+    "######BB#......................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      5,
+      15
+    ],
+    [
+      12,
+      10
+    ],
+    [
+      13,
+      10
+    ],
+    [
+      23,
+      5
+    ],
+    [
+      26,
+      5
+    ],
+    [
+      23,
+      13
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [],
+  "design": {
+    "structure": "two-launch-high-key-low-catch",
+    "chapter": 5,
+    "lesson": "twist",
+    "spatialProfile": "wide-landings",
+    "decision": "Brake after the summit pickup and steer the descent inward rather than chase the upper rim",
+    "signature": {
+      "route": "two-launch-high-key-low-catch",
+      "primaryMechanic": "spring",
+      "secondaryMechanics": [
+        "keys",
+        "triggered-crumble"
+      ],
+      "trick": "The high pickup marks the end of climbing; the exit is on the low catch balcony",
+      "decision": "Brake after the summit pickup and steer the descent inward rather than chase the upper rim",
+      "retryChange": "The summit retains wide stone banks; a deliberate drop reaches the lower finish"
+    }
+  },
+  "bindings": [
+    {
+      "id": "summit",
+      "type": "key",
+      "cell": [
+        26,
+        5
+      ]
+    },
+    {
+      "id": "summit-edge",
+      "type": "crumble",
+      "cells": [
+        [
+          27,
+          6
+        ],
+        [
+          28,
+          6
+        ]
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "choose-the-low-finish",
+      "condition": {
+        "event": "collectKey",
+        "key": "summit"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "startCrumble",
+          "target": "summit-edge",
+          "delayTicks": 18
+        }
+      ]
+    }
+  ]
+}

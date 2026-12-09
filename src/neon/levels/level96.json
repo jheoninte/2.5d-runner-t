@@ -1,0 +1,271 @@
+{
+  "id": 96,
+  "name": {
+    "en": "Back to the Start",
+    "ko": "처음으로 돌아가",
+    "ja": "トリックスターの王冠 1",
+    "zh": "捣蛋鬼王冠 1",
+    "zh-TW": "搗蛋鬼王冠 1",
+    "id": "Mahkota Penipu 1",
+    "ms": "Mahkota Penipu 1",
+    "cs": "Koruna šibala 1",
+    "de": "Krone des Tricksters 1",
+    "es": "Corona del bromista 1",
+    "fr": "Couronne du farceur 1",
+    "it": "Corona del burlone 1",
+    "pl": "Korona oszusta 1",
+    "pt": "Coroa do trapaceiro 1",
+    "vi": "Vương miện tinh quái 1",
+    "tr": "Düzenbazın Tacı 1",
+    "ru": "Корона трикстера 1",
+    "th": "มงกุฎจอมป่วน 1",
+    "hi": "चालबाज़ का ताज 1"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#...................L..........#",
+    "#...................L..........#",
+    "#...................L.....K..R.#",
+    "#...................L..##FFF####",
+    "#...................L..........#",
+    "#.............#####............#",
+    "#.r.P.....K....................#",
+    "############>>>>>>>>>>>#########",
+    "#..............................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      10,
+      14
+    ],
+    [
+      16,
+      12
+    ],
+    [
+      26,
+      10
+    ],
+    [
+      28,
+      10
+    ],
+    [
+      21,
+      14
+    ],
+    [
+      2,
+      14
+    ]
+  ],
+  "tombs": 1,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      20,
+      8
+    ],
+    [
+      20,
+      9
+    ],
+    [
+      20,
+      10
+    ],
+    [
+      20,
+      11
+    ],
+    [
+      20,
+      12
+    ],
+    [
+      18,
+      12
+    ],
+    [
+      23,
+      10
+    ],
+    [
+      17,
+      12
+    ],
+    [
+      24,
+      10
+    ],
+    [
+      20,
+      14
+    ]
+  ],
+  "design": {
+    "structure": "summit-door-lower-express-return",
+    "chapter": 20,
+    "lesson": "introduce",
+    "spatialProfile": "return-spur",
+    "decision": "Climb through the high beam, then choose the lower return instead of repeating the climb",
+    "signature": {
+      "route": "summit-door-lower-express-return",
+      "primaryMechanic": "fleeing-exit",
+      "secondaryMechanics": [
+        "belt",
+        "laser",
+        "crumble",
+        "keys"
+      ],
+      "trick": "The door returns to the start while the low arrows become the express route home",
+      "decision": "Climb through the high beam, then choose the lower return instead of repeating the climb",
+      "retryChange": "Turn after the door flees and land below the beam on the changed current"
+    }
+  },
+  "bindings": [
+    {
+      "id": "far",
+      "type": "key",
+      "cell": [
+        26,
+        10
+      ]
+    },
+    {
+      "id": "lower-home",
+      "type": "belt",
+      "cells": [
+        [
+          12,
+          15
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          18,
+          15
+        ],
+        [
+          19,
+          15
+        ],
+        [
+          20,
+          15
+        ],
+        [
+          21,
+          15
+        ],
+        [
+          22,
+          15
+        ]
+      ]
+    },
+    {
+      "id": "summit-middle",
+      "type": "crumble",
+      "cells": [
+        [
+          25,
+          11
+        ],
+        [
+          26,
+          11
+        ],
+        [
+          27,
+          11
+        ]
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "home-opens",
+      "condition": {
+        "event": "collectKey",
+        "key": "far"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "setBeltDirection",
+          "target": "lower-home",
+          "delayTicks": 1,
+          "direction": -1
+        },
+        {
+          "cmd": "startCrumble",
+          "target": "summit-middle",
+          "delayTicks": 12
+        }
+      ]
+    }
+  ],
+  "lasers": [
+    {
+      "id": "ridge-entry",
+      "cells": [
+        [
+          20,
+          8
+        ],
+        [
+          20,
+          9
+        ],
+        [
+          20,
+          10
+        ],
+        [
+          20,
+          11
+        ],
+        [
+          20,
+          12
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 120,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 45,
+      "initiallyEnabled": true
+    }
+  ]
+}

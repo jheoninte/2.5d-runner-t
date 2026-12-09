@@ -1,0 +1,90 @@
+{
+  "id": 44,
+  "name": {
+    "en": "The Return Route",
+    "ko": "돌아가는 길",
+    "ja": "鍵の金庫 4",
+    "zh": "钥匙宝库 4",
+    "zh-TW": "鑰匙寶庫 4",
+    "id": "Brankas Kunci 4",
+    "ms": "Bilik Kebal Kunci 4",
+    "cs": "Trezor klíčů 4",
+    "de": "Der Schlüsseltresor 4",
+    "es": "La bóveda de llaves 4",
+    "fr": "Le coffre aux clés 4",
+    "it": "La cassaforte 4",
+    "pl": "Skarbiec kluczy 4",
+    "pt": "O cofre das chaves 4",
+    "vi": "Kho chìa khóa 4",
+    "tr": "Anahtar Kasası 4",
+    "ru": "Хранилище ключей 4",
+    "th": "ห้องนิรภัยกุญแจ 4",
+    "hi": "चाबी का खजाना 4"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#.......b......................#",
+    "#.....#####...............K..a.#",
+    "#.......................########",
+    "#..............................#",
+    "#.................####.........#",
+    "#.EG.P.........................#",
+    "################################",
+    "#..............................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      19,
+      12
+    ],
+    [
+      26,
+      10
+    ],
+    [
+      29,
+      10
+    ],
+    [
+      8,
+      9
+    ],
+    [
+      2,
+      14
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [],
+  "design": {
+    "structure": "key-balcony-portal-shortcut",
+    "chapter": 9,
+    "lesson": "combine",
+    "spatialProfile": "wide-landings",
+    "decision": "Climb to the key before using the far portal to return above the entrance",
+    "signature": {
+      "route": "key-balcony-portal-shortcut",
+      "primaryMechanic": "keys",
+      "secondaryMechanics": [
+        "portal",
+        "vertical-route"
+      ],
+      "trick": "The portal beyond the key folds the long outward climb into a short home drop",
+      "decision": "Climb to the key before using the far portal to return above the entrance",
+      "retryChange": "Land on the key balcony before committing to the return portal"
+    }
+  },
+  "bindings": [],
+  "triggers": []
+}

@@ -1,0 +1,5 @@
+import {LEVELS,CONTENT_SOURCES} from '../src/neon/levels';import {Level} from '../src/core/sim';import {mkdirSync,writeFileSync,readFileSync} from 'node:fs';import {createHash} from 'node:crypto';
+const out='artifacts/campaign-completion';mkdirSync(out,{recursive:true});
+const audit=LEVELS.slice(50).map(m=>{const lv=new Level(m.def),raw=CONTENT_SOURCES.find(r=>r.id===m.id)!;return{id:m.id,name:m.name.ko,structure:raw.design?.signature,chars:[...new Set(m.def.rows.join(''))].sort().join(''),zones:m.def.zones,keys:lv.keys.length,lasers:lv.lasers.length,portals:lv.portals.length,route:m.route,defHash:createHash('sha256').update(JSON.stringify(m.def)).digest('hex')};});
+writeFileSync(out+'/before-definitions.json',JSON.stringify(LEVELS.map(m=>({id:m.id,def:m.def})),null,2));writeFileSync(out+'/audit.json',JSON.stringify(audit,null,2));
+for(let first=51;first<=150;first+=10){const a=audit.filter(x=>x.id>=first&&x.id<first+10);console.log(first+'-'+(first+9),[...new Set(a.map(x=>x.chars).join(''))].sort().join(''),[...new Set(a.flatMap(x=>x.zones.map(z=>z.type)))],a.map(x=>x.id+':'+x.name).join(' / '));}

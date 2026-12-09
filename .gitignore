@@ -1,0 +1,25 @@
+node_modules/
+.godot/
+.godot-xdg/
+dist/
+artifacts/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+*.p8
+*.p12
+*.keystore
+*.jks
+*.mobileprovision
+
+# Local comparison inputs and platform/editor credentials are not build inputs.
+/art/references/
+.godot/export_credentials.cfg
+*.xcuserstate
+xcuserdata/
+DerivedData/
+.build/
+.idea/
+Thumbs.db

@@ -1,0 +1,238 @@
+{
+  "id": 80,
+  "name": {
+    "en": "Gravity Crown",
+    "ko": "중력의 왕관",
+    "ja": "重力の庭 5",
+    "zh": "重力花园 5",
+    "zh-TW": "重力花園 5",
+    "id": "Taman Gravitasi 5",
+    "ms": "Taman Graviti 5",
+    "cs": "Zahrada gravitace 5",
+    "de": "Schwerkraftgarten 5",
+    "es": "Jardín de gravedad 5",
+    "fr": "Jardin de gravité 5",
+    "it": "Giardino gravitazionale 5",
+    "pl": "Ogród grawitacji 5",
+    "pt": "Jardim da gravidade 5",
+    "vi": "Vườn trọng lực 5",
+    "tr": "Yerçekimi Bahçesi 5",
+    "ru": "Сад гравитации 5",
+    "th": "สวนแรงโน้มถ่วง 5",
+    "hi": "गुरुत्व का बगीचा 5"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#......##################......#",
+    "#.........K.......G.K..........#",
+    "#.................G............#",
+    "#.................G............#",
+    "#.................G............#",
+    "#.................G............#",
+    "#.................G............#",
+    "#.................G............#",
+    "#..............#..G............#",
+    "#..............#..G............#",
+    "#..............#..G............#",
+    "#..............#..G............#",
+    "#.P............#..G.......^.E..#",
+    "################################",
+    "#..............................#"
+  ],
+  "zones": [
+    {
+      "type": "g",
+      "c0": 8,
+      "c1": 22,
+      "r0": 3,
+      "r1": 16
+    }
+  ],
+  "route": [
+    [
+      6,
+      15
+    ],
+    [
+      10,
+      4
+    ],
+    [
+      20,
+      4
+    ],
+    [
+      24,
+      13
+    ],
+    [
+      28,
+      15
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      7,
+      2
+    ],
+    [
+      8,
+      2
+    ],
+    [
+      9,
+      2
+    ],
+    [
+      10,
+      2
+    ],
+    [
+      11,
+      2
+    ],
+    [
+      12,
+      2
+    ],
+    [
+      13,
+      2
+    ],
+    [
+      14,
+      2
+    ],
+    [
+      15,
+      2
+    ],
+    [
+      16,
+      2
+    ],
+    [
+      17,
+      2
+    ],
+    [
+      18,
+      2
+    ],
+    [
+      19,
+      2
+    ],
+    [
+      20,
+      2
+    ],
+    [
+      21,
+      2
+    ],
+    [
+      22,
+      2
+    ],
+    [
+      23,
+      2
+    ],
+    [
+      24,
+      2
+    ]
+  ],
+  "design": {
+    "structure": "gravity-crown-key-divider",
+    "chapter": 16,
+    "lesson": "master",
+    "spatialProfile": "split-level",
+    "decision": "Turn toward the near inverted key before committing east, then choose the visible descent lane",
+    "signature": {
+      "route": "gravity-crown-key-divider",
+      "primaryMechanic": "gravity",
+      "secondaryMechanics": [
+        "keys",
+        "gates",
+        "spikes"
+      ],
+      "trick": "The near ceiling objective opens the divider before the far ceiling traverse",
+      "decision": "Turn toward the near inverted key before committing east, then choose the visible descent lane",
+      "retryChange": "Retrieve the near key when the divider stops the ceiling route"
+    }
+  },
+  "bindings": [
+    {
+      "id": "near-ceiling",
+      "type": "key",
+      "cell": [
+        10,
+        4
+      ]
+    },
+    {
+      "id": "ceiling-divider",
+      "type": "gate",
+      "cells": [
+        [
+          18,
+          4
+        ],
+        [
+          18,
+          5
+        ],
+        [
+          18,
+          6
+        ],
+        [
+          18,
+          7
+        ],
+        [
+          18,
+          8
+        ],
+        [
+          18,
+          9
+        ],
+        [
+          18,
+          10
+        ],
+        [
+          18,
+          11
+        ],
+        [
+          18,
+          12
+        ],
+        [
+          18,
+          13
+        ],
+        [
+          18,
+          14
+        ],
+        [
+          18,
+          15
+        ]
+      ],
+      "requiredKeys": [
+        "near-ceiling"
+      ]
+    }
+  ],
+  "triggers": []
+}

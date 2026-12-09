@@ -1,0 +1,55 @@
+{
+  "name": "2.5d-runner-t",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tools/game.test.ts tools/robot-motion.test.ts tools/cape.test.ts tools/ten-stage.test.ts tools/next-ten.test.ts tools/terrain-glitch.test.ts tools/challenges.test.ts tools/chapter-three.test.ts tools/celestial.test.ts tools/chapter-four.test.ts tools/chapter-five.test.ts tools/campaign.test.ts",
+    "solve": "tsx tools/solve.ts",
+    "test:browser": "node tools/browser-check.mjs",
+    "test:smoke": "node tools/smoke-test.mjs http://127.0.0.1:5186 --idle 3 --input 6",
+    "test:art": "node tools/art-check.mjs",
+    "test:arrival": "node tools/arrival-check.mjs",
+    "godot:data": "tsx tools/export-godot.ts",
+    "godot:import": "node tools/godot.mjs import",
+    "godot:test": "node tools/godot.mjs parity && node tools/godot.mjs test",
+    "godot:smoke": "node tools/godot.mjs smoke",
+    "godot:run": "node tools/godot.mjs run",
+    "godot:capture": "node tools/godot.mjs capture",
+    "godot:pack": "node tools/godot.mjs pack",
+    "solve:ten": "tsx tools/solve-ten.ts",
+    "test:ten": "node tools/ten-stage-check.mjs",
+    "solve:next-ten": "tsx tools/solve-next-ten.ts",
+    "test:next-ten": "node tools/next-ten-check.mjs",
+    "test:challenges": "node tools/challenges-check.mjs",
+    "solve:chapter-three": "tsx tools/solve-chapter-three.ts",
+    "test:chapter-three": "node tools/chapter-three-check.mjs",
+    "test:celestial": "node tools/celestial-check.mjs",
+    "solve:chapter-four": "tsx tools/solve-chapter-four.ts",
+    "test:chapter-four": "node tools/chapter-four-check.mjs",
+    "solve:chapter-five": "tsx tools/solve-chapter-five.ts",
+    "test:chapter-five": "node tools/chapter-five-check.mjs",
+    "solve:campaign": "tsx tools/solve-campaign.ts",
+    "test:campaign": "node tools/campaign-check.mjs"
+  },
+  "dependencies": {
+    "phaser": "^3.90.0",
+    "three": "^0.181.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/three": "^0.181.0",
+    "playwright": "^1.56.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.0",
+    "vite": "^6.3.0"
+  },
+  "engines": {
+    "node": ">=22.12.0",
+    "npm": ">=10"
+  }
+}

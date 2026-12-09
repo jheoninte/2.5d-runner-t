@@ -1,0 +1,99 @@
+{
+  "id": 37,
+  "name": {
+    "en": "Rooftop Portal",
+    "ko": "옥상의 문",
+    "ja": "ポータル交差点 2",
+    "zh": "传送交叉口 2",
+    "zh-TW": "傳送交叉口 2",
+    "id": "Simpang Portal 2",
+    "ms": "Simpang Portal 2",
+    "cs": "Křižovatka portálů 2",
+    "de": "Portalkreuzung 2",
+    "es": "Cruce de portales 2",
+    "fr": "Carrefour des portails 2",
+    "it": "Incrocio di portali 2",
+    "pl": "Skrzyżowanie portali 2",
+    "pt": "Encruzilhada de portais 2",
+    "vi": "Giao lộ dịch chuyển 2",
+    "tr": "Portal Kavşağı 2",
+    "ru": "Перекрёсток порталов 2",
+    "th": "ทางแยกประตูมิติ 2",
+    "hi": "पोर्टल चौराहा 2"
+  },
+  "rows": [
+    "################################",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#............a..#..............#",
+    "#.........#####.#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#......b....K..#",
+    "#.E.G.P.........#..#############",
+    "#######B#######.#..............#",
+    "#...............#..............#",
+    "#...............#..............#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      6,
+      14
+    ],
+    [
+      12,
+      9
+    ],
+    [
+      23,
+      13
+    ],
+    [
+      28,
+      13
+    ],
+    [
+      24,
+      13
+    ],
+    [
+      13,
+      9
+    ],
+    [
+      2,
+      14
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [],
+  "design": {
+    "structure": "rooftop-portal-roundtrip",
+    "chapter": 8,
+    "lesson": "develop",
+    "spatialProfile": "offset-ledges",
+    "decision": "Launch diagonally onto the portal shelf, fetch the key and deliberately re-enter the arrival portal",
+    "signature": {
+      "route": "rooftop-portal-roundtrip",
+      "primaryMechanic": "portal",
+      "secondaryMechanics": [
+        "spring",
+        "keys",
+        "gates"
+      ],
+      "trick": "The rooftop portal is also the return route after collecting the remote key",
+      "decision": "Launch diagonally onto the portal shelf, fetch the key and deliberately re-enter the arrival portal",
+      "retryChange": "Return to the same portal after its cooldown instead of looking for a second exit"
+    }
+  },
+  "bindings": [],
+  "triggers": []
+}

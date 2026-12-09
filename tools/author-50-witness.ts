@@ -1,0 +1,28 @@
+import {LEVELS} from '../src/neon/levels';import {solveLevel,replaySolution,applyAct,type Act} from './solver';import {readFileSync,writeFileSync} from 'node:fs';
+const meta=LEVELS[49],route:[number,number][]=[[2,12],[6,10],[12,14],[28,14]];
+const r=solveLevel({...meta,route},18000,undefined,{minJumpTicks:5});
+writeFileSync('artifacts/chapter-five/partial-50.json',JSON.stringify(r));
+if(r.ok){const all=JSON.parse(readFileSync('artifacts/chapter-five/before-witnesses.json','utf8'));all['50']=r.actions;writeFileSync('artifacts/chapter-five/before-witnesses.json',JSON.stringify(all,null,2)+'\n');console.log('FULL search win',r.frames);process.exit(0);}
+const actions:Act[]=[...(r.partialActions??[])],w=replaySolution(meta.def,actions);let held=false;for(const a of actions)held=a.mode!=='n'&&a.mode!=='t'&&a.mode!=='p';
+console.log('prefix',r.bestWp,w.t,w.x,w.y,w.keyMask,w.dead);
+if(w.dead||w.keyMask!==3)throw Error('Prefix did not reach both keys');
+const N:Act={l:false,r:false,mode:'n'},L:Act={l:true,r:false,mode:'n'},R:Act={l:false,r:true,mode:'n'},F:Act={l:true,r:false,mode:'f'},H:Act={l:true,r:false,mode:'h'};
+const step=(a:Act)=>{held=applyAct(w,a,held);actions.push(a);if(w.dead)throw Error(`Died ${w.deathCause} at ${w.t}: ${w.x},${w.y}`);};
+const until=(name:string,fn:()=>boolean,a:Act,max=100)=>{for(let i=0;i<max&&!w.won&&!fn();i++)step(a);if(!w.won&&!fn())throw Error('Timeout '+name);console.log(name,w.t,(w.x+13).toFixed(1),w.y.toFixed(1));};
+const far=w.lv.lasers.findIndex(l=>l.col===24),home=w.lv.lasers.findIndex(l=>l.col===9);
+until('settle',()=>w.onGround&&Math.abs(w.vx)<1,N);
+until('far green',()=>w.laserPhaseAt(far)<5,N);
+until('clear far beam',()=>w.x+13<=23.5*40,L);
+step(F);for(let i=0;i<4;i++)step(H);for(let i=0;i<4;i++)step(N);
+until('land inner bank',()=>w.onGround,N,30);
+until('return through portal',()=>w.x<16*40,R,30);
+until('stop homeward',()=>w.onGround&&Math.abs(w.vx)<1,N);
+until('leave portal',()=>w.x+13<=11.5*40,L,20);
+until('wait bank',()=>w.onGround&&Math.abs(w.vx)<1,N);
+until('home green',()=>w.laserPhaseAt(home)<5,N);
+until('home seam edge',()=>w.x+13<=7.75*40,L);
+step(F);for(let i=0;i<9&&!w.won;i++)step(H);
+until('land home',()=>w.onGround,N,30);
+until('finish',()=>w.won,R,30);
+const a=replaySolution(meta.def,actions),b=replaySolution(meta.def,actions);if(!a.won||a.dead||a.t!==b.t)throw Error('Fresh replay failed');
+const all=JSON.parse(readFileSync('artifacts/chapter-five/before-witnesses.json','utf8'));all['50']=actions;writeFileSync('artifacts/chapter-five/before-witnesses.json',JSON.stringify(all,null,2)+'\n');console.log('PASS FULL50',a.t,actions.length);

@@ -1,0 +1,278 @@
+{
+  "id": 45,
+  "name": {
+    "en": "Twin Summits",
+    "ko": "두 봉우리",
+    "ja": "鍵の金庫 5",
+    "zh": "钥匙宝库 5",
+    "zh-TW": "鑰匙寶庫 5",
+    "id": "Brankas Kunci 5",
+    "ms": "Bilik Kebal Kunci 5",
+    "cs": "Trezor klíčů 5",
+    "de": "Der Schlüsseltresor 5",
+    "es": "La bóveda de llaves 5",
+    "fr": "Le coffre aux clés 5",
+    "it": "La cassaforte 5",
+    "pl": "Skarbiec kluczy 5",
+    "pt": "O cofre das chaves 5",
+    "vi": "Kho chìa khóa 5",
+    "tr": "Anahtar Kasası 5",
+    "ru": "Хранилище ключей 5",
+    "th": "ห้องนิรภัยกุญแจ 5",
+    "hi": "चाबी का खजाना 5"
+  },
+  "rows": [
+    "################################",
+    "#.........................G....#",
+    "#.........................G....#",
+    "#.........................G....#",
+    "#.........................G....#",
+    "#.........................G....#",
+    "#.........................G....#",
+    "#.........................G....#",
+    "#.........................G....#",
+    "#.........................G....#",
+    "#.K.......................G..K.#",
+    "#####.......##HHHH##......G#####",
+    "#.........................G....#",
+    "#....#####...........#####G....#",
+    "#..............PE.........G....#",
+    "################################",
+    "#..............................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      7,
+      12
+    ],
+    [
+      2,
+      10
+    ],
+    [
+      7,
+      12
+    ],
+    [
+      15,
+      10
+    ],
+    [
+      23,
+      12
+    ],
+    [
+      29,
+      10
+    ],
+    [
+      16,
+      14
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      12
+    ],
+    [
+      4,
+      10
+    ],
+    [
+      6,
+      12
+    ],
+    [
+      3,
+      10
+    ],
+    [
+      9,
+      12
+    ],
+    [
+      12,
+      10
+    ],
+    [
+      8,
+      12
+    ],
+    [
+      13,
+      10
+    ],
+    [
+      25,
+      12
+    ],
+    [
+      27,
+      10
+    ],
+    [
+      24,
+      12
+    ],
+    [
+      28,
+      10
+    ],
+    [
+      15,
+      13
+    ],
+    [
+      16,
+      13
+    ]
+  ],
+  "design": {
+    "structure": "twin-summit-key-bridge",
+    "chapter": 9,
+    "lesson": "master",
+    "spatialProfile": "wide-landings",
+    "decision": "Resolve the left peak before crossing the revealed high bridge to the right peak",
+    "signature": {
+      "route": "twin-summit-key-bridge",
+      "primaryMechanic": "keys",
+      "secondaryMechanics": [
+        "hidden-block",
+        "gates"
+      ],
+      "trick": "The left summit key reveals the cross-route and opens the right summit",
+      "decision": "Resolve the left peak before crossing the revealed high bridge to the right peak",
+      "retryChange": "Return via the middle stair instead of dropping immediately to the floor"
+    }
+  },
+  "bindings": [
+    {
+      "id": "left",
+      "type": "key",
+      "cell": [
+        2,
+        10
+      ]
+    },
+    {
+      "id": "right",
+      "type": "key",
+      "cell": [
+        29,
+        10
+      ]
+    },
+    {
+      "id": "summit",
+      "type": "gate",
+      "cells": [
+        [
+          26,
+          1
+        ],
+        [
+          26,
+          2
+        ],
+        [
+          26,
+          3
+        ],
+        [
+          26,
+          4
+        ],
+        [
+          26,
+          5
+        ],
+        [
+          26,
+          6
+        ],
+        [
+          26,
+          7
+        ],
+        [
+          26,
+          8
+        ],
+        [
+          26,
+          9
+        ],
+        [
+          26,
+          10
+        ],
+        [
+          26,
+          11
+        ],
+        [
+          26,
+          12
+        ],
+        [
+          26,
+          13
+        ],
+        [
+          26,
+          14
+        ]
+      ],
+      "requiredKeys": [
+        "left"
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "hiddenBlock",
+      "cells": [
+        [
+          14,
+          11
+        ],
+        [
+          15,
+          11
+        ],
+        [
+          16,
+          11
+        ],
+        [
+          17,
+          11
+        ]
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "unfold",
+      "condition": {
+        "event": "collectKey",
+        "key": "left"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "reveal",
+          "target": "bridge",
+          "delayTicks": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "id": 93,
+  "name": {
+    "en": "Furnace Dive",
+    "ko": "용광로 다이브",
+    "ja": "試練の炉 3",
+    "zh": "试炼熔炉 3",
+    "zh-TW": "試煉熔爐 3",
+    "id": "Ujian Berat 3",
+    "ms": "Ujian Getir 3",
+    "cs": "Zkouška ohněm 3",
+    "de": "Feuerprobe 3",
+    "es": "El crisol 3",
+    "fr": "Le creuset 3",
+    "it": "Il crogiolo 3",
+    "pl": "Próba ognia 3",
+    "pt": "O crisol 3",
+    "vi": "Lò thử thách 3",
+    "tr": "Sınav Ocağı 3",
+    "ru": "Горнило 3",
+    "th": "บททดสอบ 3",
+    "hi": "कड़ी परीक्षा 3"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#.........................K....#",
+    "#.....................##>>>#####",
+    "#.......................L......#",
+    "#.......................L......#",
+    "#............K..........L......#",
+    "#..........######B#.....L......#",
+    "#.......................L......#",
+    "#.......................L......#",
+    "#..P....................L....E.#",
+    "######B###..........############",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      5,
+      15
+    ],
+    [
+      13,
+      11
+    ],
+    [
+      16,
+      11
+    ],
+    [
+      26,
+      7
+    ],
+    [
+      21,
+      10
+    ],
+    [
+      21,
+      15
+    ],
+    [
+      29,
+      15
+    ]
+  ],
+  "tombs": 1,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      24,
+      9
+    ],
+    [
+      24,
+      10
+    ],
+    [
+      24,
+      11
+    ],
+    [
+      24,
+      12
+    ],
+    [
+      24,
+      13
+    ],
+    [
+      24,
+      14
+    ],
+    [
+      24,
+      15
+    ]
+  ],
+  "design": {
+    "structure": "summit-current-dive-under-beam",
+    "chapter": 19,
+    "lesson": "twist",
+    "spatialProfile": "return-spur",
+    "decision": "Link two flights, brake against the summit current and read the beam before the low return",
+    "signature": {
+      "route": "summit-current-dive-under-beam",
+      "primaryMechanic": "spring",
+      "secondaryMechanics": [
+        "belt",
+        "laser",
+        "keys"
+      ],
+      "trick": "The lower divider is harmless on the high ascent but blocks the final ground return",
+      "decision": "Link two flights, brake against the summit current and read the beam before the low return",
+      "retryChange": "Use the high bank to choose when to descend rather than dropping into an active divider"
+    }
+  },
+  "bindings": [],
+  "triggers": [],
+  "lasers": [
+    {
+      "id": "descent-divider",
+      "cells": [
+        [
+          24,
+          9
+        ],
+        [
+          24,
+          10
+        ],
+        [
+          24,
+          11
+        ],
+        [
+          24,
+          12
+        ],
+        [
+          24,
+          13
+        ],
+        [
+          24,
+          14
+        ],
+        [
+          24,
+          15
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 120,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 45,
+      "initiallyEnabled": true
+    }
+  ]
+}

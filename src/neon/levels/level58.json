@@ -1,0 +1,115 @@
+{
+  "id": 58,
+  "name": {
+    "en": "Clockwork Bridge",
+    "ko": "시계 다리",
+    "ja": "時計仕掛け 3",
+    "zh": "时钟机关 3",
+    "zh-TW": "時鐘機關 3",
+    "id": "Mesin Jam 3",
+    "ms": "Jentera Jam 3",
+    "cs": "Hodinový stroj 3",
+    "de": "Uhrwerk 3",
+    "es": "Mecanismo 3",
+    "fr": "Mécanique 3",
+    "it": "Ingranaggi 3",
+    "pl": "Mechanizm zegara 3",
+    "pt": "Engrenagens 3",
+    "vi": "Bộ máy đồng hồ 3",
+    "tr": "Saat Mekanizması 3",
+    "ru": "Часовой механизм 3",
+    "th": "กลไกนาฬิกา 3",
+    "hi": "घड़ी का तंत्र 3"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#....E..................b......#",
+    "#..##########DDDDDDDDD########.#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#...P.....................K..a.#",
+    "########DDDDDDDDDDD#############",
+    "#..............................#",
+    "################################"
+  ],
+  "zones": [],
+  "route": [
+    [
+      6,
+      14
+    ],
+    [
+      13,
+      14
+    ],
+    [
+      26,
+      14
+    ],
+    [
+      29,
+      14
+    ],
+    [
+      24,
+      9
+    ],
+    [
+      22,
+      9
+    ],
+    [
+      17,
+      9
+    ],
+    [
+      5,
+      9
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      4,
+      16
+    ],
+    [
+      26,
+      16
+    ],
+    [
+      29,
+      16
+    ]
+  ],
+  "design": {
+    "structure": "clock-bridge-portal-loop",
+    "chapter": 12,
+    "lesson": "twist",
+    "spatialProfile": "return-spur",
+    "decision": "Retrieve the lower key, then observe the upper return bridge from its permanent bank",
+    "signature": {
+      "route": "clock-bridge-portal-loop",
+      "primaryMechanic": "blinking-floor",
+      "secondaryMechanics": [
+        "portal",
+        "keys"
+      ],
+      "trick": "The portal leads to a second bridge whose phase differs from the lower outward route",
+      "decision": "Retrieve the lower key, then observe the upper return bridge from its permanent bank",
+      "retryChange": "If the upper crossing is missed, loop through the lower portal instead of chasing a vanished landing"
+    }
+  },
+  "bindings": [],
+  "triggers": []
+}

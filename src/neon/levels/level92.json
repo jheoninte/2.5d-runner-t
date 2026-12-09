@@ -1,0 +1,249 @@
+{
+  "id": 92,
+  "name": {
+    "en": "Endless Zigzag",
+    "ko": "끝없는 지그재그",
+    "ja": "試練の炉 2",
+    "zh": "试炼熔炉 2",
+    "zh-TW": "試煉熔爐 2",
+    "id": "Ujian Berat 2",
+    "ms": "Ujian Getir 2",
+    "cs": "Zkouška ohněm 2",
+    "de": "Feuerprobe 2",
+    "es": "El crisol 2",
+    "fr": "Le creuset 2",
+    "it": "Il crogiolo 2",
+    "pl": "Próba ognia 2",
+    "pt": "O crisol 2",
+    "vi": "Lò thử thách 2",
+    "tr": "Sınav Ocağı 2",
+    "ru": "Горнило 2",
+    "th": "บททดสอบ 2",
+    "hi": "कड़ी परीक्षा 2"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#.....E.......K......L.........#",
+    "#...###########>>>##.L.........#",
+    "#....................L....K....#",
+    "#....................L.##<<<##.#",
+    "#....................L.........#",
+    "#...............#>>##..........#",
+    "#..............................#",
+    "#.......#>>##..................#",
+    "#..P...........................#",
+    "######.........................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      10,
+      13
+    ],
+    [
+      18,
+      11
+    ],
+    [
+      26,
+      9
+    ],
+    [
+      18,
+      7
+    ],
+    [
+      14,
+      7
+    ],
+    [
+      6,
+      7
+    ]
+  ],
+  "tombs": 1,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      21,
+      7
+    ],
+    [
+      21,
+      8
+    ],
+    [
+      21,
+      9
+    ],
+    [
+      21,
+      10
+    ],
+    [
+      21,
+      11
+    ],
+    [
+      5,
+      15
+    ],
+    [
+      8,
+      13
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      9,
+      13
+    ],
+    [
+      12,
+      13
+    ],
+    [
+      16,
+      11
+    ],
+    [
+      11,
+      13
+    ],
+    [
+      17,
+      11
+    ],
+    [
+      20,
+      11
+    ],
+    [
+      23,
+      9
+    ],
+    [
+      19,
+      11
+    ],
+    [
+      24,
+      9
+    ],
+    [
+      19,
+      7
+    ],
+    [
+      18,
+      7
+    ]
+  ],
+  "design": {
+    "structure": "belt-zigzag-high-return",
+    "chapter": 19,
+    "lesson": "develop",
+    "spatialProfile": "return-spur",
+    "decision": "Brake on the last terrace, cross its beam and turn onto the upper return",
+    "signature": {
+      "route": "belt-zigzag-high-return",
+      "primaryMechanic": "belt",
+      "secondaryMechanics": [
+        "laser",
+        "keys"
+      ],
+      "trick": "The outward climb accelerates then resists; the summit reverses the high home current",
+      "decision": "Brake on the last terrace, cross its beam and turn onto the upper return",
+      "retryChange": "Use the permanent terrace corners before each jump and read the upper arrows after the pickup"
+    }
+  },
+  "bindings": [
+    {
+      "id": "summit",
+      "type": "key",
+      "cell": [
+        26,
+        9
+      ]
+    },
+    {
+      "id": "return-current",
+      "type": "belt",
+      "cells": [
+        [
+          15,
+          8
+        ],
+        [
+          16,
+          8
+        ],
+        [
+          17,
+          8
+        ]
+      ]
+    }
+  ],
+  "triggers": [
+    {
+      "id": "turn-current",
+      "condition": {
+        "event": "collectKey",
+        "key": "summit"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "setBeltDirection",
+          "target": "return-current",
+          "delayTicks": 1,
+          "direction": -1
+        }
+      ]
+    }
+  ],
+  "lasers": [
+    {
+      "id": "summit-window",
+      "cells": [
+        [
+          21,
+          7
+        ],
+        [
+          21,
+          8
+        ],
+        [
+          21,
+          9
+        ],
+        [
+          21,
+          10
+        ],
+        [
+          21,
+          11
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 120,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 90,
+      "initiallyEnabled": true
+    }
+  ]
+}

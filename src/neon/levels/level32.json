@@ -1,0 +1,209 @@
+{
+  "id": 32,
+  "name": {
+    "en": "Folded Sky",
+    "ko": "접힌 하늘",
+    "ja": "空への階段 2",
+    "zh": "天空阶梯 2",
+    "zh-TW": "天空階梯 2",
+    "id": "Menuju Langit 2",
+    "ms": "Menuju Langit 2",
+    "cs": "Vzhůru k nebi 2",
+    "de": "Himmelwärts 2",
+    "es": "Hacia el cielo 2",
+    "fr": "Vers le ciel 2",
+    "it": "Verso il cielo 2",
+    "pl": "Ku niebu 2",
+    "pt": "Rumo ao céu 2",
+    "vi": "Lên trời cao 2",
+    "tr": "Gökyüzüne 2",
+    "ru": "Ввысь 2",
+    "th": "สู่ท้องฟ้า 2",
+    "hi": "आकाश की ओर 2"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#.....E........................#",
+    "#...####HHHHHH####.............#",
+    "#.......................K......#",
+    "#....................######....#",
+    "#..............................#",
+    "#..............####............#",
+    "#..............................#",
+    "#.......####...................#",
+    "#..P...........................#",
+    "######.........................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      10,
+      13
+    ],
+    [
+      17,
+      11
+    ],
+    [
+      24,
+      9
+    ],
+    [
+      16,
+      7
+    ],
+    [
+      11,
+      7
+    ],
+    [
+      6,
+      7
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      15
+    ],
+    [
+      8,
+      13
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      9,
+      13
+    ],
+    [
+      11,
+      13
+    ],
+    [
+      15,
+      11
+    ],
+    [
+      10,
+      13
+    ],
+    [
+      16,
+      11
+    ],
+    [
+      18,
+      11
+    ],
+    [
+      21,
+      9
+    ],
+    [
+      17,
+      11
+    ],
+    [
+      22,
+      9
+    ],
+    [
+      17,
+      7
+    ],
+    [
+      16,
+      7
+    ]
+  ],
+  "design": {
+    "structure": "revealed-upper-switchback",
+    "chapter": 7,
+    "lesson": "develop",
+    "spatialProfile": "offset-ledges",
+    "decision": "Climb right, then follow the newly unfolded bridge back toward the upper-left exit",
+    "signature": {
+      "route": "revealed-upper-switchback",
+      "primaryMechanic": "vertical-route",
+      "secondaryMechanics": [
+        "keys",
+        "hidden-block"
+      ],
+      "trick": "The summit key reveals a six-cell bridge across the upper return",
+      "decision": "Climb right, then follow the newly unfolded bridge back toward the upper-left exit",
+      "retryChange": "Turn at the key and use the upper step rather than dropping to the outward route"
+    }
+  },
+  "bindings": [
+    {
+      "id": "summit-key",
+      "type": "key",
+      "cell": [
+        24,
+        9
+      ]
+    },
+    {
+      "id": "folded-step",
+      "type": "hiddenBlock",
+      "cells": [
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          12,
+          8
+        ],
+        [
+          13,
+          8
+        ]
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "unfold-return",
+      "condition": {
+        "event": "collectKey",
+        "key": "summit-key"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "reveal",
+          "target": "folded-step",
+          "delayTicks": 1
+        }
+      ]
+    }
+  ]
+}

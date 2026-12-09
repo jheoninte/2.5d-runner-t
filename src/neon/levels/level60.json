@@ -1,0 +1,208 @@
+{
+  "id": 60,
+  "name": {
+    "en": "Timefall",
+    "ko": "시간의 폭포",
+    "ja": "時計仕掛け 5",
+    "zh": "时钟机关 5",
+    "zh-TW": "時鐘機關 5",
+    "id": "Mesin Jam 5",
+    "ms": "Jentera Jam 5",
+    "cs": "Hodinový stroj 5",
+    "de": "Uhrwerk 5",
+    "es": "Mecanismo 5",
+    "fr": "Mécanique 5",
+    "it": "Ingranaggi 5",
+    "pl": "Mechanizm zegara 5",
+    "pt": "Engrenagens 5",
+    "vi": "Bộ máy đồng hồ 5",
+    "tr": "Saat Mekanizması 5",
+    "ru": "Часовой механизм 5",
+    "th": "กลไกนาฬิกา 5",
+    "hi": "घड़ी का तंत्र 5"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..bP..........................#",
+    "#########............L.........#",
+    "#....................L.........#",
+    "#....................L.........#",
+    "#.................K..L.........#",
+    "#.........##DDDDDDD##L#........#",
+    "#....................L.........#",
+    "#....................L.........#",
+    "#..E.................L....K....#",
+    "###########..........L##DDDD#..#",
+    "#....................L.......a.#",
+    "################################",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      10,
+      9
+    ],
+    [
+      18,
+      9
+    ],
+    [
+      20,
+      9
+    ],
+    [
+      22,
+      9
+    ],
+    [
+      26,
+      13
+    ],
+    [
+      29,
+      15
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      9,
+      7
+    ],
+    [
+      3,
+      13
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      21,
+      6
+    ],
+    [
+      21,
+      7
+    ],
+    [
+      21,
+      8
+    ],
+    [
+      21,
+      9
+    ],
+    [
+      21,
+      10
+    ],
+    [
+      21,
+      11
+    ],
+    [
+      21,
+      12
+    ],
+    [
+      21,
+      13
+    ],
+    [
+      21,
+      14
+    ],
+    [
+      21,
+      15
+    ],
+    [
+      3,
+      15
+    ],
+    [
+      26,
+      15
+    ]
+  ],
+  "design": {
+    "structure": "timed-waterfall-recovery-loop",
+    "chapter": 12,
+    "lesson": "master",
+    "spatialProfile": "return-spur",
+    "decision": "Collect the middle key, read the beam from stone, then choose the lower pickup and return loop",
+    "signature": {
+      "route": "timed-waterfall-recovery-loop",
+      "primaryMechanic": "blinking-floor",
+      "secondaryMechanics": [
+        "laser",
+        "portal",
+        "keys"
+      ],
+      "trick": "A descending route combines two floor phases with one tall beam and a recovery loop",
+      "decision": "Collect the middle key, read the beam from stone, then choose the lower pickup and return loop",
+      "retryChange": "Use the lower portal to recover a missed upper objective; never wait on the blinking strip"
+    }
+  },
+  "bindings": [],
+  "triggers": [],
+  "lasers": [
+    {
+      "id": "waterfall",
+      "cells": [
+        [
+          21,
+          6
+        ],
+        [
+          21,
+          7
+        ],
+        [
+          21,
+          8
+        ],
+        [
+          21,
+          9
+        ],
+        [
+          21,
+          10
+        ],
+        [
+          21,
+          11
+        ],
+        [
+          21,
+          12
+        ],
+        [
+          21,
+          13
+        ],
+        [
+          21,
+          14
+        ],
+        [
+          21,
+          15
+        ]
+      ],
+      "periodTicks": 192,
+      "safeTicks": 120,
+      "warningTicks": 24,
+      "phaseOffsetTicks": 96,
+      "initiallyEnabled": true
+    }
+  ]
+}

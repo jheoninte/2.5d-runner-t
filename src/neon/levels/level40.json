@@ -1,0 +1,141 @@
+{
+  "id": 40,
+  "name": {
+    "en": "Spatial Crown",
+    "ko": "공간의 왕관",
+    "ja": "ポータル交差点 5",
+    "zh": "传送交叉口 5",
+    "zh-TW": "傳送交叉口 5",
+    "id": "Simpang Portal 5",
+    "ms": "Simpang Portal 5",
+    "cs": "Křižovatka portálů 5",
+    "de": "Portalkreuzung 5",
+    "es": "Cruce de portales 5",
+    "fr": "Carrefour des portails 5",
+    "it": "Incrocio di portali 5",
+    "pl": "Skrzyżowanie portali 5",
+    "pt": "Encruzilhada de portais 5",
+    "vi": "Giao lộ dịch chuyển 5",
+    "tr": "Portal Kavşağı 5",
+    "ru": "Перекрёсток порталов 5",
+    "th": "ทางแยกประตูมิติ 5",
+    "hi": "पोर्टल चौराहा 5"
+  },
+  "rows": [
+    "################################",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#......b...R...#",
+    "#...............#...##########.#",
+    "#...r......2....#..............#",
+    "#######HH######.#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#..P.........a..#...1.......K..#",
+    "###############.#.##############",
+    "#...............#..............#",
+    "#...............#..............#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      12,
+      14
+    ],
+    [
+      23,
+      7
+    ],
+    [
+      25,
+      7
+    ],
+    [
+      28,
+      14
+    ],
+    [
+      21,
+      14
+    ],
+    [
+      11,
+      9
+    ],
+    [
+      4,
+      9
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [],
+  "design": {
+    "structure": "portal-crown-home-loop",
+    "chapter": 8,
+    "lesson": "master",
+    "spatialProfile": "offset-ledges",
+    "decision": "Approach the high goal, descend for the key, and choose the second portal pair to reach its final destination",
+    "signature": {
+      "route": "portal-crown-home-loop",
+      "primaryMechanic": "portal",
+      "secondaryMechanics": [
+        "fleeing-exit",
+        "keys",
+        "hidden-block"
+      ],
+      "trick": "The goal flees across the divider and the lower key reveals the final home bridge",
+      "decision": "Approach the high goal, descend for the key, and choose the second portal pair to reach its final destination",
+      "retryChange": "Complete the lower key loop instead of chasing the goal back through the outward portal"
+    }
+  },
+  "bindings": [
+    {
+      "id": "crown-key",
+      "type": "key",
+      "cell": [
+        28,
+        14
+      ]
+    },
+    {
+      "id": "home-bridge",
+      "type": "hiddenBlock",
+      "cells": [
+        [
+          7,
+          10
+        ],
+        [
+          8,
+          10
+        ]
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "reveal-homecoming",
+      "condition": {
+        "event": "collectKey",
+        "key": "crown-key"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "reveal",
+          "target": "home-bridge",
+          "delayTicks": 1
+        }
+      ]
+    }
+  ]
+}

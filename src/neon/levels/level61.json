@@ -1,0 +1,247 @@
+{
+  "id": 61,
+  "name": {
+    "en": "Courage to Return",
+    "ko": "되돌아갈 용기",
+    "ja": "遠い帰り道 1",
+    "zh": "漫长归途 1",
+    "zh-TW": "漫長歸途 1",
+    "id": "Jalan Pulang Panjang 1",
+    "ms": "Jalan Pulang Jauh 1",
+    "cs": "Dlouhá cesta domů 1",
+    "de": "Der lange Heimweg 1",
+    "es": "El largo regreso 1",
+    "fr": "Le long retour 1",
+    "it": "Il lungo ritorno 1",
+    "pl": "Długa droga do domu 1",
+    "pt": "O longo retorno 1",
+    "vi": "Đường về xa 1",
+    "tr": "Uzun Dönüş 1",
+    "ru": "Долгий путь домой 1",
+    "th": "ทางกลับอันยาวไกล 1",
+    "hi": "घर की लंबी राह 1"
+  },
+  "rows": [
+    "################################",
+    "#...................G..........#",
+    "#...................G..........#",
+    "#...................G..........#",
+    "#...................G..........#",
+    "#...................G..........#",
+    "#...................G..........#",
+    "#...................G..........#",
+    "#...................G..........#",
+    "#...................G..........#",
+    "#...............E...G..........#",
+    "#............##HHH##G..........#",
+    "#...................G..........#",
+    "#...................G.##FF##...#",
+    "#..K...........P....G.......K..#",
+    "################################",
+    "#..............................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      3,
+      14
+    ],
+    [
+      28,
+      14
+    ],
+    [
+      25,
+      12
+    ],
+    [
+      16,
+      10
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      22,
+      12
+    ],
+    [
+      19,
+      10
+    ],
+    [
+      23,
+      12
+    ],
+    [
+      18,
+      10
+    ],
+    [
+      15,
+      13
+    ]
+  ],
+  "design": {
+    "structure": "reactive-key-hub-return",
+    "chapter": 13,
+    "lesson": "introduce",
+    "spatialProfile": "split-level",
+    "decision": "Retrieve the left key, commit to the right branch, then climb the permanent corners of the reacting stair",
+    "signature": {
+      "route": "reactive-key-hub-return",
+      "primaryMechanic": "keys",
+      "secondaryMechanics": [
+        "triggered-crumble",
+        "hidden-block",
+        "gates"
+      ],
+      "trick": "The far pickup reveals the central finish while warning on the only raised return stair",
+      "decision": "Retrieve the left key, commit to the right branch, then climb the permanent corners of the reacting stair",
+      "retryChange": "Prepare the raised return before picking up the far key"
+    }
+  },
+  "bindings": [
+    {
+      "id": "left",
+      "type": "key",
+      "cell": [
+        3,
+        14
+      ]
+    },
+    {
+      "id": "right",
+      "type": "key",
+      "cell": [
+        28,
+        14
+      ]
+    },
+    {
+      "id": "right-room",
+      "type": "gate",
+      "cells": [
+        [
+          20,
+          1
+        ],
+        [
+          20,
+          2
+        ],
+        [
+          20,
+          3
+        ],
+        [
+          20,
+          4
+        ],
+        [
+          20,
+          5
+        ],
+        [
+          20,
+          6
+        ],
+        [
+          20,
+          7
+        ],
+        [
+          20,
+          8
+        ],
+        [
+          20,
+          9
+        ],
+        [
+          20,
+          10
+        ],
+        [
+          20,
+          11
+        ],
+        [
+          20,
+          12
+        ],
+        [
+          20,
+          13
+        ],
+        [
+          20,
+          14
+        ]
+      ],
+      "requiredKeys": [
+        "left"
+      ]
+    },
+    {
+      "id": "stair",
+      "type": "crumble",
+      "cells": [
+        [
+          24,
+          13
+        ],
+        [
+          25,
+          13
+        ]
+      ],
+      "activation": "trigger"
+    },
+    {
+      "id": "finish",
+      "type": "hiddenBlock",
+      "cells": [
+        [
+          15,
+          11
+        ],
+        [
+          16,
+          11
+        ],
+        [
+          17,
+          11
+        ]
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "right-reaction",
+      "condition": {
+        "event": "collectKey",
+        "key": "right"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "startCrumble",
+          "target": "stair",
+          "delayTicks": 24
+        },
+        {
+          "cmd": "reveal",
+          "target": "finish",
+          "delayTicks": 1
+        }
+      ]
+    }
+  ]
+}

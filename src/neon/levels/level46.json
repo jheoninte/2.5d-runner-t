@@ -1,0 +1,216 @@
+{
+  "id": 46,
+  "name": {
+    "en": "Wait for Green",
+    "ko": "초록불을 기다려",
+    "ja": "レーザーのリズム 1",
+    "zh": "激光节奏 1",
+    "zh-TW": "雷射節奏 1",
+    "id": "Irama Laser 1",
+    "ms": "Irama Laser 1",
+    "cs": "Laserový rytmus 1",
+    "de": "Lasertakt 1",
+    "es": "Ritmo láser 1",
+    "fr": "Rythme laser 1",
+    "it": "Ritmo laser 1",
+    "pl": "Laserowy rytm 1",
+    "pt": "Ritmo laser 1",
+    "vi": "Nhịp laser 1",
+    "tr": "Lazer Ritmi 1",
+    "ru": "Лазерный ритм 1",
+    "th": "จังหวะเลเซอร์ 1",
+    "hi": "लेज़र की लय 1"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#.............L................#",
+    "#.............L................#",
+    "#.............L................#",
+    "#.............L................#",
+    "#.EG.P...S....L............K...#",
+    "####################FF##########",
+    "#..............................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      12,
+      14
+    ],
+    [
+      15,
+      14
+    ],
+    [
+      27,
+      14
+    ],
+    [
+      23,
+      14
+    ],
+    [
+      19,
+      14
+    ],
+    [
+      15,
+      14
+    ],
+    [
+      11,
+      14
+    ],
+    [
+      7,
+      14
+    ],
+    [
+      2,
+      14
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      14,
+      10
+    ],
+    [
+      14,
+      11
+    ],
+    [
+      14,
+      12
+    ],
+    [
+      14,
+      13
+    ],
+    [
+      14,
+      14
+    ]
+  ],
+  "design": {
+    "structure": "first-beam-changed-return",
+    "chapter": 10,
+    "lesson": "introduce",
+    "spatialProfile": "wide-landings",
+    "decision": "Read the first beam, then jump the changed return seam and the revealed home hazard",
+    "signature": {
+      "route": "first-beam-changed-return",
+      "primaryMechanic": "laser",
+      "secondaryMechanics": [
+        "keys",
+        "triggered-crumble",
+        "hidden-spike"
+      ],
+      "trick": "The far key wakes the cracked return seam and the previously quiet home teeth",
+      "decision": "Read the first beam, then jump the changed return seam and the revealed home hazard",
+      "retryChange": "The key changes what was safe; use the permanent banks instead of walking the same line home"
+    }
+  },
+  "bindings": [
+    {
+      "id": "far-key",
+      "type": "key",
+      "cell": [
+        27,
+        14
+      ]
+    },
+    {
+      "id": "return-seam",
+      "type": "crumble",
+      "cells": [
+        [
+          20,
+          15
+        ],
+        [
+          21,
+          15
+        ]
+      ],
+      "activation": "trigger"
+    },
+    {
+      "id": "home-teeth",
+      "type": "hiddenSpike",
+      "cell": [
+        9,
+        14
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "return-is-not-the-outbound",
+      "condition": {
+        "event": "collectKey",
+        "key": "far-key"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "startCrumble",
+          "target": "return-seam",
+          "delayTicks": 36
+        },
+        {
+          "cmd": "reveal",
+          "target": "home-teeth",
+          "delayTicks": 18
+        }
+      ]
+    }
+  ],
+  "lasers": [
+    {
+      "id": "crossing",
+      "cells": [
+        [
+          14,
+          10
+        ],
+        [
+          14,
+          11
+        ],
+        [
+          14,
+          12
+        ],
+        [
+          14,
+          13
+        ],
+        [
+          14,
+          14
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 110,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": true
+    }
+  ]
+}

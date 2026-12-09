@@ -1,0 +1,310 @@
+{
+  "id": 70,
+  "name": {
+    "en": "End of the Loop",
+    "ko": "고리의 끝",
+    "ja": "ネオン飛行 5",
+    "zh": "霓虹飞行 5",
+    "zh-TW": "霓虹飛行 5",
+    "id": "Terbang Neon 5",
+    "ms": "Penerbangan Neon 5",
+    "cs": "Neonový let 5",
+    "de": "Neonflug 5",
+    "es": "Vuelo neón 5",
+    "fr": "Vol néon 5",
+    "it": "Volo al neon 5",
+    "pl": "Neonowy lot 5",
+    "pt": "Voo neon 5",
+    "vi": "Chuyến bay neon 5",
+    "tr": "Neon Uçuş 5",
+    "ru": "Неоновый полёт 5",
+    "th": "บินนีออน 5",
+    "hi": "नियॉन उड़ान 5"
+  },
+  "rows": [
+    "################################",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...........2...#..............#",
+    "#.........#####.#..............#",
+    "#..E.....L......#........L.....#",
+    "####FF##.L......#........L.....#",
+    "#........L...a..#........L.K.1.#",
+    "#........L#####.#........L######",
+    "#........L......#........L.....#",
+    "#........L......#........L.....#",
+    "#........L......#........L.....#",
+    "#..P.K...L......#...b....L.....#",
+    "#######B#######.#.#####B########",
+    "#...............#..............#",
+    "#...............#..............#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      5,
+      14
+    ],
+    [
+      6,
+      14
+    ],
+    [
+      12,
+      9
+    ],
+    [
+      13,
+      9
+    ],
+    [
+      20,
+      14
+    ],
+    [
+      22,
+      14
+    ],
+    [
+      27,
+      9
+    ],
+    [
+      29,
+      9
+    ],
+    [
+      12,
+      5
+    ],
+    [
+      7,
+      7
+    ],
+    [
+      3,
+      7
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      9,
+      7
+    ],
+    [
+      25,
+      7
+    ],
+    [
+      9,
+      8
+    ],
+    [
+      25,
+      8
+    ],
+    [
+      9,
+      9
+    ],
+    [
+      25,
+      9
+    ],
+    [
+      9,
+      10
+    ],
+    [
+      25,
+      10
+    ],
+    [
+      9,
+      11
+    ],
+    [
+      25,
+      11
+    ],
+    [
+      9,
+      12
+    ],
+    [
+      25,
+      12
+    ],
+    [
+      9,
+      13
+    ],
+    [
+      25,
+      13
+    ],
+    [
+      9,
+      14
+    ],
+    [
+      25,
+      14
+    ],
+    [
+      13,
+      8
+    ]
+  ],
+  "design": {
+    "structure": "two-room-spring-flight-crown",
+    "chapter": 14,
+    "lesson": "master",
+    "spatialProfile": "split-level",
+    "decision": "Read each launch window separately, then choose a deep final landing or jump between permanent home islands",
+    "signature": {
+      "route": "two-room-spring-flight-crown",
+      "primaryMechanic": "spring",
+      "secondaryMechanics": [
+        "laser",
+        "portal",
+        "keys",
+        "triggered-crumble"
+      ],
+      "trick": "The far room has a faster clock; the final arrival warns before a small home-bridge gap opens",
+      "decision": "Read each launch window separately, then choose a deep final landing or jump between permanent home islands",
+      "retryChange": "Wait off the spring for a fresh far-room window and aim at the permanent final landing pads"
+    }
+  },
+  "bindings": [
+    {
+      "id": "last-gap",
+      "type": "crumble",
+      "cells": [
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          8
+        ]
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "home-arrival",
+      "condition": {
+        "event": "enterZone",
+        "region": {
+          "c0": 10,
+          "r0": 4,
+          "c1": 14,
+          "r1": 5
+        }
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "startCrumble",
+          "target": "last-gap",
+          "delayTicks": 18
+        }
+      ]
+    }
+  ],
+  "lasers": [
+    {
+      "id": "near-flight",
+      "cells": [
+        [
+          9,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          9,
+          14
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 120,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "far-flight",
+      "cells": [
+        [
+          25,
+          7
+        ],
+        [
+          25,
+          8
+        ],
+        [
+          25,
+          9
+        ],
+        [
+          25,
+          10
+        ],
+        [
+          25,
+          11
+        ],
+        [
+          25,
+          12
+        ],
+        [
+          25,
+          13
+        ],
+        [
+          25,
+          14
+        ]
+      ],
+      "periodTicks": 150,
+      "safeTicks": 95,
+      "warningTicks": 25,
+      "phaseOffsetTicks": 120,
+      "initiallyEnabled": true
+    }
+  ]
+}

@@ -1,0 +1,319 @@
+{
+  "id": 90,
+  "name": {
+    "en": "Inside the Lie",
+    "ko": "거짓말의 안쪽",
+    "ja": "偽りの地平線 5",
+    "zh": "虚假地平线 5",
+    "zh-TW": "虛假地平線 5",
+    "id": "Cakrawala Palsu 5",
+    "ms": "Ufuk Palsu 5",
+    "cs": "Falešné obzory 5",
+    "de": "Falsche Horizonte 5",
+    "es": "Falsos horizontes 5",
+    "fr": "Faux horizons 5",
+    "it": "Falsi orizzonti 5",
+    "pl": "Fałszywe horyzonty 5",
+    "pt": "Falsos horizontes 5",
+    "vi": "Chân trời giả 5",
+    "tr": "Sahte Ufuklar 5",
+    "ru": "Ложные горизонты 5",
+    "th": "ขอบฟ้าลวง 5",
+    "hi": "झूठे क्षितिज 5"
+  },
+  "rows": [
+    "################################",
+    "#.................G............#",
+    "#.................G............#",
+    "#.................G............#",
+    "#.................G............#",
+    "#..P..............G........K.a.#",
+    "########NNNNNNNNNNG#####>>>>####",
+    "#.................G............#",
+    "#.................G............#",
+    "#.................G............#",
+    "#..............#B#G............#",
+    "#..........K......G............#",
+    "#........#####....G............#",
+    "#.................G............#",
+    "#.E..b###.........G............#",
+    "###FF###########################",
+    "#..............................#",
+    "#########......................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      7,
+      5
+    ],
+    [
+      11,
+      11
+    ],
+    [
+      16,
+      9
+    ],
+    [
+      27,
+      5
+    ],
+    [
+      29,
+      5
+    ],
+    [
+      5,
+      14
+    ],
+    [
+      2,
+      14
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      13,
+      11
+    ],
+    [
+      15,
+      9
+    ],
+    [
+      12,
+      11
+    ],
+    [
+      16,
+      9
+    ],
+    [
+      9,
+      14
+    ],
+    [
+      10,
+      14
+    ],
+    [
+      11,
+      14
+    ],
+    [
+      12,
+      14
+    ],
+    [
+      13,
+      14
+    ],
+    [
+      2,
+      16
+    ],
+    [
+      5,
+      16
+    ],
+    [
+      6,
+      16
+    ],
+    [
+      7,
+      16
+    ],
+    [
+      8,
+      16
+    ]
+  ],
+  "design": {
+    "structure": "inside-the-lie-basin-launch-loop",
+    "chapter": 18,
+    "lesson": "master",
+    "spatialProfile": "return-spur",
+    "decision": "Accept the useful fall, counter-steer after the summit pickup and brake into the last home crossing",
+    "signature": {
+      "route": "inside-the-lie-basin-launch-loop",
+      "primaryMechanic": "ghost-floor",
+      "secondaryMechanics": [
+        "spring",
+        "keys",
+        "portal",
+        "gates",
+        "belt",
+        "crumble"
+      ],
+      "trick": "The false upper line hides the key chamber; the far pickup resists the final portal and the home seam warns after arrival",
+      "decision": "Accept the useful fall, counter-steer after the summit pickup and brake into the last home crossing",
+      "retryChange": "Recover through the low permanent stair if the key chamber was missed"
+    }
+  },
+  "bindings": [
+    {
+      "id": "chamber",
+      "type": "key",
+      "cell": [
+        11,
+        11
+      ]
+    },
+    {
+      "id": "ascent-divider",
+      "type": "gate",
+      "cells": [
+        [
+          18,
+          1
+        ],
+        [
+          18,
+          2
+        ],
+        [
+          18,
+          3
+        ],
+        [
+          18,
+          4
+        ],
+        [
+          18,
+          5
+        ],
+        [
+          18,
+          6
+        ],
+        [
+          18,
+          7
+        ],
+        [
+          18,
+          8
+        ],
+        [
+          18,
+          9
+        ],
+        [
+          18,
+          10
+        ],
+        [
+          18,
+          11
+        ],
+        [
+          18,
+          12
+        ],
+        [
+          18,
+          13
+        ],
+        [
+          18,
+          14
+        ]
+      ],
+      "requiredKeys": [
+        "chamber"
+      ]
+    },
+    {
+      "id": "upper-key",
+      "type": "key",
+      "cell": [
+        27,
+        5
+      ]
+    },
+    {
+      "id": "upper-resistance",
+      "type": "belt",
+      "cells": [
+        [
+          24,
+          6
+        ],
+        [
+          25,
+          6
+        ],
+        [
+          26,
+          6
+        ],
+        [
+          27,
+          6
+        ]
+      ]
+    },
+    {
+      "id": "home-mouth",
+      "type": "crumble",
+      "cells": [
+        [
+          3,
+          15
+        ],
+        [
+          4,
+          15
+        ]
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "the-last-push-is-backwards",
+      "condition": {
+        "event": "collectKey",
+        "key": "upper-key"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "setBeltDirection",
+          "target": "upper-resistance",
+          "direction": -1,
+          "delayTicks": 1
+        }
+      ]
+    },
+    {
+      "id": "home-arrival-seam",
+      "condition": {
+        "event": "enterZone",
+        "region": {
+          "c0": 5,
+          "c1": 7,
+          "r0": 13,
+          "r1": 14
+        }
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "startCrumble",
+          "target": "home-mouth",
+          "delayTicks": 24
+        }
+      ]
+    }
+  ]
+}

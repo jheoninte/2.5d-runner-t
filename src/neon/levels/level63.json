@@ -1,0 +1,206 @@
+{
+  "id": 63,
+  "name": {
+    "en": "Horseshoe Secret",
+    "ko": "말굽의 비밀",
+    "ja": "遠い帰り道 3",
+    "zh": "漫长归途 3",
+    "zh-TW": "漫長歸途 3",
+    "id": "Jalan Pulang Panjang 3",
+    "ms": "Jalan Pulang Jauh 3",
+    "cs": "Dlouhá cesta domů 3",
+    "de": "Der lange Heimweg 3",
+    "es": "El largo regreso 3",
+    "fr": "Le long retour 3",
+    "it": "Il lungo ritorno 3",
+    "pl": "Długa droga do domu 3",
+    "pt": "O longo retorno 3",
+    "vi": "Đường về xa 3",
+    "tr": "Uzun Dönüş 3",
+    "ru": "Долгий путь домой 3",
+    "th": "ทางกลับอันยาวไกล 3",
+    "hi": "घर की लंबी राह 3"
+  },
+  "rows": [
+    "################################",
+    "#....................G.........#",
+    "#....................G.........#",
+    "#....................G.........#",
+    "#....................G.........#",
+    "#....................G.........#",
+    "#..P.................G.........#",
+    "########.............G.........#",
+    "#....................G.........#",
+    "#.............E......G....K....#",
+    "#...........#####.###G.#######.#",
+    "#....................G.........#",
+    "#....................G.........#",
+    "#....................G.........#",
+    "#...............K....G.........#",
+    "#########B#####FF###############",
+    "#..............................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      8,
+      10
+    ],
+    [
+      16,
+      14
+    ],
+    [
+      10,
+      14
+    ],
+    [
+      14,
+      9
+    ],
+    [
+      19,
+      9
+    ],
+    [
+      26,
+      9
+    ],
+    [
+      14,
+      9
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [],
+  "design": {
+    "structure": "horseshoe-basin-unlock",
+    "chapter": 13,
+    "lesson": "twist",
+    "spatialProfile": "split-level",
+    "decision": "Descend for the basin key, turn back to launch, then traverse the opened high horseshoe",
+    "signature": {
+      "route": "horseshoe-basin-unlock",
+      "primaryMechanic": "keys",
+      "secondaryMechanics": [
+        "spring",
+        "gates",
+        "triggered-crumble"
+      ],
+      "trick": "The low key opens the upper horseshoe; the spring is the way out rather than the next forward step",
+      "decision": "Descend for the basin key, turn back to launch, then traverse the opened high horseshoe",
+      "retryChange": "Leave the shaking basin tiles and launch from the permanent left approach"
+    }
+  },
+  "bindings": [
+    {
+      "id": "basin",
+      "type": "key",
+      "cell": [
+        16,
+        14
+      ]
+    },
+    {
+      "id": "upper-divider",
+      "type": "gate",
+      "cells": [
+        [
+          21,
+          1
+        ],
+        [
+          21,
+          2
+        ],
+        [
+          21,
+          3
+        ],
+        [
+          21,
+          4
+        ],
+        [
+          21,
+          5
+        ],
+        [
+          21,
+          6
+        ],
+        [
+          21,
+          7
+        ],
+        [
+          21,
+          8
+        ],
+        [
+          21,
+          9
+        ],
+        [
+          21,
+          10
+        ],
+        [
+          21,
+          11
+        ],
+        [
+          21,
+          12
+        ],
+        [
+          21,
+          13
+        ],
+        [
+          21,
+          14
+        ]
+      ],
+      "requiredKeys": [
+        "basin"
+      ]
+    },
+    {
+      "id": "basin-floor",
+      "type": "crumble",
+      "cells": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ]
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "basin-reaction",
+      "condition": {
+        "event": "collectKey",
+        "key": "basin"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "startCrumble",
+          "target": "basin-floor",
+          "delayTicks": 18
+        }
+      ]
+    }
+  ]
+}

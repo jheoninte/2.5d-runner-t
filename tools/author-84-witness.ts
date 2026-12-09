@@ -1,0 +1,7 @@
+import {LEVELS} from '../src/neon/levels';import {applyAct,replaySolution,type Act} from './solver';import {readFileSync,writeFileSync} from 'node:fs';
+const meta=LEVELS[83],p=JSON.parse(readFileSync('artifacts/campaign-completion/partial-84.json','utf8')),actions:Act[]=[...p.partialActions],w=replaySolution(meta.def,actions);let held=false;for(const a of actions)held=a.mode!=='n'&&a.mode!=='t'&&a.mode!=='p';
+const N:Act={l:false,r:false,mode:'n'},R:Act={l:false,r:true,mode:'n'},L:Act={l:true,r:false,mode:'n'};const step=(a:Act)=>{held=applyAct(w,a,held);actions.push(a);if(w.dead)throw Error(`Dead at ${w.t} ${w.x/40} phase ${w.laserPhaseAt(0)}`)};
+const until=(name:string,test:()=>boolean,a:Act,max=100)=>{for(let i=0;i<max&&!w.won&&!test();i++)step(a);if(!w.won&&!test())throw Error('Timeout '+name);console.log(name,{t:w.t,x:w.x/40,phase:w.laserPhaseAt(0),key:w.keyMask});};
+if(w.keyMask!==1||w.dead)throw Error('Invalid far-key prefix');until('approach far laser',()=>w.x/40+.325<=24,R);until('settle',()=>Math.abs(w.vx)<1,N);until('green window',()=>w.laserPhaseAt(0)<5,N);until('portal home',()=>w.x<16*40,R);until('exit',()=>w.won,L);
+for(let i=0;i<2;i++){const r=replaySolution(meta.def,actions);if(!r.won||r.dead)throw Error('Fresh replay failed');console.log('Fresh win',r.t);}
+const tapes=JSON.parse(readFileSync('tools/witnesses-51-150.json','utf8'));tapes['84']=actions;writeFileSync('tools/witnesses-51-150.json',JSON.stringify(tapes,null,2)+'\n');

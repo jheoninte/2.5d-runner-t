@@ -1,0 +1,111 @@
+{
+  "id": 82,
+  "name": {
+    "en": "Mirror Stones",
+    "ko": "거울 징검다리",
+    "ja": "鏡の工場 2",
+    "zh": "镜像工厂 2",
+    "zh-TW": "鏡像工廠 2",
+    "id": "Pabrik Cermin 2",
+    "ms": "Kilang Cermin 2",
+    "cs": "Továrna zrcadel 2",
+    "de": "Spiegelfabrik 2",
+    "es": "Fábrica de espejos 2",
+    "fr": "Fabrique des miroirs 2",
+    "it": "Fabbrica di specchi 2",
+    "pl": "Fabryka luster 2",
+    "pt": "Fábrica de espelhos 2",
+    "vi": "Nhà máy gương 2",
+    "tr": "Ayna Fabrikası 2",
+    "ru": "Фабрика зеркал 2",
+    "th": "โรงงานกระจก 2",
+    "hi": "आईना कारखाना 2"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#.EGP......................K...#",
+    "########..############..########",
+    "#..............................#",
+    "#.......#################......#"
+  ],
+  "zones": [
+    {
+      "type": "c",
+      "c0": 10,
+      "c1": 21,
+      "r0": 8,
+      "r1": 17
+    }
+  ],
+  "route": [
+    [
+      7,
+      14
+    ],
+    [
+      12,
+      14
+    ],
+    [
+      20,
+      14
+    ],
+    [
+      27,
+      14
+    ],
+    [
+      20,
+      14
+    ],
+    [
+      12,
+      14
+    ],
+    [
+      7,
+      14
+    ],
+    [
+      2,
+      14
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [],
+  "design": {
+    "structure": "mirror-gap-border-landings",
+    "chapter": 17,
+    "lesson": "develop",
+    "spatialProfile": "offset-ledges",
+    "decision": "Change physical steering in the air while keeping a wide permanent landing in view",
+    "signature": {
+      "route": "mirror-gap-border-landings",
+      "primaryMechanic": "input-invert",
+      "secondaryMechanics": [
+        "gaps",
+        "keys",
+        "recovery-floor"
+      ],
+      "trick": "The field borders occur at the long central landing, not at the start of the jump",
+      "decision": "Change physical steering in the air while keeping a wide permanent landing in view",
+      "retryChange": "Use the lower catch and permanent banks if a border landing is missed"
+    }
+  },
+  "bindings": [],
+  "triggers": []
+}

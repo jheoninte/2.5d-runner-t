@@ -1,0 +1,355 @@
+{
+  "id": 64,
+  "name": {
+    "en": "Three Summit Keys",
+    "ko": "세 봉우리의 열쇠",
+    "ja": "遠い帰り道 4",
+    "zh": "漫长归途 4",
+    "zh-TW": "漫長歸途 4",
+    "id": "Jalan Pulang Panjang 4",
+    "ms": "Jalan Pulang Jauh 4",
+    "cs": "Dlouhá cesta domů 4",
+    "de": "Der lange Heimweg 4",
+    "es": "El largo regreso 4",
+    "fr": "Le long retour 4",
+    "it": "Il lungo ritorno 4",
+    "pl": "Długa droga do domu 4",
+    "pt": "O longo retorno 4",
+    "vi": "Đường về xa 4",
+    "tr": "Uzun Dönüş 4",
+    "ru": "Долгий путь домой 4",
+    "th": "ทางกลับอันยาวไกล 4",
+    "hi": "घर की लंबी राह 4"
+  },
+  "rows": [
+    "################################",
+    "#..........G.........G.........#",
+    "#..........G.........G.........#",
+    "#..........G.........G.........#",
+    "#..........G.........G.........#",
+    "#..........G.........G.........#",
+    "#..........G.........G.........#",
+    "#..........G.........G.........#",
+    "#..........G.........G.........#",
+    "#..........G.........G.........#",
+    "#..E.......G....K....G.........#",
+    "#######....G########.G.........#",
+    "#.....L.K..G.........G.....K.a.#",
+    "#....####..G.........G..##FF####",
+    "#.bP.......G.........G.........#",
+    "################################",
+    "#..............................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      8,
+      12
+    ],
+    [
+      16,
+      10
+    ],
+    [
+      27,
+      12
+    ],
+    [
+      29,
+      12
+    ],
+    [
+      2,
+      14
+    ],
+    [
+      8,
+      12
+    ],
+    [
+      3,
+      10
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      6,
+      12
+    ],
+    [
+      8,
+      12
+    ],
+    [
+      12,
+      10
+    ],
+    [
+      7,
+      12
+    ],
+    [
+      13,
+      10
+    ],
+    [
+      2,
+      13
+    ],
+    [
+      3,
+      13
+    ],
+    [
+      6,
+      14
+    ],
+    [
+      8,
+      14
+    ],
+    [
+      27,
+      14
+    ],
+    [
+      29,
+      14
+    ]
+  ],
+  "design": {
+    "structure": "three-key-relay-low-portal-return-climb",
+    "chapter": 13,
+    "lesson": "combine",
+    "spatialProfile": "split-level",
+    "decision": "Resolve three dependencies, then climb the familiar near stair with a fresh timing decision",
+    "signature": {
+      "route": "three-key-relay-low-portal-return-climb",
+      "primaryMechanic": "keys",
+      "secondaryMechanics": [
+        "gates",
+        "portal",
+        "triggered-crumble",
+        "laser"
+      ],
+      "trick": "The final shortcut returns below the exit and the first stair now has a visible clock",
+      "decision": "Resolve three dependencies, then climb the familiar near stair with a fresh timing decision",
+      "retryChange": "Collect the third key before committing to the portal; the permanent edge remains available"
+    }
+  },
+  "bindings": [
+    {
+      "id": "first",
+      "type": "key",
+      "cell": [
+        8,
+        12
+      ]
+    },
+    {
+      "id": "second",
+      "type": "key",
+      "cell": [
+        16,
+        10
+      ]
+    },
+    {
+      "id": "third",
+      "type": "key",
+      "cell": [
+        27,
+        12
+      ]
+    },
+    {
+      "id": "first-divider",
+      "type": "gate",
+      "cells": [
+        [
+          11,
+          1
+        ],
+        [
+          11,
+          2
+        ],
+        [
+          11,
+          3
+        ],
+        [
+          11,
+          4
+        ],
+        [
+          11,
+          5
+        ],
+        [
+          11,
+          6
+        ],
+        [
+          11,
+          7
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          11,
+          13
+        ],
+        [
+          11,
+          14
+        ]
+      ],
+      "requiredKeys": [
+        "first"
+      ]
+    },
+    {
+      "id": "second-divider",
+      "type": "gate",
+      "cells": [
+        [
+          21,
+          1
+        ],
+        [
+          21,
+          2
+        ],
+        [
+          21,
+          3
+        ],
+        [
+          21,
+          4
+        ],
+        [
+          21,
+          5
+        ],
+        [
+          21,
+          6
+        ],
+        [
+          21,
+          7
+        ],
+        [
+          21,
+          8
+        ],
+        [
+          21,
+          9
+        ],
+        [
+          21,
+          10
+        ],
+        [
+          21,
+          11
+        ],
+        [
+          21,
+          12
+        ],
+        [
+          21,
+          13
+        ],
+        [
+          21,
+          14
+        ]
+      ],
+      "requiredKeys": [
+        "second"
+      ]
+    },
+    {
+      "id": "third-floor",
+      "type": "crumble",
+      "cells": [
+        [
+          26,
+          13
+        ],
+        [
+          27,
+          13
+        ]
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "third-reaction",
+      "condition": {
+        "event": "collectKey",
+        "key": "third"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "startCrumble",
+          "target": "third-floor",
+          "delayTicks": 6
+        },
+        {
+          "cmd": "setLaserEnabled",
+          "target": "home-stair-clock",
+          "enabled": true,
+          "delayTicks": 1
+        }
+      ]
+    }
+  ],
+  "lasers": [
+    {
+      "id": "home-stair-clock",
+      "cells": [
+        [
+          6,
+          12
+        ]
+      ],
+      "periodTicks": 150,
+      "safeTicks": 82,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": false
+    }
+  ]
+}

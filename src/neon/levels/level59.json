@@ -1,0 +1,135 @@
+{
+  "id": 59,
+  "name": {
+    "en": "Patient Staircase",
+    "ko": "기다림의 계단",
+    "ja": "時計仕掛け 4",
+    "zh": "时钟机关 4",
+    "zh-TW": "時鐘機關 4",
+    "id": "Mesin Jam 4",
+    "ms": "Jentera Jam 4",
+    "cs": "Hodinový stroj 4",
+    "de": "Uhrwerk 4",
+    "es": "Mecanismo 4",
+    "fr": "Mécanique 4",
+    "it": "Ingranaggi 4",
+    "pl": "Mechanizm zegara 4",
+    "pt": "Engrenagens 4",
+    "vi": "Bộ máy đồng hồ 4",
+    "tr": "Saat Mekanizması 4",
+    "ru": "Часовой механизм 4",
+    "th": "กลไกนาฬิกา 4",
+    "hi": "घड़ी का तंत्र 4"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#...........................E..#",
+    "#..........................#####",
+    "#...................K..........#",
+    "#.............##DDDDDDDD##.....#",
+    "#....K.....P...................#",
+    "####DDDDDDD##..................#",
+    "#..............................#",
+    "##############.................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      5,
+      14
+    ],
+    [
+      12,
+      14
+    ],
+    [
+      15,
+      12
+    ],
+    [
+      20,
+      12
+    ],
+    [
+      25,
+      12
+    ],
+    [
+      28,
+      10
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      12,
+      14
+    ],
+    [
+      14,
+      12
+    ],
+    [
+      11,
+      14
+    ],
+    [
+      15,
+      12
+    ],
+    [
+      25,
+      12
+    ],
+    [
+      27,
+      10
+    ],
+    [
+      24,
+      12
+    ],
+    [
+      28,
+      10
+    ],
+    [
+      5,
+      16
+    ],
+    [
+      11,
+      16
+    ]
+  ],
+  "design": {
+    "structure": "patient-staircase-key-detour",
+    "chapter": 12,
+    "lesson": "combine",
+    "spatialProfile": "return-spur",
+    "decision": "Resolve the near detour before climbing and brake on permanent stair corners",
+    "signature": {
+      "route": "patient-staircase-key-detour",
+      "primaryMechanic": "blinking-floor",
+      "secondaryMechanics": [
+        "keys",
+        "vertical-route"
+      ],
+      "trick": "The first key is behind the start; the higher bridge needs a new departure from permanent pads",
+      "decision": "Resolve the near detour before climbing and brake on permanent stair corners",
+      "retryChange": "Wait at the two-cell observation pads before committing to the next blinking span"
+    }
+  },
+  "bindings": [],
+  "triggers": []
+}

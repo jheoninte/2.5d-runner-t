@@ -1,0 +1,209 @@
+{
+  "id": 89,
+  "name": {
+    "en": "Returning Mirage",
+    "ko": "돌아온 환상",
+    "ja": "偽りの地平線 4",
+    "zh": "虚假地平线 4",
+    "zh-TW": "虛假地平線 4",
+    "id": "Cakrawala Palsu 4",
+    "ms": "Ufuk Palsu 4",
+    "cs": "Falešné obzory 4",
+    "de": "Falsche Horizonte 4",
+    "es": "Falsos horizontes 4",
+    "fr": "Faux horizons 4",
+    "it": "Falsi orizzonti 4",
+    "pl": "Fałszywe horyzonty 4",
+    "pt": "Falsos horizontes 4",
+    "vi": "Chân trời giả 4",
+    "tr": "Sahte Ufuklar 4",
+    "ru": "Ложные горизонты 4",
+    "th": "ขอบฟ้าลวง 4",
+    "hi": "झूठे क्षितिज 4"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#.....E.......K................#",
+    "#...#####HHHHHH#####...........#",
+    "#........................K.....#",
+    "#......................####N...#",
+    "#..............................#",
+    "#...............#####..........#",
+    "#..............................#",
+    "#.......#####..................#",
+    "#..P...........................#",
+    "######.........................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      10,
+      13
+    ],
+    [
+      18,
+      11
+    ],
+    [
+      25,
+      9
+    ],
+    [
+      18,
+      7
+    ],
+    [
+      14,
+      7
+    ],
+    [
+      6,
+      7
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      5,
+      15
+    ],
+    [
+      8,
+      13
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      9,
+      13
+    ],
+    [
+      12,
+      13
+    ],
+    [
+      16,
+      11
+    ],
+    [
+      11,
+      13
+    ],
+    [
+      17,
+      11
+    ],
+    [
+      20,
+      11
+    ],
+    [
+      23,
+      9
+    ],
+    [
+      19,
+      11
+    ],
+    [
+      24,
+      9
+    ],
+    [
+      19,
+      7
+    ],
+    [
+      18,
+      7
+    ]
+  ],
+  "design": {
+    "structure": "returning-mirage-unfolded-switchback",
+    "chapter": 18,
+    "lesson": "combine",
+    "spatialProfile": "return-spur",
+    "decision": "Turn toward the newly unfolded bridge and collect the return key instead of walking beyond the summit",
+    "signature": {
+      "route": "returning-mirage-unfolded-switchback",
+      "primaryMechanic": "hidden-route",
+      "secondaryMechanics": [
+        "ghost-floor",
+        "keys"
+      ],
+      "trick": "The far pickup reveals a continuous high return while the tempting far edge remains false",
+      "decision": "Turn toward the newly unfolded bridge and collect the return key instead of walking beyond the summit",
+      "retryChange": "Use the permanent left takeoff on the summit; the false end is a cue to turn"
+    }
+  },
+  "bindings": [
+    {
+      "id": "summit",
+      "type": "key",
+      "cell": [
+        25,
+        9
+      ]
+    },
+    {
+      "id": "return-bridge",
+      "type": "hiddenBlock",
+      "cells": [
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          12,
+          8
+        ],
+        [
+          13,
+          8
+        ],
+        [
+          14,
+          8
+        ]
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "unfold-return",
+      "condition": {
+        "event": "collectKey",
+        "key": "summit"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "reveal",
+          "target": "return-bridge",
+          "delayTicks": 1
+        }
+      ]
+    }
+  ]
+}

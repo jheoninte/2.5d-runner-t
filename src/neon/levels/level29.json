@@ -1,0 +1,161 @@
+{
+  "id": 29,
+  "name": {
+    "en": "Moving Ridge",
+    "ko": "움직이는 능선",
+    "ja": "逆流 4",
+    "zh": "交错流向 4",
+    "zh-TW": "交錯流向 4",
+    "id": "Arus Silang 4",
+    "ms": "Arus Bersilang 4",
+    "cs": "Protiproudy 4",
+    "de": "Gegenströmung 4",
+    "es": "Corrientes cruzadas 4",
+    "fr": "Contre-courants 4",
+    "it": "Controcorrente 4",
+    "pl": "Przeciwprądy 4",
+    "pt": "Correntes cruzadas 4",
+    "vi": "Dòng chảy ngược 4",
+    "tr": "Ters Akıntılar 4",
+    "ru": "Встречные потоки 4",
+    "th": "กระแสสวนทาง 4",
+    "hi": "उलटी धाराएँ 4"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..........................K...#",
+    "#......................#FF######",
+    "#..............................#",
+    "#..............................#",
+    "#..........EK..................#",
+    "#........##>>>>>BB.............#",
+    "#.................#####........#",
+    "#..............................#",
+    "#..............................#",
+    "#..P...........................#",
+    "#####BB#.......................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      4,
+      15
+    ],
+    [
+      12,
+      10
+    ],
+    [
+      15,
+      10
+    ],
+    [
+      25,
+      6
+    ],
+    [
+      27,
+      6
+    ],
+    [
+      20,
+      11
+    ],
+    [
+      13,
+      10
+    ],
+    [
+      11,
+      10
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      18,
+      11
+    ],
+    [
+      17,
+      10
+    ],
+    [
+      19,
+      11
+    ],
+    [
+      16,
+      10
+    ]
+  ],
+  "design": {
+    "structure": "moving-ridge-return-via-lower-catch",
+    "chapter": 6,
+    "lesson": "combine",
+    "spatialProfile": "wide-landings",
+    "decision": "Drop onto the lower far catch and jump left of the automatic launcher onto the moving ridge",
+    "signature": {
+      "route": "moving-ridge-return-via-lower-catch",
+      "primaryMechanic": "belt",
+      "secondaryMechanics": [
+        "spring",
+        "keys"
+      ],
+      "trick": "The second launch is helpful outward but is the wrong landing on the return",
+      "decision": "Drop onto the lower far catch and jump left of the automatic launcher onto the moving ridge",
+      "retryChange": "An accidental spring relaunch returns to the summit and permits another controlled descent"
+    }
+  },
+  "bindings": [
+    {
+      "id": "ridge-key",
+      "type": "key",
+      "cell": [
+        27,
+        6
+      ]
+    },
+    {
+      "id": "summit-return-lip",
+      "type": "crumble",
+      "cells": [
+        [
+          24,
+          7
+        ],
+        [
+          25,
+          7
+        ]
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "summit-unseals",
+      "condition": {
+        "event": "collectKey",
+        "key": "ridge-key"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "startCrumble",
+          "target": "summit-return-lip",
+          "delayTicks": 24
+        }
+      ]
+    }
+  ]
+}

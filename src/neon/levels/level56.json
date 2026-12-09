@@ -1,0 +1,164 @@
+{
+  "id": 56,
+  "name": {
+    "en": "No Need to Rush",
+    "ko": "서두르지 마",
+    "ja": "時計仕掛け 1",
+    "zh": "时钟机关 1",
+    "zh-TW": "時鐘機關 1",
+    "id": "Mesin Jam 1",
+    "ms": "Jentera Jam 1",
+    "cs": "Hodinový stroj 1",
+    "de": "Uhrwerk 1",
+    "es": "Mecanismo 1",
+    "fr": "Mécanique 1",
+    "it": "Ingranaggi 1",
+    "pl": "Mechanizm zegara 1",
+    "pt": "Engrenagens 1",
+    "vi": "Bộ máy đồng hồ 1",
+    "tr": "Saat Mekanizması 1",
+    "ru": "Часовой механизм 1",
+    "th": "กลไกนาฬิกา 1",
+    "hi": "घड़ी का तंत्र 1"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#...............L..............#",
+    "#..b............L..............#",
+    "#.###...........L..............#",
+    "#.EGP...........L......K.......#",
+    "#########DDDD##DDDD#############",
+    "#..........a...................#",
+    "#############..................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      7,
+      14
+    ],
+    [
+      13,
+      14
+    ],
+    [
+      14,
+      14
+    ],
+    [
+      23,
+      14
+    ],
+    [
+      20,
+      14
+    ],
+    [
+      14,
+      14
+    ],
+    [
+      13,
+      14
+    ],
+    [
+      7,
+      14
+    ],
+    [
+      2,
+      14
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      16,
+      11
+    ],
+    [
+      16,
+      12
+    ],
+    [
+      16,
+      13
+    ],
+    [
+      16,
+      14
+    ],
+    [
+      2,
+      16
+    ],
+    [
+      3,
+      16
+    ],
+    [
+      4,
+      16
+    ]
+  ],
+  "design": {
+    "structure": "blink-bridge-mid-island-clock",
+    "chapter": 12,
+    "lesson": "introduce",
+    "spatialProfile": "return-spur",
+    "decision": "Settle on the island before choosing a joint floor-and-beam window in each direction",
+    "signature": {
+      "route": "blink-bridge-mid-island-clock",
+      "primaryMechanic": "blinking-floor",
+      "secondaryMechanics": [
+        "keys",
+        "recovery-portal",
+        "laser"
+      ],
+      "trick": "The permanent middle island separates two floor phases and the second span has a visible beam clock",
+      "decision": "Settle on the island before choosing a joint floor-and-beam window in each direction",
+      "retryChange": "A newly visible first span is not a promise about the second span; use the island and recovery portal"
+    }
+  },
+  "bindings": [],
+  "triggers": [],
+  "lasers": [
+    {
+      "id": "second-span-clock",
+      "cells": [
+        [
+          16,
+          11
+        ],
+        [
+          16,
+          12
+        ],
+        [
+          16,
+          13
+        ],
+        [
+          16,
+          14
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 120,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 90,
+      "initiallyEnabled": true
+    }
+  ]
+}

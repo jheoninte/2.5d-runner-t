@@ -1,0 +1,286 @@
+{
+  "id": 75,
+  "name": {
+    "en": "Last U-Turn",
+    "ko": "마지막 유턴",
+    "ja": "逃げる線路 5",
+    "zh": "逃跑轨道 5",
+    "zh-TW": "逃跑軌道 5",
+    "id": "Rel Pelarian 5",
+    "ms": "Landasan Lari 5",
+    "cs": "Prchající koleje 5",
+    "de": "Flüchtende Gleise 5",
+    "es": "Raíles en fuga 5",
+    "fr": "Rails en fuite 5",
+    "it": "Binari in fuga 5",
+    "pl": "Uciekające tory 5",
+    "pt": "Trilhos em fuga 5",
+    "vi": "Đường ray bỏ chạy 5",
+    "tr": "Kaçan Raylar 5",
+    "ru": "Бегущие рельсы 5",
+    "th": "รางหลบหนี 5",
+    "hi": "भागती पटरियाँ 5"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#.....r........................#",
+    "#...#HH##......................#",
+    "#.............R................#",
+    "#..........##>>##..............#",
+    "#..............................#",
+    "#...............##<<##.........#",
+    "#.........................K....#",
+    "#.......................##>>>..#",
+    "#..............................#",
+    "#...............##<##<.........#",
+    "#..............................#",
+    "#.......##>>##.................#",
+    "#..P...........................#",
+    "######.........................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      11,
+      13
+    ],
+    [
+      19,
+      11
+    ],
+    [
+      26,
+      9
+    ],
+    [
+      19,
+      7
+    ],
+    [
+      14,
+      5
+    ],
+    [
+      6,
+      3
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      8,
+      13
+    ],
+    [
+      9,
+      13
+    ],
+    [
+      12,
+      13
+    ],
+    [
+      13,
+      13
+    ],
+    [
+      16,
+      11
+    ],
+    [
+      17,
+      11
+    ],
+    [
+      19,
+      11
+    ],
+    [
+      20,
+      11
+    ],
+    [
+      24,
+      9
+    ],
+    [
+      25,
+      9
+    ],
+    [
+      16,
+      7
+    ],
+    [
+      17,
+      7
+    ],
+    [
+      20,
+      7
+    ],
+    [
+      21,
+      7
+    ],
+    [
+      11,
+      5
+    ],
+    [
+      12,
+      5
+    ],
+    [
+      15,
+      5
+    ],
+    [
+      16,
+      5
+    ],
+    [
+      5,
+      15
+    ],
+    [
+      8,
+      13
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      9,
+      13
+    ],
+    [
+      13,
+      13
+    ],
+    [
+      16,
+      11
+    ],
+    [
+      12,
+      13
+    ],
+    [
+      17,
+      11
+    ],
+    [
+      21,
+      11
+    ],
+    [
+      24,
+      9
+    ],
+    [
+      20,
+      11
+    ],
+    [
+      25,
+      9
+    ],
+    [
+      21,
+      7
+    ],
+    [
+      20,
+      7
+    ],
+    [
+      11,
+      5
+    ],
+    [
+      8,
+      3
+    ],
+    [
+      12,
+      5
+    ],
+    [
+      7,
+      3
+    ],
+    [
+      6,
+      2
+    ]
+  ],
+  "design": {
+    "structure": "double-back-revealed-roof-finish",
+    "chapter": 15,
+    "lesson": "master",
+    "spatialProfile": "split-level",
+    "decision": "Separate each direction change on a permanent corner, then use the far key to read and reach the high return landing",
+    "signature": {
+      "route": "double-back-revealed-roof-finish",
+      "primaryMechanic": "fleeing-exit",
+      "secondaryMechanics": [
+        "belt",
+        "hidden-block",
+        "keys"
+      ],
+      "trick": "The far pickup reveals the middle of the high home landing before the final door flees there",
+      "decision": "Separate each direction change on a permanent corner, then use the far key to read and reach the high return landing",
+      "retryChange": "Brake on a permanent two-cell corner between currents, read the revealed roof, then choose the next jump"
+    }
+  },
+  "bindings": [
+    {
+      "id": "turning-key",
+      "type": "key",
+      "cell": [
+        26,
+        9
+      ]
+    },
+    {
+      "id": "home-roof",
+      "type": "hiddenBlock",
+      "cells": [
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "show-the-last-landing",
+      "condition": {
+        "event": "collectKey",
+        "key": "turning-key"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "reveal",
+          "target": "home-roof",
+          "delayTicks": 1
+        }
+      ]
+    }
+  ]
+}

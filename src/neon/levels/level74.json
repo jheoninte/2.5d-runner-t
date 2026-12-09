@@ -1,0 +1,159 @@
+{
+  "id": 74,
+  "name": {
+    "en": "The Returning Door",
+    "ko": "되돌아온 문",
+    "ja": "逃げる線路 4",
+    "zh": "逃跑轨道 4",
+    "zh-TW": "逃跑軌道 4",
+    "id": "Rel Pelarian 4",
+    "ms": "Landasan Lari 4",
+    "cs": "Prchající koleje 4",
+    "de": "Flüchtende Gleise 4",
+    "es": "Raíles en fuga 4",
+    "fr": "Rails en fuite 4",
+    "it": "Binari in fuga 4",
+    "pl": "Uciekające tory 4",
+    "pt": "Trilhos em fuga 4",
+    "vi": "Đường ray bỏ chạy 4",
+    "tr": "Kaçan Raylar 4",
+    "ru": "Бегущие рельсы 4",
+    "th": "รางหลบหนี 4",
+    "hi": "भागती पटरियाँ 4"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#.....r.....u..................#",
+    "#...####...##<>>>>.............#",
+    "#.......................R..K...#",
+    "#....................##<<<<....#",
+    "#..............................#",
+    "#..............##>>............#",
+    "#..P....##<<...................#",
+    "######.........................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      10,
+      14
+    ],
+    [
+      17,
+      13
+    ],
+    [
+      24,
+      11
+    ],
+    [
+      27,
+      11
+    ],
+    [
+      16,
+      9
+    ],
+    [
+      6,
+      9
+    ],
+    [
+      12,
+      9
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      11,
+      9
+    ],
+    [
+      12,
+      9
+    ],
+    [
+      13,
+      9
+    ],
+    [
+      5,
+      15
+    ],
+    [
+      8,
+      14
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      9,
+      14
+    ],
+    [
+      11,
+      14
+    ],
+    [
+      15,
+      13
+    ],
+    [
+      10,
+      14
+    ],
+    [
+      16,
+      13
+    ],
+    [
+      18,
+      13
+    ],
+    [
+      21,
+      11
+    ],
+    [
+      17,
+      13
+    ],
+    [
+      22,
+      11
+    ]
+  ],
+  "design": {
+    "structure": "zigzag-chase-past-the-middle-stop",
+    "chapter": 15,
+    "lesson": "combine",
+    "spatialProfile": "split-level",
+    "decision": "Resolve the far pickup, climb west past the eventual finish, then return one short ledge to the settled door",
+    "signature": {
+      "route": "zigzag-chase-past-the-middle-stop",
+      "primaryMechanic": "fleeing-exit",
+      "secondaryMechanics": [
+        "belt",
+        "keys"
+      ],
+      "trick": "The far door first flees to the west summit and only then settles on the middle return balcony",
+      "decision": "Resolve the far pickup, climb west past the eventual finish, then return one short ledge to the settled door",
+      "retryChange": "Brake on the stone corners and follow the visible destination instead of waiting at the middle marker"
+    }
+  },
+  "bindings": [],
+  "triggers": []
+}

@@ -1,0 +1,216 @@
+{
+  "id": 84,
+  "name": {
+    "en": "Opposite Ledge",
+    "ko": "반대편 발판",
+    "ja": "鏡の工場 4",
+    "zh": "镜像工厂 4",
+    "zh-TW": "鏡像工廠 4",
+    "id": "Pabrik Cermin 4",
+    "ms": "Kilang Cermin 4",
+    "cs": "Továrna zrcadel 4",
+    "de": "Spiegelfabrik 4",
+    "es": "Fábrica de espejos 4",
+    "fr": "Fabrique des miroirs 4",
+    "it": "Fabbrica di specchi 4",
+    "pl": "Fabryka luster 4",
+    "pt": "Fábrica de espelhos 4",
+    "vi": "Nhà máy gương 4",
+    "tr": "Ayna Fabrikası 4",
+    "ru": "Фабрика зеркал 4",
+    "th": "โรงงานกระจก 4",
+    "hi": "आईना कारखाना 4"
+  },
+  "rows": [
+    "################################",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#.....L........#",
+    "#...............#.....L........#",
+    "#...............#.....L........#",
+    "#...............#.....L........#",
+    "#...............#.....L........#",
+    "#.EG.P.......a..#...b.L.....K..#",
+    "###############.#.##############",
+    "#...............#..............#",
+    "#...............#..............#"
+  ],
+  "zones": [
+    {
+      "type": "c",
+      "c0": 18,
+      "c1": 30,
+      "r0": 8,
+      "r1": 16
+    }
+  ],
+  "route": [
+    [
+      12,
+      14
+    ],
+    [
+      13,
+      14
+    ],
+    [
+      20,
+      14
+    ],
+    [
+      28,
+      14
+    ],
+    [
+      21,
+      14
+    ],
+    [
+      20,
+      14
+    ],
+    [
+      13,
+      14
+    ],
+    [
+      2,
+      14
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      23,
+      14
+    ],
+    [
+      24,
+      14
+    ],
+    [
+      20,
+      14
+    ],
+    [
+      21,
+      14
+    ],
+    [
+      22,
+      9
+    ],
+    [
+      22,
+      10
+    ],
+    [
+      22,
+      11
+    ],
+    [
+      22,
+      12
+    ],
+    [
+      22,
+      13
+    ],
+    [
+      22,
+      14
+    ]
+  ],
+  "design": {
+    "structure": "portal-mirror-key-wakes-return-clock",
+    "chapter": 17,
+    "lesson": "combine",
+    "spatialProfile": "offset-ledges",
+    "decision": "Learn the room direction outward, stop on the far stone bank after the pickup, then time the return before resetting controls at home",
+    "signature": {
+      "route": "portal-mirror-key-wakes-return-clock",
+      "primaryMechanic": "input-invert",
+      "secondaryMechanics": [
+        "portal",
+        "keys",
+        "laser"
+      ],
+      "trick": "The arrival corridor is open outward, but the far key wakes a return column inside reversed controls",
+      "decision": "Learn the room direction outward, stop on the far stone bank after the pickup, then time the return before resetting controls at home",
+      "retryChange": "Brake before the visible column instead of replaying the outward walk in reverse"
+    }
+  },
+  "bindings": [
+    {
+      "id": "far-mirror",
+      "type": "key",
+      "cell": [
+        28,
+        14
+      ]
+    }
+  ],
+  "triggers": [
+    {
+      "id": "far-mirror-wakes-return",
+      "condition": {
+        "event": "collectKey",
+        "key": "far-mirror"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "setLaserEnabled",
+          "target": "mirror-return-clock",
+          "enabled": true,
+          "delayTicks": 1
+        }
+      ]
+    }
+  ],
+  "lasers": [
+    {
+      "id": "mirror-return-clock",
+      "cells": [
+        [
+          22,
+          9
+        ],
+        [
+          22,
+          10
+        ],
+        [
+          22,
+          11
+        ],
+        [
+          22,
+          12
+        ],
+        [
+          22,
+          13
+        ],
+        [
+          22,
+          14
+        ]
+      ],
+      "periodTicks": 150,
+      "safeTicks": 36,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": false
+    }
+  ]
+}

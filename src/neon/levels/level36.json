@@ -1,0 +1,126 @@
+{
+  "id": 36,
+  "name": {
+    "en": "Beyond the Wall",
+    "ko": "벽 너머의 약속",
+    "ja": "ポータル交差点 1",
+    "zh": "传送交叉口 1",
+    "zh-TW": "傳送交叉口 1",
+    "id": "Simpang Portal 1",
+    "ms": "Simpang Portal 1",
+    "cs": "Křižovatka portálů 1",
+    "de": "Portalkreuzung 1",
+    "es": "Cruce de portales 1",
+    "fr": "Carrefour des portails 1",
+    "it": "Incrocio di portali 1",
+    "pl": "Skrzyżowanie portali 1",
+    "pt": "Encruzilhada de portais 1",
+    "vi": "Giao lộ dịch chuyển 1",
+    "tr": "Portal Kavşağı 1",
+    "ru": "Перекрёсток порталов 1",
+    "th": "ทางแยกประตูมิติ 1",
+    "hi": "पोर्टल चौराहा 1"
+  },
+  "rows": [
+    "################################",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#........b.....#",
+    "#...............#.......##FF#..#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#..P....K....a..#...E..........#",
+    "###############.#.######.......#",
+    "#...............#.......^^^^^^^#",
+    "#...............#.......########"
+  ],
+  "zones": [],
+  "route": [
+    [
+      8,
+      14
+    ],
+    [
+      12,
+      14
+    ],
+    [
+      25,
+      7
+    ],
+    [
+      20,
+      14
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [],
+  "design": {
+    "structure": "portal-brake-and-drop",
+    "chapter": 8,
+    "lesson": "introduce",
+    "spatialProfile": "offset-ledges",
+    "decision": "Brake on the permanent inner corner and commit to the inward drop before the outer rim disappears",
+    "signature": {
+      "route": "portal-brake-and-drop",
+      "primaryMechanic": "portal",
+      "secondaryMechanics": [
+        "spikes",
+        "keys",
+        "triggered-crumble"
+      ],
+      "trick": "The high arrival keeps momentum and its marked outer rim starts cracking after arrival",
+      "decision": "Brake on the permanent inner corner and commit to the inward drop before the outer rim disappears",
+      "retryChange": "The original inward drop remains usable after the cracked outer tiles are gone"
+    }
+  },
+  "bindings": [
+    {
+      "id": "arrival-rim",
+      "type": "crumble",
+      "cells": [
+        [
+          26,
+          8
+        ],
+        [
+          27,
+          8
+        ]
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "arrival-commitment",
+      "condition": {
+        "event": "enterZone",
+        "region": {
+          "c0": 24,
+          "c1": 28,
+          "r0": 6,
+          "r1": 7
+        }
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "startCrumble",
+          "target": "arrival-rim",
+          "delayTicks": 24
+        }
+      ]
+    }
+  ]
+}

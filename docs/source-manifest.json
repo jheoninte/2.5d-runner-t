@@ -1,0 +1,65 @@
+[
+  {
+    "source": "src/sim.ts",
+    "destination": "src/core/sim.ts",
+    "mode": "unchanged",
+    "sourceSha256": "d0b9025b67fc3a170f5f9eef8ecdca111ad658641ae2d299fbcb0bbc74ba47ea",
+    "destinationSha256": "d0b9025b67fc3a170f5f9eef8ecdca111ad658641ae2d299fbcb0bbc74ba47ea"
+  },
+  {
+    "source": "src/stages/runtime.ts",
+    "destination": "src/core/stages/runtime.ts",
+    "mode": "unchanged",
+    "sourceSha256": "d1a4491ffcb66c48d1a6a1f744130436033a5ad964f7319693e1d0e300809853",
+    "destinationSha256": "d1a4491ffcb66c48d1a6a1f744130436033a5ad964f7319693e1d0e300809853"
+  },
+  {
+    "source": "src/stages/contracts.ts",
+    "destination": "src/core/stages/contracts.ts",
+    "mode": "unchanged",
+    "sourceSha256": "8af86b408e3263cb46b006aab9f8f6450891dad2229a4379420c51eebc7a00f7",
+    "destinationSha256": "8af86b408e3263cb46b006aab9f8f6450891dad2229a4379420c51eebc7a00f7"
+  },
+  {
+    "source": "src/stages/replay-input.ts",
+    "destination": "src/core/stages/replay-input.ts",
+    "mode": "unchanged",
+    "sourceSha256": "8f257c4c2e3d1466d6a4c03246d02ab0c46b64fc90d1863e7f9d58ec1b8e714f",
+    "destinationSha256": "8f257c4c2e3d1466d6a4c03246d02ab0c46b64fc90d1863e7f9d58ec1b8e714f"
+  },
+  {
+    "source": "tools/solver.ts",
+    "destination": "tools/solver.ts",
+    "mode": "adapted import boundaries",
+    "sourceSha256": "f624c591d67916e596a3bf27f3419a2159c5bf18189856a51a0455154b5faf79",
+    "destinationSha256": "4e8a9e044db1a491c7fb65797a0b9ffe9f239ed9f01284bc823dbbacf49b5a70"
+  },
+  {
+    "source": "public/fonts/nunito.woff2",
+    "destination": "public/fonts/nunito.woff2",
+    "mode": "unchanged",
+    "sourceSha256": "4fbc946f6aaa145f67cd237c8b9a90ec47904e92c7c6c50026840188170341e4",
+    "destinationSha256": "4fbc946f6aaa145f67cd237c8b9a90ec47904e92c7c6c50026840188170341e4"
+  },
+  {
+    "source": "public/fonts/nunito-bold.woff2",
+    "destination": "public/fonts/nunito-bold.woff2",
+    "mode": "unchanged",
+    "sourceSha256": "5773b310ae242dce885583fa6a4228328cd4ad7a2b2c03570cce021fc5122d88",
+    "destinationSha256": "5773b310ae242dce885583fa6a4228328cd4ad7a2b2c03570cce021fc5122d88"
+  },
+  {
+    "source": "public/fonts/nunito-OFL.txt",
+    "destination": "public/fonts/nunito-OFL.txt",
+    "mode": "unchanged",
+    "sourceSha256": "580df76c95a1ec5ab878ceb25bb3d85c6a076804e9c970c8c6972aea775fdf65",
+    "destinationSha256": "580df76c95a1ec5ab878ceb25bb3d85c6a076804e9c970c8c6972aea775fdf65"
+  },
+  {
+    "source": "src/levels/level01.json",
+    "destination": "src/game/levels/level01.json",
+    "mode": "unchanged; original campaign stage 01",
+    "sourceSha256": "b60133ecec6650f54e96b42284910498ea6a91ba36499836f21c1571935daf64",
+    "destinationSha256": "b60133ecec6650f54e96b42284910498ea6a91ba36499836f21c1571935daf64"
+  }
+]

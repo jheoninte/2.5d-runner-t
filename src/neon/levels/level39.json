@@ -1,0 +1,235 @@
+{
+  "id": 39,
+  "name": {
+    "en": "Two-Room Secret",
+    "ko": "두 방의 비밀",
+    "ja": "ポータル交差点 4",
+    "zh": "传送交叉口 4",
+    "zh-TW": "傳送交叉口 4",
+    "id": "Simpang Portal 4",
+    "ms": "Simpang Portal 4",
+    "cs": "Křižovatka portálů 4",
+    "de": "Portalkreuzung 4",
+    "es": "Cruce de portales 4",
+    "fr": "Carrefour des portails 4",
+    "it": "Incrocio di portali 4",
+    "pl": "Skrzyżowanie portali 4",
+    "pt": "Encruzilhada de portais 4",
+    "vi": "Giao lộ dịch chuyển 4",
+    "tr": "Portal Kavşağı 4",
+    "ru": "Перекрёсток порталов 4",
+    "th": "ทางแยกประตูมิติ 4",
+    "hi": "पोर्टल चौराहा 4"
+  },
+  "rows": [
+    "################################",
+    "#...............#......G.......#",
+    "#...............#......G.......#",
+    "#...............#......G.......#",
+    "#...............#......G.......#",
+    "#...............#......G.......#",
+    "#...............#......G.......#",
+    "#...............#......G.......#",
+    "#...............#......G.......#",
+    "#...............#......G.......#",
+    "#...............#......G.......#",
+    "#...............#......G.......#",
+    "#...............#......G.......#",
+    "#...............#......G.......#",
+    "#..P.........a..#..b.E.GL...K..#",
+    "######.....####.#.#######FF#####",
+    "#.......K.......#..............#",
+    "#....####B#.....#..............#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      8,
+      16
+    ],
+    [
+      12,
+      14
+    ],
+    [
+      19,
+      14
+    ],
+    [
+      28,
+      14
+    ],
+    [
+      21,
+      14
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      24,
+      14
+    ]
+  ],
+  "design": {
+    "structure": "basin-key-two-room-dependency",
+    "chapter": 8,
+    "lesson": "combine",
+    "spatialProfile": "offset-ledges",
+    "decision": "Resolve the low detour before the portal, then jump from the far stone bank across the warned return seam",
+    "signature": {
+      "route": "basin-key-two-room-dependency",
+      "primaryMechanic": "keys",
+      "secondaryMechanics": [
+        "portal",
+        "spring",
+        "gates",
+        "crumble",
+        "laser"
+      ],
+      "trick": "The low key opens the divider; the far pickup cracks the return seam and wakes its visible beam",
+      "decision": "Resolve the low detour before the portal, then jump from the far stone bank across the warned return seam",
+      "retryChange": "If the divider is closed, use the ground-level arrival portal to retrieve the basin key"
+    }
+  },
+  "bindings": [
+    {
+      "id": "basin-key",
+      "type": "key",
+      "cell": [
+        8,
+        16
+      ]
+    },
+    {
+      "id": "far-key",
+      "type": "key",
+      "cell": [
+        28,
+        14
+      ]
+    },
+    {
+      "id": "second-room-gate",
+      "type": "gate",
+      "cells": [
+        [
+          23,
+          1
+        ],
+        [
+          23,
+          2
+        ],
+        [
+          23,
+          3
+        ],
+        [
+          23,
+          4
+        ],
+        [
+          23,
+          5
+        ],
+        [
+          23,
+          6
+        ],
+        [
+          23,
+          7
+        ],
+        [
+          23,
+          8
+        ],
+        [
+          23,
+          9
+        ],
+        [
+          23,
+          10
+        ],
+        [
+          23,
+          11
+        ],
+        [
+          23,
+          12
+        ],
+        [
+          23,
+          13
+        ],
+        [
+          23,
+          14
+        ]
+      ],
+      "requiredKeys": [
+        "basin-key"
+      ]
+    },
+    {
+      "id": "key-return-seam",
+      "type": "crumble",
+      "cells": [
+        [
+          25,
+          15
+        ],
+        [
+          26,
+          15
+        ]
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "far-pickup-commits-return",
+      "condition": {
+        "event": "collectKey",
+        "key": "far-key"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "startCrumble",
+          "target": "key-return-seam",
+          "delayTicks": 12
+        },
+        {
+          "cmd": "setLaserEnabled",
+          "target": "return-step",
+          "enabled": true,
+          "delayTicks": 1
+        }
+      ]
+    }
+  ],
+  "lasers": [
+    {
+      "id": "return-step",
+      "cells": [
+        [
+          24,
+          14
+        ]
+      ],
+      "periodTicks": 150,
+      "safeTicks": 90,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": false
+    }
+  ]
+}

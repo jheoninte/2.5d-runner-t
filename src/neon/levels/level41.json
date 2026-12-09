@@ -1,0 +1,254 @@
+{
+  "id": 41,
+  "name": {
+    "en": "Golden Promise",
+    "ko": "금빛 약속",
+    "ja": "鍵の金庫 1",
+    "zh": "钥匙宝库 1",
+    "zh-TW": "鑰匙寶庫 1",
+    "id": "Brankas Kunci 1",
+    "ms": "Bilik Kebal Kunci 1",
+    "cs": "Trezor klíčů 1",
+    "de": "Der Schlüsseltresor 1",
+    "es": "La bóveda de llaves 1",
+    "fr": "Le coffre aux clés 1",
+    "it": "La cassaforte 1",
+    "pl": "Skarbiec kluczy 1",
+    "pt": "O cofre das chaves 1",
+    "vi": "Kho chìa khóa 1",
+    "tr": "Anahtar Kasası 1",
+    "ru": "Хранилище ключей 1",
+    "th": "ห้องนิรภัยกุญแจ 1",
+    "hi": "चाबी का खजाना 1"
+  },
+  "rows": [
+    "################################",
+    "#..........G...........G.......#",
+    "#..........G...........G.......#",
+    "#..........G...........G.......#",
+    "#..........G...........G.......#",
+    "#..........G...........G.......#",
+    "#..........G...........G.......#",
+    "#..........G...........G.......#",
+    "#..........G...........G.......#",
+    "#..........G...........G.......#",
+    "#..........GK..........G.......#",
+    "#..........G####.......G.......#",
+    "#..........G...........G.......#",
+    "#..........G.....####..G.......#",
+    "#....P..K..G...........G....E..#",
+    "################################",
+    "#..............................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      8,
+      14
+    ],
+    [
+      14,
+      14
+    ],
+    [
+      18,
+      12
+    ],
+    [
+      12,
+      10
+    ],
+    [
+      28,
+      14
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      17,
+      12
+    ],
+    [
+      15,
+      10
+    ],
+    [
+      18,
+      12
+    ],
+    [
+      14,
+      10
+    ]
+  ],
+  "design": {
+    "structure": "sequential-key-turnback",
+    "chapter": 9,
+    "lesson": "introduce",
+    "spatialProfile": "wide-landings",
+    "decision": "Pass the first divider, turn back up the side stairs, then open the final divider",
+    "signature": {
+      "route": "sequential-key-turnback",
+      "primaryMechanic": "keys",
+      "secondaryMechanics": [
+        "gates",
+        "vertical-route"
+      ],
+      "trick": "The second key is above and behind the route opened by the first",
+      "decision": "Pass the first divider, turn back up the side stairs, then open the final divider",
+      "retryChange": "Turn left from the middle stair instead of pushing into the second gate"
+    }
+  },
+  "bindings": [
+    {
+      "id": "near",
+      "type": "key",
+      "cell": [
+        8,
+        14
+      ]
+    },
+    {
+      "id": "upper",
+      "type": "key",
+      "cell": [
+        12,
+        10
+      ]
+    },
+    {
+      "id": "first",
+      "type": "gate",
+      "cells": [
+        [
+          11,
+          1
+        ],
+        [
+          11,
+          2
+        ],
+        [
+          11,
+          3
+        ],
+        [
+          11,
+          4
+        ],
+        [
+          11,
+          5
+        ],
+        [
+          11,
+          6
+        ],
+        [
+          11,
+          7
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          11,
+          13
+        ],
+        [
+          11,
+          14
+        ]
+      ],
+      "requiredKeys": [
+        "near"
+      ]
+    },
+    {
+      "id": "second",
+      "type": "gate",
+      "cells": [
+        [
+          23,
+          1
+        ],
+        [
+          23,
+          2
+        ],
+        [
+          23,
+          3
+        ],
+        [
+          23,
+          4
+        ],
+        [
+          23,
+          5
+        ],
+        [
+          23,
+          6
+        ],
+        [
+          23,
+          7
+        ],
+        [
+          23,
+          8
+        ],
+        [
+          23,
+          9
+        ],
+        [
+          23,
+          10
+        ],
+        [
+          23,
+          11
+        ],
+        [
+          23,
+          12
+        ],
+        [
+          23,
+          13
+        ],
+        [
+          23,
+          14
+        ]
+      ],
+      "requiredKeys": [
+        "upper"
+      ]
+    }
+  ],
+  "triggers": []
+}

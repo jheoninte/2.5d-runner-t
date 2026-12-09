@@ -1,0 +1,153 @@
+{
+  "id": 86,
+  "name": {
+    "en": "False Horizon",
+    "ko": "가짜 지평선",
+    "ja": "偽りの地平線 1",
+    "zh": "虚假地平线 1",
+    "zh-TW": "虛假地平線 1",
+    "id": "Cakrawala Palsu 1",
+    "ms": "Ufuk Palsu 1",
+    "cs": "Falešné obzory 1",
+    "de": "Falsche Horizonte 1",
+    "es": "Falsos horizontes 1",
+    "fr": "Faux horizons 1",
+    "it": "Falsi orizzonti 1",
+    "pl": "Fałszywe horyzonty 1",
+    "pt": "Falsos horizontes 1",
+    "vi": "Chân trời giả 1",
+    "tr": "Sahte Ufuklar 1",
+    "ru": "Ложные горизонты 1",
+    "th": "ขอบฟ้าลวง 1",
+    "hi": "झूठे क्षितिज 1"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..P...........................#",
+    "########NNNNNNNNNNNNN######....#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#...........K..................#",
+    "#.........#######..............#",
+    "#....K....................E....#",
+    "#################HHHHHH#########",
+    "#..............................#",
+    "#..............................#"
+  ],
+  "zones": [],
+  "route": [
+    [
+      6,
+      6
+    ],
+    [
+      12,
+      12
+    ],
+    [
+      5,
+      14
+    ],
+    [
+      20,
+      14
+    ],
+    [
+      26,
+      14
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      12,
+      14
+    ]
+  ],
+  "design": {
+    "structure": "false-horizon-helpful-key-drop",
+    "chapter": 18,
+    "lesson": "introduce",
+    "spatialProfile": "return-spur",
+    "decision": "Aim the fall at the near balcony, collect the key behind the start, then follow the revealed lower route",
+    "signature": {
+      "route": "false-horizon-helpful-key-drop",
+      "primaryMechanic": "ghost-floor",
+      "secondaryMechanics": [
+        "hidden-block",
+        "keys"
+      ],
+      "trick": "The false upper horizon drops toward the first key, which unfolds the real lower crossing",
+      "decision": "Aim the fall at the near balcony, collect the key behind the start, then follow the revealed lower route",
+      "retryChange": "Recover the missed balcony from its open side rather than chasing the false upper horizon"
+    }
+  },
+  "bindings": [
+    {
+      "id": "balcony",
+      "type": "key",
+      "cell": [
+        12,
+        12
+      ]
+    },
+    {
+      "id": "lower-crossing",
+      "type": "hiddenBlock",
+      "cells": [
+        [
+          17,
+          15
+        ],
+        [
+          18,
+          15
+        ],
+        [
+          19,
+          15
+        ],
+        [
+          20,
+          15
+        ],
+        [
+          21,
+          15
+        ],
+        [
+          22,
+          15
+        ]
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "reveal-lower",
+      "condition": {
+        "event": "collectKey",
+        "key": "balcony"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "reveal",
+          "target": "lower-crossing",
+          "delayTicks": 1
+        }
+      ]
+    }
+  ]
+}

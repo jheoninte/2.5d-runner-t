@@ -1,0 +1,156 @@
+{
+  "id": 81,
+  "name": {
+    "en": "Reverse Descent",
+    "ko": "반대로 내려가기",
+    "ja": "鏡の工場 1",
+    "zh": "镜像工厂 1",
+    "zh-TW": "鏡像工廠 1",
+    "id": "Pabrik Cermin 1",
+    "ms": "Kilang Cermin 1",
+    "cs": "Továrna zrcadel 1",
+    "de": "Spiegelfabrik 1",
+    "es": "Fábrica de espejos 1",
+    "fr": "Fabrique des miroirs 1",
+    "it": "Fabbrica di specchi 1",
+    "pl": "Fabryka luster 1",
+    "pt": "Fábrica de espelhos 1",
+    "vi": "Nhà máy gương 1",
+    "tr": "Ayna Fabrikası 1",
+    "ru": "Фабрика зеркал 1",
+    "th": "โรงงานกระจก 1",
+    "hi": "आईना कारखाना 1"
+  },
+  "rows": [
+    "################################",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#.EGP......................K...#",
+    "##############>>>>##############",
+    "#..............................#",
+    "#..............................#"
+  ],
+  "zones": [
+    {
+      "type": "c",
+      "c0": 10,
+      "c1": 21,
+      "r0": 8,
+      "r1": 16
+    }
+  ],
+  "route": [
+    [
+      8,
+      14
+    ],
+    [
+      15,
+      14
+    ],
+    [
+      23,
+      14
+    ],
+    [
+      27,
+      14
+    ],
+    [
+      15,
+      14
+    ],
+    [
+      8,
+      14
+    ],
+    [
+      2,
+      14
+    ]
+  ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [],
+  "design": {
+    "structure": "mirror-current-out-and-back",
+    "chapter": 17,
+    "lesson": "introduce",
+    "spatialProfile": "offset-ledges",
+    "decision": "Switch the physical direction at each border and read the changed current on the return",
+    "signature": {
+      "route": "mirror-current-out-and-back",
+      "primaryMechanic": "input-invert",
+      "secondaryMechanics": [
+        "belt",
+        "keys"
+      ],
+      "trick": "Physical input reverses in the field while conveyor arrows retain world direction",
+      "decision": "Switch the physical direction at each border and read the changed current on the return",
+      "retryChange": "Brake on the permanent bank before switching input"
+    }
+  },
+  "bindings": [
+    {
+      "id": "far",
+      "type": "key",
+      "cell": [
+        27,
+        14
+      ]
+    },
+    {
+      "id": "flow",
+      "type": "belt",
+      "cells": [
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ]
+      ]
+    }
+  ],
+  "triggers": [
+    {
+      "id": "return-flow",
+      "condition": {
+        "event": "collectKey",
+        "key": "far"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "setBeltDirection",
+          "target": "flow",
+          "direction": -1,
+          "delayTicks": 1
+        }
+      ]
+    }
+  ]
+}

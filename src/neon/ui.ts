@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { lang } from './i18n';
 import { fontStack, TYPE, type TextRole } from './typography';
 import { audio } from './audio';
-import {drawTechPanel} from './ui-skin';
+import { paintUiPanel } from './ui-skin';
 
 export function text(
   scene: Phaser.Scene, x: number, y: number, str: string, size: number,
@@ -25,13 +25,12 @@ export interface Btn extends Phaser.GameObjects.Container { setLabel(s: string):
 
 export function button(
   scene: Phaser.Scene, x: number, y: number, w: number, h: number, label: string,
-  onClick: () => void, color = 0x36e6ff, size = 26, primary = false,
+  onClick: () => void, color = 0x36e6ff, size = 26, primary = false, finish: 'open' | 'violet' = 'open',
 ): Btn {
   const c = scene.add.container(x, y) as Btn;
-  const g = scene.add.graphics();
+  const g = scene.add.image(0, 0, '__DEFAULT');
   const draw = (hover: boolean,pressed=false) => {
-    g.clear();
-    drawTechPanel(g,-w/2,-h/2,w,h,color,pressed?'pressed':hover?'hover':'rest',primary);
+    paintUiPanel(g, w, h, primary ? 'primary' : finish, pressed ? 'pressed' : hover ? 'hover' : 'rest', primary || finish === 'violet' ? undefined : color);
   };
   draw(false);
   const t = text(scene, 0, 0, label, size, primary ? '#05281e' : '#f3f8ff', undefined, true, 'emphasis');
@@ -56,30 +55,32 @@ export function iconButton(
   scene: Phaser.Scene, x: number, y: number, draw: (g: Phaser.GameObjects.Graphics) => void, onClick: () => void,
 ): Phaser.GameObjects.Container {
   const c = scene.add.container(x, y);
-  const bg = scene.add.image(0, 0, 'btn_small');
+  const bg = scene.add.image(0, 0, '__DEFAULT');
+  const paint = (state: 'rest' | 'hover' | 'pressed') => paintUiPanel(bg, 62, 62, 'open', state);
+  paint('rest');
   const g = scene.add.graphics();
   draw(g);
   c.add([bg, g]);
   c.setSize(64, 64);
   c.setInteractive({ useHandCursor: true });
-  c.on('pointerover', () => bg.setTint(0xbceeff));
+  c.on('pointerover', () => paint('hover'));
   let pressed: number | null = null;
-  c.on('pointerout', (p: Phaser.Input.Pointer) => { if (pressed === p.id) pressed = null; bg.clearTint(); });
+  c.on('pointerout', (p: Phaser.Input.Pointer) => { if (pressed === p.id) pressed = null; paint('rest'); });
   c.on('pointerdown', (p: Phaser.Input.Pointer, _x: number, _y: number, event: Phaser.Types.Input.EventData) => {
     event.stopPropagation();
     if (pressed === null) pressed = p.id;
-    bg.setTint(0x63ffda);
+    paint('pressed');
     audio.unlock();
   });
   c.on('pointerup', (p: Phaser.Input.Pointer, _x: number, _y: number, event: Phaser.Types.Input.EventData) => {
     event.stopPropagation();
     if (pressed !== p.id) return;
-    pressed = null; bg.clearTint();
+    pressed = null; paint('rest');
     // A slide from the movement deck or a cancelled gesture cannot activate a HUD action.
     if (p.getDistance() > 18 || p.getDuration() > 1000) return;
     audio.unlock(); audio.sfx('click'); onClick();
   });
-  c.on('pointerupoutside', (p: Phaser.Input.Pointer) => { if (pressed === p.id) pressed = null; bg.clearTint(); });
+  c.on('pointerupoutside', (p: Phaser.Input.Pointer) => { if (pressed === p.id) pressed = null; paint('rest'); });
   return c;
 }
 

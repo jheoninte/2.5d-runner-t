@@ -189,6 +189,8 @@ export function showRecords(scene: Phaser.Scene): void {
       list.append(line);
     }
     body.append(list);
-    const confirm=icon('check',t('apply'),close);confirm.dataset.action='close-records';body.append(confirm);
+    const footer = document.createElement('footer'); footer.className = 'language-footer';
+    const confirm = icon('check', t('apply'), close); confirm.classList.add('confirm');
+    confirm.dataset.action = 'close-records'; footer.append(confirm); body.append(footer);
   }, {screen:'records'});
 }

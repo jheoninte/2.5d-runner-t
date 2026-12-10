@@ -33,12 +33,10 @@
 .game-dialog button:active { background: #365570; }
 .ui-icon { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; padding: 12px; border: 1px solid #547089; border-radius: 12px; background: #1b2c46; flex-shrink: 0; }
 .ui-icon svg { width: 26px; height: 26px; }
-.game-dialog .confirm, .game-dialog .ui-icon[aria-pressed='true'] { background: #123e3b; color: var(--ui-success); border-color: var(--ui-success); }
 .off-slash { stroke: #ff8aab; stroke-width: 2.5; }
 .language-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .language-choice { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 52px; text-align: left; padding: 12px; border: 1px solid #46617e; border-radius: 9px; background: #182842; }
 .selection-mark { display: inline-flex; width: 20px; height: 20px; flex-shrink: 0; visibility: hidden; }
-.game-dialog .language-choice[aria-pressed='true'] { color: #baffdf; border-color: var(--ui-success); background: #123e3b; }
 .language-choice[aria-pressed='true'] .selection-mark { visibility: visible; }
 .game-dialog footer { display: flex; justify-content: flex-end; margin-top: 16px; }
 .game-dialog .language-footer { justify-content: center; }
@@ -116,3 +114,98 @@
 .language-dialog .language-grid { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px; grid-auto-rows: minmax(48px, auto); }
 .language-dialog footer { flex-shrink: 0; }
 @media (max-height: 450px) { .settings-language { min-height: 44px; margin-top: 4px; } .settings-dialog .settings-links { margin-top: 6px; } .settings-dialog footer { margin-top: 6px; } }
+/* Machined chrome shared by the title, stage cards and native dialogs. */
+.game-dialog {
+  --frame-surface: linear-gradient(164deg, #273b56, #152438 38%, #112034 76%, #1c304a);
+  --frame-border: linear-gradient(146deg, #c2efff 0%, #6b99b7 19%, #304663 43%, #577798 71%, #a5dcea 100%);
+  --control-surface: linear-gradient(174deg, #2f4661, #182a42 37%, #17263b 73%, #253c56);
+  --control-border: linear-gradient(153deg, #9dc8df, #4d7495 24%, #304966 61%, #83b6cd);
+  --control-selected: linear-gradient(168deg, #3c6972, #24505e 30%, #183943 77%, #2b5661);
+  --control-active-border: linear-gradient(143deg, #e2feff, #6bddf5 24%, #447188 62%, #aff8ff);
+  --corner: 21px;
+  padding: 22px 26px 24px;
+  border: 3px solid transparent;
+  border-radius: 0;
+  max-height: calc(100dvh - var(--safe-top, env(safe-area-inset-top, 0px)) - var(--safe-bottom, env(safe-area-inset-bottom, 0px)) - 24px);
+  background:
+    linear-gradient(90deg, #e6fcff, #7ee9fa 24%, transparent 88%) 16px 0 / 124px 2px no-repeat padding-box,
+    linear-gradient(90deg, transparent, #80e9fc 75%, #d5fbff) right 16px bottom / 108px 2px no-repeat padding-box,
+    radial-gradient(ellipse 95px 42px at 28px 0, #68e9f760, transparent) padding-box,
+    radial-gradient(ellipse 102px 46px at calc(100% - 24px) 100%, #56c9f64d, transparent) padding-box,
+    var(--frame-surface) padding-box,
+    var(--frame-border) border-box;
+  clip-path: polygon(var(--corner) 0, calc(100% - var(--corner)) 0, 100% var(--corner),
+    100% calc(100% - var(--corner)), calc(100% - var(--corner)) 100%, var(--corner) 100%,
+    0 calc(100% - var(--corner)), 0 var(--corner));
+  box-shadow: inset 0 0 0 2px #081220, inset 0 0 0 4px #7ea2c168, inset 0 0 0 5px #0b1c2c;
+}
+.game-dialog::backdrop {
+  background: radial-gradient(ellipse at 50% 42%, #07101e9e, #030714de);
+}
+.game-dialog header {
+  padding: 0 4px 12px;
+  border-bottom: 1px solid #5e91b46b;
+  background: linear-gradient(90deg, #75deec, #64498e) left bottom / 42px 2px no-repeat;
+}
+.game-dialog h2 { color: #f0faff; font-size: clamp(24px, 3.4vw, 30px); text-shadow: 0 2px 0 #070e1b; }
+.game-dialog :is(.ui-icon, .language-choice, .settings-language, .settings-links button) {
+  --cut: 10px;
+  border: 2px solid transparent;
+  border-radius: 0;
+  background:
+    linear-gradient(90deg, #dcfaff, #82d9ed 30%, transparent) 8px 0 / 54px 1px no-repeat padding-box,
+    linear-gradient(90deg, transparent, #8adbef 70%, #cffaff) right 8px bottom / 44px 1px no-repeat padding-box,
+    radial-gradient(ellipse 46px 16px at 14px 0, #91e9ff44, transparent) padding-box,
+    var(--control-surface) padding-box,
+    var(--control-border) border-box;
+  box-shadow: inset 0 0 0 1px #0b192c, inset 0 0 0 2px #83b3d343;
+  clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut),
+    100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, var(--cut) 100%,
+    0 calc(100% - var(--cut)), 0 var(--cut));
+}
+.game-dialog :is(.ui-icon, .language-choice, .settings-language, .settings-links button):hover {
+  --control-surface: linear-gradient(165deg, #294b66, #172e44);
+  --control-border: var(--control-active-border);
+}
+.game-dialog :is(.ui-icon, .language-choice, .settings-language, .settings-links button):active {
+  --control-surface: linear-gradient(165deg, #204f66, #173345);
+}
+.game-dialog :is(.ui-icon, .language-choice, .settings-language, .settings-links button):focus-visible {
+  --control-border: linear-gradient(#ffe68d, #ffc862);
+  outline: 0;
+  box-shadow: inset 0 0 0 2px #ffe68d;
+}
+.game-dialog :is(.confirm, .language-choice[aria-pressed='true'], .ui-icon[aria-pressed='true']) {
+  --control-surface: var(--control-selected);
+  --control-border: var(--control-active-border);
+  color: #d6fcff;
+}
+.game-dialog .ui-icon.confirm {
+  --control-surface: linear-gradient(168deg, #b6feef, #92eedb 36%, #79dac8 76%, #9aeddc);
+  color: #082c32;
+}
+.game-dialog :is(.confirm, .language-choice[aria-pressed='true'], .ui-icon[aria-pressed='true']):focus-visible { --control-border: linear-gradient(#ffe68d, #ffc862); }
+.game-dialog .language-choice span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.game-dialog .title-records-list {
+  border-block: 1px solid #345773;
+  background: linear-gradient(120deg, #132a42, #0c1b2d);
+  margin-bottom: 16px;
+}
+.game-dialog .title-records-list p { margin: 0; padding: 9px 12px; }
+.game-dialog .title-records-list p + p { border-top: 1px solid #2b4662; }
+
+#rotate {
+  background: linear-gradient(155deg, #0713234d, #071125d9), url('/art/home/cavern.webp') center / cover, #0a1527;
+  color: #e4faff;
+  text-shadow: 0 2px 6px #030811;
+}
+#rotate .ph {
+  border: 2px solid #8de9fa;
+  background: linear-gradient(149deg, #254863, #081625 64%, #242047);
+  box-shadow: inset 0 0 0 4px #0b1b31, 0 0 24px #4bc5fa42;
+  clip-path: polygon(9px 0, calc(100% - 9px) 0, 100% 9px, 100% calc(100% - 9px), calc(100% - 9px) 100%, 9px 100%, 0 calc(100% - 9px), 0 9px);
+}
+@media (max-width: 540px), (max-height: 450px) {
+  .game-dialog { --corner: 12px; padding: 13px 16px; }
+  .game-dialog header { padding-bottom: 8px; }
+}

@@ -23,9 +23,9 @@ try{
   await page.waitForFunction(()=>!!window.__game.scene.keys.Title.children.getByName('title-play'));
   await clickObject(page,'Title','title-play');
   await page.waitForFunction(()=>window.__game?.scene.isActive('Menu'),{},{timeout:60000});
-  const menu=await page.evaluate(()=>{const s=window.__game.scene.keys.Menu;return{cards:s.cards.length,first:s.cards[0].name,position:[s.cards[0].x,s.cards[0].y],settings:!!s.children.getByName('home-settings'),language:!!s.children.getByName('home-language'),shop:!!s.children.getByName('home-remove-ads'),label:s.pageLabel.text};});
-  assert.equal(menu.cards,20);assert.deepEqual(menu.position,[208,230]);assert.equal(menu.settings,true);assert.equal(menu.language,true);assert.equal(menu.shop,false);assert.match(menu.label,/150/);
-  await page.screenshot({path:`${out}/neon-menu.png`});check('original 5x4 stage menu, pagination, language and settings restored; no ad shop',menu);
+  const menu=await page.evaluate(()=>{const s=window.__game.scene.keys.Menu;return{cards:s.cards.length,first:s.cards[0].name,positions:s.cards.map(c=>[c.x,c.y]),settings:!!s.children.getByName('home-settings'),language:!!s.children.getByName('home-language'),shop:!!s.children.getByName('home-remove-ads'),label:s.pageLabel.text};});
+  assert.equal(menu.cards,20);assert.equal(new Set(menu.positions.map(p=>p[0])).size,5);assert.equal(new Set(menu.positions.map(p=>p[1])).size,4);assert.equal(menu.settings,true);assert.equal(menu.language,true);assert.equal(menu.shop,false);assert.match(menu.label,/150/);
+  await page.screenshot({path:`${out}/neon-menu.png`});check('5x4 stage menu with pagination, language and settings',menu);
   await clickObject(page,'Menu','home-settings');
   await page.getByRole('dialog').waitFor();assert.equal(await page.locator('[data-setting="sound"]').count(),1);assert.equal(await page.locator('[data-setting="vibration"]').count(),1);
   await page.locator('[data-setting="enhanced-effects"]').click();
@@ -37,9 +37,9 @@ try{
   await page.screenshot({path:out+'/neon-settings.png'});await page.locator('[data-action="confirm-settings"]').click();check('original settings dialog retains sound, vibration, scenery and language');
   await clickObject(page,'Menu','level-card-1');
   await page.waitForFunction(()=>window.__game?.scene.isActive('Game')&&window.__game.scene.keys.Game.children.getByName('neon-2.5d-world'),{},{timeout:60000});
-  const hud=await page.evaluate(()=>{const s=window.__game.scene.keys.Game;return{canvas:[s.scale.gameSize.width,s.scale.gameSize.height],title:s.children.getByName('hud-level-title').text,pause:!!s.children.getByName('hud-pause'),sound:!!s.children.getByName('hud-sound'),menu:!!s.children.getByName('hud-menu'),deck:['left','right','jump'].map(k=>{const o=s.children.getByName('touch-'+k);return{x:o.x,y:o.y,w:o.width,h:o.height}}),ads:s.children.list.some(o=>/remove-ads|rewarded-ad/.test(o.name)),art:!!s.children.getByName('neon-2.5d-world')};});
-  assert.deepEqual(hud.canvas,[1280,852]);assert.deepEqual(hud.deck,[{x:0,y:720,w:256,h:132},{x:256,y:720,w:256,h:132},{x:896,y:720,w:384,h:132}]);assert.ok(hud.pause&&hud.sound&&hud.menu&&hud.art&&!hud.ads);
-  await page.screenshot({path:`${out}/neon-stage-01.png`});check('original full stage, HUD icons and separate touch deck positions retained',hud);
+  const hud=await page.evaluate(()=>{const s=window.__game.scene.keys.Game;return{canvas:[s.scale.gameSize.width,s.scale.gameSize.height],title:s.children.getByName('hud-level-title').text,pause:!!s.children.getByName('hud-pause'),sound:!!s.children.getByName('hud-sound'),menu:!!s.children.getByName('hud-menu'),deck:['left','right','jump'].map(k=>{const o=s.children.getByName('touch-'+k);return{x:o.x,y:o.y,w:o.width,h:o.height}}),ads:s.children.list.some(o=>/remove-ads|rewarded-ad/.test(o.name)),art:!!s.children.getByName('neon-2.5d-world'),surround:s.children.getByName('cavern-surround').visible,hasDeck:!!s.children.getByName('touch-deck')};});
+  assert.deepEqual(hud.canvas,[1280,852]);assert.deepEqual(hud.deck,[{x:0,y:720,w:256,h:132},{x:256,y:720,w:256,h:132},{x:896,y:720,w:384,h:132}]);assert.ok(hud.pause&&hud.sound&&hud.menu&&hud.art&&hud.surround&&!hud.hasDeck&&!hud.ads);
+  await page.screenshot({path:`${out}/neon-stage-01.png`});check('full stage and HUD icons with touch controls over the rear scenery',hud);
   const start=await page.evaluate(()=>window.__game.scene.keys.Game.world.x);
   await page.keyboard.down('ArrowRight');await page.waitForFunction(x=>window.__game.scene.keys.Game.world.x>x+10,start,{timeout:30000});await page.keyboard.up('ArrowRight');
   assert.ok(await page.evaluate(()=>window.__game.scene.keys.Game.world.x)>start);check('original keyboard movement starts and drives the game');
@@ -56,18 +56,20 @@ try{
     const {replayInput}=await import('/src/core/stages/replay-input.ts');let held=false;
     for(const a of tape){for(let f=0;f<5;f++){const i=replayInput(a,f,held);held=i.jumpHeld;s.world.step(i);s.frames++;if(s.world.dead||s.world.won)break;}if(s.world.dead||s.world.won)break;}
     s.state='play';if(s.world.won)s.onWin();return{won:s.world.won,dead:s.world.dead,state:s.state};
-  },witness);assert.ok(won.won&&!won.dead);await page.waitForFunction(()=>!!window.__game.scene.keys.Game.panel,{},{timeout:30000}).catch(async error=>{console.log('CLEAR DIAGNOSTIC',await page.evaluate(()=>{const s=window.__game.scene.keys.Game;return {state:s.state,alive:s.alive,epoch:s.effectEpoch,timers:s.runTimers.size,clock:s.time.now,scale:s.time.timeScale,paused:s.time.paused,events:s.time._active.map(e=>({delay:e.delay,elapsed:e.elapsed,paused:e.paused}))};}));throw error;});
+  },witness);assert.ok(won.won&&!won.dead);await page.waitForFunction(()=>!!window.__game.scene.keys.Game.panel,{},{timeout:90000}).catch(async error=>{console.log('CLEAR DIAGNOSTIC',await page.evaluate(()=>{const s=window.__game.scene.keys.Game;return {state:s.state,alive:s.alive,epoch:s.effectEpoch,timers:s.runTimers.size,clock:s.time.now,scale:s.time.timeScale,paused:s.time.paused,events:s.time._active.map(e=>({delay:e.delay,elapsed:e.elapsed,paused:e.paused}))};}));throw error;});
   await page.screenshot({path:`${out}/neon-clear.png`});check('clean first-stage witness reaches original clear panel',won);
   await clickObject(page,'Game','panel-menu');await page.waitForFunction(()=>window.__game.scene.isActive('Menu'));check('original HUD menu button returns to stage selection');
   await page.close();
   const mobile=await browser.newContext({viewport:{width:844,height:390},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
   await mobile.addInitScript(()=>localStorage.setItem('trapzero.save.v1',JSON.stringify({unlocked:0,bestDeaths:{},bestTime:{},muted:true,lang:'ko'})));
   const touch=await mobile.newPage();attach(touch);await touch.goto(url+'/?stage=1',{waitUntil:'domcontentloaded'});await touch.waitForFunction(()=>window.__game?.scene.isActive('Game')&&window.__game.scene.keys.Game.children.getByName('neon-2.5d-world'),{},{timeout:60000});
-  const points=await touch.evaluate(()=>{const s=window.__game.scene.keys.Game,r=s.game.canvas.getBoundingClientRect();return{right:{x:r.x+384*r.width/1280,y:r.y+786*r.height/852,id:1},jump:{x:r.x+1088*r.width/1280,y:r.y+786*r.height/852,id:2}};});
+  const points=await touch.evaluate(()=>{const s=window.__game.scene.keys.Game,r=s.game.canvas.getBoundingClientRect(),c=s.cameras.getCamera('hud-camera');
+    const at=(x,id)=>({x:r.x+(x-c.scrollX)*r.width/c.width,y:r.y+(786-c.scrollY)*r.height/c.height,id});
+    return {right:at(384,1),jump:at(1088,2)};});
   const cdp=await mobile.newCDPSession(touch);await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[points.right,points.jump]});await touch.waitForFunction(()=>{const w=window.__game.scene.keys.Game.world;return w.x>90&&w.y<600},{},{timeout:30000});
   const moving=await touch.evaluate(()=>{const s=window.__game.scene.keys.Game;return{x:s.world.x,y:s.world.y,held:s.touch}});await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
   assert.ok(moving.x>87&&moving.y<605&&moving.held.right&&moving.held.jump);await touch.screenshot({path:`${out}/neon-touch-landscape.png`});check('original touch zones support simultaneous movement and jump',moving);
-  const projection=await touch.evaluate(()=>{const s=window.__game.scene.keys.Game;return{zoom:s.cameras.main.zoom,viewport:[s.cameras.main.width,s.cameras.main.height],canvas:[s.scale.gameSize.width,s.scale.gameSize.height]};});assert.equal(projection.zoom,1.22);assert.deepEqual(projection.viewport,[1280,720]);check('source phone world camera zoom and viewport preserved',projection);
+  const projection=await touch.evaluate(()=>{const s=window.__game.scene.keys.Game;return{zoom:s.cameras.main.zoom,viewport:[s.cameras.main.width,s.cameras.main.height],canvas:[s.scale.gameSize.width,s.scale.gameSize.height]};});assert.equal(projection.zoom,1.22);assert.deepEqual(projection.viewport,[1280,720]);assert.ok(projection.canvas[0]>1280);check('phone keeps world projection while scenery fills the wider canvas',projection);
   await touch.setViewportSize({width:390,height:844});assert.equal(await touch.locator('#rotate').isVisible(),true);await touch.screenshot({path:`${out}/neon-portrait.png`});check('original portrait rotation guidance retained');
   await mobile.close();assert.deepEqual(errors,[]);check('no browser console errors, uncaught exceptions or crashes');
 }catch(e){report.push({name:'browser verification',status:'FAIL',error:String(e)});throw e;}

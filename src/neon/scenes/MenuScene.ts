@@ -1,22 +1,30 @@
 import Phaser from 'phaser';
 import { LEVELS } from '../levels';
-import { W, H } from '../sim';
-import { t, lang, FONT, type Key } from '../i18n';
-import { CHAPTERS, chapterOf } from '../chapters';
+import { W } from '../sim';
+import { t, lang, type Key } from '../i18n';
+import { CHAPTERS } from '../chapters';
 import { LANG_LABEL } from '../langs';
 import { save, persist } from '../save';
 import { reconcileProgress } from '../progression';
 import { audio } from '../audio';
 import { platform } from '../platform';
 import { trackScreen } from '../analytics';
-import { text, button, iconButton, drawSettingsIcon, drawLockIcon } from '../ui';
+import { text, drawSettingsIcon, drawLockIcon } from '../ui';
 import { showLanguages, showSettings } from '../settings';
-import { COL } from '../art';
-import { ensureScenery } from '../scenery';
-import { sceneryMotionEnabled } from '../scenery-motion';
+import { homePanel, homeButton } from '../home-skin';
+import { idleRobot } from '../idleRobot';
 import { fullBleed } from '../fullBleed';
 import { CAMPAIGN_PAGE_SIZE, expansionChapterName } from '../campaign';
 import { gameCenter } from '../mobile/gameCenter';
+
+const HOME_HEIGHT = 852;
+const GRID_LEFT = 76;
+const COLUMN_GAP = 16;
+const CARD_WIDTH = (W - GRID_LEFT * 2 - COLUMN_GAP * 4) / 5;
+const CARD_HEIGHT = 94;
+const NUMBER_WIDTH = 65;
+const FIRST_ROW = 248;
+const ROW_STEP = 128;
 
 export class MenuScene extends Phaser.Scene {
   private sel = 0;
@@ -24,75 +32,84 @@ export class MenuScene extends Phaser.Scene {
   private cards: Phaser.GameObjects.Container[] = [];
   private page = 0;
   private renderedPage=-1;
-  private chapterLabels: Phaser.GameObjects.Text[] = [];
+  private gridExtension = 0;
+  private chapterLabels: Phaser.GameObjects.Container[] = [];
   private pageLabel!: Phaser.GameObjects.Text;
   private previousPage!: Phaser.GameObjects.Container;
   private nextPage!: Phaser.GameObjects.Container;
-  private scenery!: Phaser.GameObjects.Image;
-  private sceneryTweens: Phaser.Tweens.Tween[] = [];
 
   constructor() { super('Menu'); }
 
   create(): void {
     trackScreen('menu');
-    this.sceneryTweens = [];
-    this.scale.setGameSize(W, H);
     this.starting = false;
     this.cards = [];
     this.chapterLabels = [];
     this.renderedPage=-1;
+    this.gridExtension = 0;
     if(reconcileProgress(save,LEVELS.length))persist();
     void gameCenter.sync();
     this.sel = Math.min(save.unlocked, LEVELS.length - 1);
     this.page = Math.floor(this.sel / CAMPAIGN_PAGE_SIZE);
     platform.gameplayStop();
 
-    const cover = fullBleed(this);
-    this.scenery = this.add.image(W / 2, H / 2, 'bg').setName('home-scenery');
-    cover(this.scenery);
-    const grid = this.add.tileSprite(W / 2, H / 2, W, H, 'grid').setAlpha(0.8);
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    this.sceneryTweens.push(this.tweens.add({ targets: grid, tilePositionX: 160, tilePositionY: 80,
-      duration: 8000, repeat: -1, paused: !sceneryMotionEnabled(reduced) }));
-    this.floaters();
-    const refreshMotion = () => {
-      const enabled = sceneryMotionEnabled(reduced);
-      for (const tween of this.sceneryTweens) { if (enabled) tween.resume(); else tween.pause(); }
-    };
-    this.events.on('scenery-motion-changed', refreshMotion);
-    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => { this.events.off('scenery-motion-changed', refreshMotion); this.sceneryTweens=[]; });
+    const roof = this.add.image(0, 0, 'home-roof').setOrigin(.5, 0).setDepth(-2);
+    const sill = this.add.image(0, 0, 'home-sill').setOrigin(.5, 1).setDepth(-2);
+    let fit = 1;
+    let mascot: Phaser.GameObjects.Sprite | undefined;
+    let resizeToolbar: (scale: number) => void = () => {};
+    const cover = fullBleed(this, (x, y, width, height, scale) => {
+      fit = scale;
+      this.cameras.main.setRoundPixels(false).setViewport(0, 0, width, height).setScroll(x, y);
+      roof.setPosition(x + width / 2, y).setDisplaySize(width, 154);
+      sill.setPosition(x + width / 2, y + height).setDisplaySize(width, 192);
+      const extension = Phaser.Math.Clamp(Math.floor((width - W - 60) / 80) * 24, 0, 144);
+      if (extension !== this.gridExtension) {
+        this.gridExtension = extension;
+        mascot?.setX(GRID_LEFT + 86 - extension);
+        if (this.renderedPage >= 0) {
+          this.renderedPage = -1;
+          this.highlight();
+        }
+      }
+      resizeToolbar(scale);
+    }, HOME_HEIGHT);
+    cover(this.add.image(W / 2, HOME_HEIGHT / 2, 'home-cavern').setName('home-scenery').setDepth(-10));
 
-    const uiUnit = Math.max(1, this.scale.gameSize.width / this.game.canvas.getBoundingClientRect().width);
-    const titleY = 100;
-    const titleWidth = Math.max(280, Math.min(800, W - 368 * uiUnit - 32));
-    const heading = this.add.image(W / 2, titleY, 'trapzero-logo').setDisplaySize(280, 187).setBlendMode(Phaser.BlendModes.SCREEN);
-    if (280 > titleWidth) heading.setScale(heading.scaleX * titleWidth / 280);
-    const tagline = text(this, W / 2, titleY + 44, t('tagline'), 22, '#e2c2ef', undefined, false);
-    if (tagline.width > titleWidth) tagline.setScale(titleWidth / tagline.width);
-
-    // little mascot bouncing next to the title
-    const mascotY = titleY + 22;
-    const mascot = this.add.image(W / 2 - 440, mascotY, 'player').setScale(1.5);
-    this.tweens.add({ targets: mascot, y: mascotY - 16, duration: 420, yoyo: true, repeat: -1, ease: 'Sine.easeOut' });
-    const eyeL = this.add.image(mascot.x - 9, mascot.y + 4.5, 'eye').setScale(1.5);
-    const eyeR = this.add.image(mascot.x + 9, mascot.y + 4.5, 'eye').setScale(1.5);
-    this.tweens.add({ targets: [eyeL, eyeR], y: mascotY - 11.5, duration: 420, yoyo: true, repeat: -1, ease: 'Sine.easeOut' });
-    const smile = this.add.image(mascot.x, mascot.y + 16.5, 'mouth').setScale(1.5);
-    this.tweens.add({ targets: smile, y: mascotY + 0.5, duration: 420, yoyo: true, repeat: -1, ease: 'Sine.easeOut' });
+    this.add.image(W / 2, 83, 'trapzero-logo').setDisplaySize(332, 166).setName('home-logo');
+    const tagline = text(this, W / 2, 166, t('tagline'), 24, '#f4f9ff', '#071525', true, 'emphasis');
+    if (tagline.width > 420) tagline.setScale(420 / tagline.width);
+    mascot = idleRobot(this, GRID_LEFT + 86 - this.gridExtension, 169).setScale(1.04);
 
     this.renderPage();
-    this.previousPage = button(this, W/2 - 250, 666, 160, 96, '', () => this.changePage(-1), COL.cyan, 32).setName('home-page-prev');
-    this.nextPage = button(this, W/2 + 250, 666, 160, 96, '', () => this.changePage(1), COL.cyan, 32).setName('home-page-next');
-    for(const [b,dir] of [[this.previousPage,-1],[this.nextPage,1]] as const){
-      const icon=this.add.graphics().lineStyle(4,0xe1ecff);
-      icon.lineBetween(-dir*15,0,dir*15,0).lineBetween(dir*15,0,dir*3,-12).lineBetween(dir*15,0,dir*3,12);b.add(icon);
+    this.previousPage = homeButton(this, W/2 - 273, 735, 193, 83, '', () => this.changePage(-1), 32).setName('home-page-prev');
+    this.nextPage = homeButton(this, W/2 + 273, 735, 193, 83, '', () => this.changePage(1), 32).setName('home-page-next');
+    for (const [control, direction] of [[this.previousPage,-1],[this.nextPage,1]] as const) {
+      const arrow = this.add.graphics().lineStyle(5,0xdcf8ff);
+      arrow.lineBetween(-direction*21,0,direction*21,0).lineBetween(direction*21,0,direction*5,-15)
+        .lineBetween(direction*21,0,direction*5,15);
+      control.add(arrow);
     }
-    this.pageLabel = text(this, W/2, 666, '', 24, '#e1ecff').setName('home-page-label');
+    this.pageLabel = text(this, W/2, 735, '', 28, '#f4f9ff', '#09192b', true, 'emphasis').setName('home-page-label');
 
-    const settings = iconButton(this, W - 50, 50, drawSettingsIcon, () => showSettings(this));
-    settings.setName('home-settings').setDepth(5);
-    settings.setPosition(W - 36 * uiUnit, 36 * uiUnit).setScale(0.75 * uiUnit);
-    this.langButton(uiUnit);
+    const settings = homeButton(this, 0, 0, 64, 60, '', () => showSettings(this), 20).setName('home-settings');
+    const gear = this.add.graphics();
+    drawSettingsIcon(gear);
+    settings.add(gear);
+    const language = this.langButton();
+    for (const control of [settings,language]) {
+      control.setDepth(5);
+      // Base gesture animation from button() is applied on top of safe-area scaling.
+      control.on('pointerover', () => control.setScale(control.getData('toolbar-scale') * 1.04));
+      control.on('pointerout', () => control.setScale(control.getData('toolbar-scale')));
+    }
+    resizeToolbar = (scale) => {
+      const unit = Math.min(1.85, Math.max(1, 44 / (60 * scale)));
+      settings.setPosition(W - 23 - 32 * unit, 34 + 30 * unit);
+      language.setPosition(W - 23 - (64 + 15 + 80) * unit, settings.y);
+      for (const control of [settings,language]) control.setScale(unit).setData('toolbar-scale',unit);
+    };
+    resizeToolbar(fit);
 
     this.highlight();
     audio.playTrack('menu');
@@ -123,67 +140,60 @@ export class MenuScene extends Phaser.Scene {
     this.input.once('pointerdown', () => audio.unlock());
     kb.once('keydown', () => audio.unlock());
 
-    cover(this.add.image(W / 2, H / 2, 'vignette').setDepth(20));
   }
 
-  private langButton(unit: number): void {
-    const b = button(this, W - 128 * unit, 36 * unit, 112 * unit, 48 * unit, LANG_LABEL[lang], () => {
+  private langButton(): Phaser.GameObjects.Container {
+    const control = homeButton(this, 0, 0, 160, 60, LANG_LABEL[lang], () => {
       showLanguages(this, () => this.scene.restart());
-    }, COL.magenta, 18 * unit);
-    b.setName('home-language').setDepth(5);
-    const globe = this.add.graphics().setPosition(-34 * unit, 0).setScale(0.7 * unit);
-    globe.lineStyle(2, 0xf3f8ff).strokeCircle(0, 0, 14).strokeEllipse(0, 0, 12, 28);
-    globe.lineBetween(-13, 0, 13, 0); b.add(globe);
-    const label = b.list.find(child => child instanceof Phaser.GameObjects.Text) as Phaser.GameObjects.Text;
-    label.x = 12 * unit;
-  }
-
-  private floaters(): void {
-    for (let i = 0; i < 14; i++) {
-      const x = Phaser.Math.Between(0, W), y = Phaser.Math.Between(0, H);
-      const col = [COL.cyan, COL.magenta, COL.yellow, COL.purple][i % 4];
-      const s = this.add.image(x, y, 'square').setTint(col).setAlpha(0.2).setScale(0.5);
-      this.sceneryTweens.push(this.tweens.add({
-        targets: s, x: x + 80,
-        alpha: 0.05, duration: Phaser.Math.Between(4000, 8000), yoyo: true, repeat: -1, ease: 'Sine.easeInOut',
-        paused: !sceneryMotionEnabled(window.matchMedia('(prefers-reduced-motion: reduce)').matches),
-      }));
-    }
+    }, 22, 'violet').setName('home-language');
+    const globe = this.add.graphics().setPosition(-48, 0);
+    globe.lineStyle(2, 0xf3f8ff).strokeCircle(0, 0, 13).strokeEllipse(0, 0, 12, 26);
+    globe.lineBetween(-12, 0, 12, 0);
+    control.add(globe);
+    const label = control.list.find(child => child instanceof Phaser.GameObjects.Text) as Phaser.GameObjects.Text;
+    label.x = 14;
+    return control;
   }
 
   /** Keep menu object/texture cost bounded as the campaign grows beyond 500 stages. */
   private renderPage():void {
-    const atmosphere = ensureScenery(this, 'bg-home', this.page * CAMPAIGN_PAGE_SIZE);
-    this.scenery.setTexture('bg-home').setData('atmosphere', atmosphere);
     this.cards.forEach(c=>c.destroy());this.chapterLabels.forEach(t=>t.destroy());
     this.cards=[];this.chapterLabels=[];this.renderedPage=this.page;
-    const gap=20,cw=196,ch=88,rowX0=W/2-2*(cw+gap),start=this.page*CAMPAIGN_PAGE_SIZE;
+    const start=this.page*CAMPAIGN_PAGE_SIZE;
     const end=Math.min(LEVELS.length,start+CAMPAIGN_PAGE_SIZE);
+    const left = GRID_LEFT - this.gridExtension;
+    const cardWidth = CARD_WIDTH + 2 * this.gridExtension / 5;
     for(let chapter=Math.floor(start/5);chapter<Math.ceil(end/5);chapter++){
       const accent=CHAPTERS[Math.min(chapter,CHAPTERS.length-1)].accent;
       const name=chapter<4?t(`chapter${chapter+1}` as Key):expansionChapterName(chapter,lang);
-      this.chapterLabels.push(text(this,rowX0-cw/2,176+(chapter%4)*112,`${chapter+1}  ·  ${name}`,20,'#'+accent.toString(16).padStart(6,'0'),undefined,true).setPadding(0,4).setOrigin(0,0.5).setName(`chapter-label-${chapter+1}`));
+      const heading = this.add.container(left, FIRST_ROW - CARD_HEIGHT / 2 - 17 + (chapter % 4) * ROW_STEP);
+      const label = text(this,0,0,`${chapter+1}  ·  ${name}`,21,'#'+accent.toString(16).padStart(6,'0'),'#0a1a2e',true,'emphasis')
+        .setPadding(0,4).setOrigin(0,.5).setName(`chapter-label-${chapter+1}`);
+      const rule = this.add.graphics();
+      rule.lineStyle(5,accent,.19).lineBetween(0,14,cardWidth,14);
+      rule.lineStyle(2,accent,.92).lineBetween(0,14,cardWidth,14);
+      heading.add([rule,label]);
+      this.chapterLabels.push(heading);
     }
-    for(let i=start;i<end;i++)this.card(rowX0+(i%5)*(cw+gap),230+Math.floor((i%CAMPAIGN_PAGE_SIZE)/5)*112,cw,ch,i,LEVELS[i].name[lang]);
+    for(let i=start;i<end;i++)this.card(left+cardWidth/2+(i%5)*(cardWidth+COLUMN_GAP),FIRST_ROW+Math.floor((i%CAMPAIGN_PAGE_SIZE)/5)*ROW_STEP,cardWidth,CARD_HEIGHT,i,LEVELS[i].name[lang]);
   }
 
   private card(x: number, y: number, w: number, h: number, i: number, name: string): void {
     const locked = i > save.unlocked;
     const c = this.add.container(x, y).setName(`level-card-${i + 1}`).setData('locked', locked).setData('index',i);
-    const g = this.add.graphics();
-    const col = locked ? 0x9d7fa5 : CHAPTERS[chapterOf(i)].accent;
-    g.fillStyle(locked ? 0x302238 : 0x172b43, 0.98).fillRect(-w / 2, -h / 2, w, h);
-    g.fillStyle(col, locked ? 0.65 : 1).fillRect(-w / 2, -h / 2, w, 3);
-    g.fillStyle(col, locked ? 0.12 : 0.14).fillRect(-w / 2, -h / 2 + 3, 60, h - 3);
-    c.add(g);
-    c.add(text(this, -w / 2 + 34, 0, String(i + 1), 40, locked ? '#c7adce' : '#ffffff', locked ? undefined : '#' + col.toString(16).padStart(6, '0')));
+    const normal = homePanel(this,w,h,locked?'locked':'open',NUMBER_WIDTH);
+    const selection = homePanel(this,w,h,'focus',NUMBER_WIDTH).setName('stage-selection').setVisible(false);
+    const number = text(this, -w / 2 + NUMBER_WIDTH / 2, 0, String(i + 1), 43,
+      locked ? '#eed2f7' : '#ffffff', '#101c36');
+    if (number.width > NUMBER_WIDTH - 8) number.setScale((NUMBER_WIDTH - 8) / number.width);
+    c.add([normal,selection,number]);
     if (locked) {
-      const lock = this.add.graphics().setPosition(20, 0).setName('stage-lock');
-      drawLockIcon(lock); c.add(lock);
+      const lock = this.add.graphics().setPosition(NUMBER_WIDTH / 2, -3).setName('stage-lock');
+      drawLockIcon(lock,0xecd2f4); c.add(lock);
     } else {
       const best = save.bestDeaths[i];
-      const centerX = 30, maxW = w - 84;
-      const label = text(this, centerX, best === undefined ? 0 : -16, name, 24, '#ffffff').setPadding(2, 6);
+      const centerX = NUMBER_WIDTH / 2, maxW = w - NUMBER_WIDTH - 16;
+      const label = text(this, centerX, best === undefined ? 0 : -15, name, 25, '#ffffff', undefined, true, 'emphasis').setPadding(2, 4);
       const fit = (value: Phaser.GameObjects.Text, copy: string) => {
         const chars = Array.from(new Intl.Segmenter(lang, { granularity: 'grapheme' }).segment(copy), part => part.segment);
         value.setText(copy);
@@ -191,13 +201,10 @@ export class MenuScene extends Phaser.Scene {
       };
       fit(label, name); label.setName('stage-name'); c.add(label);
       if (best !== undefined) {
-        const detail = text(this, centerX, 24, `${best} ${t('deaths')}`, 16, '#b5c9ff').setPadding(0, 3);
+        const detail = text(this, centerX, 22, `${best} ${t('deaths')}`, 16, '#c0d6ee').setPadding(0, 3);
         detail.setName('stage-record'); fit(detail, `${best} ${t('deaths')}`); c.add(detail);
       }
     }
-    const selection = this.add.graphics().setName('stage-selection');
-    selection.lineStyle(3, col, 1).strokeRect(-w / 2 + 2, -h / 2 + 2, w - 4, h - 4);
-    c.add(selection);
     c.setSize(w, h);
     if (!locked) {
       c.setInteractive({ useHandCursor: true });
@@ -226,7 +233,7 @@ export class MenuScene extends Phaser.Scene {
   private highlight(): void {
     if(this.renderedPage!==this.page)this.renderPage();
     this.cards.forEach((c) => {
-      (c.getByName('stage-selection') as Phaser.GameObjects.Graphics).setVisible(c.getData('index') === this.sel);
+      (c.getByName('stage-selection') as Phaser.GameObjects.Image).setVisible(!c.getData('locked') && c.getData('index') === this.sel);
     });
     this.pageLabel.setText(`${this.page * CAMPAIGN_PAGE_SIZE + 1}–${Math.min(LEVELS.length,(this.page + 1) * CAMPAIGN_PAGE_SIZE)} / ${LEVELS.length}`);
     this.previousPage.setAlpha(this.page>0?1:0.3);

@@ -1,3 +1,4 @@
+import { fiveStagePreview, previewStageCount } from './preview';
 // Levels are plain data: one JSON file per level in src/levels/ (ASCII grid + zones + solver route + texts).
 // Pack registration and activation: docs/campaign/UPDATE_WORKFLOW.md. Keep existing IDs stable.
 //
@@ -99,9 +100,10 @@ export const CONTENT_SOURCES=Object.values(packs).flat();
 if(manifest.schemaVersion!==1)throw Error('Unsupported content manifest');
 if(new Set(manifest.activePacks).size!==manifest.activePacks.length)throw Error('Duplicate active pack');
 for(const id of manifest.activePacks)if(!packs[id]||manifest.packs.find(p=>p.id===id)?.status!=='ready')throw Error(`Content pack ${id} is not ready`);
-export const LEVELS: LevelMeta[] = manifest.activePacks.flatMap(id=>packs[id]).map(toMeta);
-if(LEVELS.length!==manifest.expectedActiveLevels||LEVELS.some((level,i)=>level.id!==i+1))throw Error('Active campaign IDs/count do not match manifest');
+const activeLevels = manifest.activePacks.flatMap(id=>packs[id]).map(toMeta);
+if(activeLevels.length!==manifest.expectedActiveLevels||activeLevels.some((level,i)=>level.id!==i+1))throw Error('Active campaign IDs/count do not match manifest');
+export const LEVELS = fiveStagePreview ? activeLevels.slice(0, previewStageCount) : activeLevels;
 /** Prepared content stays outside launch unlocks and is accessible only to explicit dev review. */
-export const UPCOMING_LEVELS: LevelMeta[] = manifest.packs.filter(p=>!manifest.activePacks.includes(p.id)).flatMap(p=>{if(!packs[p.id])throw Error(`Unknown pack ${p.id}`);return packs[p.id];}).map(toMeta);
+export const UPCOMING_LEVELS: LevelMeta[] = fiveStagePreview ? [] : manifest.packs.filter(p=>!manifest.activePacks.includes(p.id)).flatMap(p=>{if(!packs[p.id])throw Error(`Unknown pack ${p.id}`);return packs[p.id];}).map(toMeta);
 export const CONTENT_VERSION=manifest.contentVersion;
 export const UPDATE_PACK={id:updatePack.id,version:updatePack.contentVersion,status:manifest.packs.find(p=>p.id===updatePack.id)?.status??'preview',levels:packs.afterhours.map(toMeta)};

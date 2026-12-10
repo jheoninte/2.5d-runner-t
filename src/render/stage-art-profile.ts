@@ -86,6 +86,16 @@ export function stageArtProfile(index:number,lv:Level):StageArtProfile {
  for(let i=5;i<7;i++){
   const s=BASE_MINERAL_SITES[i];sites.push({...s,x:s.x+(index%3-1)*1.25,height:s.height*(.82+(index%4)*.09),seed:s.seed+index*29});
  }
+ if (index === 4) {
+  for (const site of sites) {
+   if (site.ceiling) {
+    site.height *= 1.5;
+    site.width *= 1.15;
+    site.y += .3;
+   } else site.height *= 1.12;
+  }
+  sites.push({x:12.1,y:17.1,z:-4.8,width:1.03,height:2.4,count:4,seed:167,ceiling:true});
+ }
  // Keep the approved edge silhouettes clear of the spawn and exit in every room.
  sites.push({...BASE_MINERAL_SITES[7]},{...BASE_MINERAL_SITES[8]});
  const foreground=candidates.filter(p=>p.row===16&&p.col>18&&p.col<29).sort((a,b)=>Math.abs(a.col-23)-Math.abs(b.col-23))[0];

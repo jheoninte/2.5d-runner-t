@@ -6,6 +6,7 @@ import { audio } from '../audio';
 import { save } from '../save';
 import { LEVELS, UPCOMING_LEVELS } from '../levels';
 import { TITLE_ART } from '../titleArt';
+import { IDLE_ROBOT } from '../idleRobot';
 import { loadFonts } from '../typography';
 
 export const startup = { ready: Promise.resolve() };
@@ -18,6 +19,12 @@ export class BootScene extends Phaser.Scene {
     this.load.image('concept-crystal', `${import.meta.env.BASE_URL}art/cavern/crystal-cluster.png`);
     this.load.image('concept-metal', `${import.meta.env.BASE_URL}art/cavern/platform-face.png`);
     this.load.image('concept-lantern', `${import.meta.env.BASE_URL}art/cavern/lantern.png`);
+    this.load.spritesheet(IDLE_ROBOT.texture, `${import.meta.env.BASE_URL}art/title/robot-idle.png`, {
+      frameWidth: IDLE_ROBOT.frameSize, frameHeight: IDLE_ROBOT.frameSize,
+    });
+    for (const name of ['cavern', 'roof', 'sill']) {
+      this.load.image(`home-${name}`, `${import.meta.env.BASE_URL}art/home/${name}.webp`);
+    }
     for (const [key, file] of Object.entries(TITLE_ART)) {
       this.load.image(key, `${import.meta.env.BASE_URL}art/title/${file}`);
     }

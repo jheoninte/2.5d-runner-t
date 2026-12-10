@@ -14,6 +14,7 @@ import {StageDevices} from './stage-devices';
 import {PortalField} from './portal-field';
 import {LaserEmitter} from './laser-emitter';
 import {PhasePlatforms} from './phase-platforms';
+import {VaultPanels} from './vault-panels';
 import {ceilingWalkFace} from './art-surfaces';
 
 export const toX=(x:number)=>x/TILE;
@@ -47,7 +48,9 @@ export class StageView {
   private controlFields:ControlField[]=[];
   private terrainGlitches:TerrainGlitch[]=[];
   readonly rockShatter:RockShatter;
-  constructor(private world:World,private detailed=false) {
+  private readonly vaultPanels?: VaultPanels;
+  constructor(private world:World,private detailed=false,vaultFinish=false) {
+    if (vaultFinish) this.vaultPanels = new VaultPanels();
     this.portals=new PortalField(world);this.root.add(this.portals.root);
     this.phasePlatforms=new PhasePlatforms(world);this.root.add(this.phasePlatforms.root);
     this.devices=new StageDevices(world);this.root.add(this.devices.root);
@@ -72,13 +75,15 @@ export class StageView {
         const edge=r===0||!world.lv.kind[(r-1)*COLS+c];
         const floor=detailed&&c>0&&c<COLS-1&&(r>=Math.ceil((world.lv.start.y+PH)/TILE)||(r>0&&edge));
         const wall=detailed&&!floor&&c>0&&c<COLS-1&&r>0;
+        const panel = c > 0 && c < COLS - 1 && (r === 0 || r >= ROWS - 2) ? this.vaultPanels : undefined;
         if(world.lv.kind[i]!==KIND.FALLER){
         box(tile,[.99,.99,1.8],[0,0,-.9],world.lv.kind[i]===KIND.GATE?m.brass:floor?m.floor:wall?m.wallBody:m.steel,.06);
-        box(tile,[.87,.78,.055],[0,-.035,.022],floor?m.floorPanel:wall?m.wallPanel:m.dark,.06);
+        if (panel) panel.add(tile,c,r,r===0);
+        else box(tile,[.87,.78,.055],[0,-.035,.022],floor?m.floorPanel:wall?m.wallPanel:m.dark,.06);
         if(edge&&world.lv.kind[i]!==KIND.SPRING&&world.lv.kind[i]!==KIND.BELT){
           box(tile,[.99,.095,1.84],[0,.448,-.9],world.lv.kind[i]===KIND.CRUMBLE?m.brass:floor?m.floorTop:wall?m.wallEdge:m.ivory,.018);
-          box(tile,[.8,.025,.02],[0,.42,.063],world.lv.kind[i]===KIND.CRUMBLE?m.red:m.brass,.004);
-          for(const x of [-.35,.35])bolt(tile,x,.24,.07);
+          if (!panel) box(tile,[.8,.025,.02],[0,.42,.063],world.lv.kind[i]===KIND.CRUMBLE?m.red:m.brass,.004);
+          if (!panel) for(const x of [-.35,.35])bolt(tile,x,.24,.07);
           if(detailed){
             box(tile,[.72,.022,.025],[0,.399,.076],m.teal,.006);
             box(tile,[.72,.022,.025],[0,.402,-1.8],m.teal,.006);
@@ -89,7 +94,7 @@ export class StageView {
           box(tile,[.99,.075,1.84],[0,-.46,-.9],m.floorTop,.014);
           box(tile,[.79,.022,.025],[0,-.421,.075],m.brass,.005);
         }
-        if(detailed&&c%3===1){
+        if(!panel&&detailed&&c%3===1){
           for(const y of [-.19,-.08,.03])box(tile,[.28,.025,.02],[.12,y,.06],m.brass,.004);
           box(tile,[.035,.075,.026],[-.24,-.12,.065],m.teal,.004);
         }
@@ -107,6 +112,7 @@ export class StageView {
           for(const x of [-.3,0,.3])box(tile,[.04,.72,.06],[x,0,.48],m.teal,.008);
           this.gate.push(tile);
         }
+        if(world.lv.kind[i]!==KIND.SOLID) batchStatic(tile);
         }
         if(world.lv.kind[i]===KIND.HIDDEN)this.isolateOpacity(tile);
         if(GLITCH_KINDS.has(world.lv.kind[i])){
@@ -136,6 +142,7 @@ export class StageView {
       box(key,[.065,.35,.075],[0,-.12,0],ink,.014);
       for(const y of [-.2,-.3])box(key,[.15,.05,.075],[.045,y,0],ink,.01);
       torus(key,.36,.012,[0,0,-.04],m.brass);
+      batchStatic(key);
       this.keys.push(key);
     }
     for(const l of world.lv.lasers) {
@@ -152,6 +159,7 @@ export class StageView {
       torus(this.exitBars,.12,.025,[0,.58,.28],m.amber);
       box(this.exitBars,[.28,.19,.09],[0,.43,.27],m.brass,.025);
       box(this.exitBars,[.025,.075,.02],[0,.44,.325],m.dark,.004);
+      batchStatic(this.exitBars);
     }
     for(const f of world.lv.fakes){
       const door=new T.Group();door.position.set(toX(f.x)+.5,toY(f.y+TILE),-.12);this.root.add(door);
@@ -200,6 +208,7 @@ export class StageView {
       const portal=torus(parent,.4,.025,[0,.55,.14],m.exit);portal.scale.set(.72,1,1);
       for(const x of [-.38,.38])box(parent,[.06,.025,.35],[x,.02,.1],m.teal,.005);
     }
+    batchStatic(parent);
     m.exit.emissiveIntensity=ART.arrival.exitEmission;
     const light=new T.PointLight(0x79ffc0,ART.arrival.exitLight,ART.arrival.exitLightRange,2);light.position.set(0,.5,1);parent.add(light);
     return light;
@@ -286,6 +295,6 @@ export class StageView {
     this.portals.update(world,effects);
     this.lasers.forEach((l,i)=>l.update(world,i,effects.enhancedEffects));
   }
-  disposeEffects(){this.rockShatter.dispose();this.flyingSpikes.forEach(art=>art.afterglow.dispose());}
+  disposeEffects(){this.vaultPanels?.dispose();this.rockShatter.dispose();this.flyingSpikes.forEach(art=>art.afterglow.dispose());}
   dispose() {this.disposeEffects();disposeUnique(this.root);this.root.removeFromParent();}
 }

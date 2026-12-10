@@ -405,3 +405,9 @@ The initial canvas integration attempted to use a WebGL canvas directly as a Pha
 
 Only stage 01 has 2.5D art; other stages are playable with original 2D rendering. Study meshes are not final production assets. The transfer-canvas rendering path needs measurement on real iPhones; headless Chromium proves neither Safari support nor sustained 60fps. Native packaging, production art, device/controller testing and release preparation remain. This preview uses no old native Game Center or purchase association.
 
+
+## Web rendering optimization
+
+The Three scene now uploads its canvas into a plain Phaser texture source synchronously. The intermediate Canvas 2D copy and preserved Three framebuffer were removed. Compact game launches use 1088×612 world rendering and smaller bloom targets while retaining the same logical world projection. The rotation overlay keeps a bounded Phaser buffer and suspends Three rendering. Camera filters classify new display objects before drawing instead of scanning the scene each frame. Small mesh bevels use one segment. Clip capture retains the composed Phaser canvas at 24 fps and prefers supported AVC or VP8 encoders.
+
+Stage 5 Chromium software-GPU captures and eight-frame samples are in ignored artifacts/render-performance. Balanced desktop and landscape handset-sized viewport p95 samples changed from 833 to 750 ms and 1033 to 600 ms respectively. Treat these as local software-renderer comparisons. Stage 5 world geometry changed from 248,682 to 107,562 submitted triangles in the balanced frame. Native iPhone performance remains unmeasured.

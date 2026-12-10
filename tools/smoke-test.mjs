@@ -66,6 +66,9 @@ async function main() {
     ? args.target
     : pathToFileURL(path.resolve(args.target)).href;
 
+  const target = new URL(url);
+  if (!target.searchParams.has('stage')) target.searchParams.set('stage', '1');
+
   const chromium = loadChromium();
   const browser = await chromium.launch({ headless: true });
   const page = await browser.newPage({ viewport: { width: 800, height: 600 } });
@@ -84,7 +87,7 @@ async function main() {
   page.on("crash", () => record("crash", "page crashed"));
 
   try {
-    await page.goto(url, { waitUntil: "load", timeout: 30000 });
+    await page.goto(target.href, { waitUntil: "load", timeout: 30000 });
   } catch (err) {
     record("navigation", err.message);
     await browser.close();
@@ -96,9 +99,11 @@ async function main() {
   await sleep(args.idle * 1000);
 
   phase = "input";
-  // Source menu: Enter selects stage 01 after the loading cover. Verify the original game/deck canvas.
+  // Responsive gameplay has no fixed backing canvas size.
+  await page.locator('#game canvas').waitFor({ state: 'visible', timeout: 30000 });
+  await page.waitForFunction(() => document.getElementById('game').classList.contains('full-bleed')
+    && (!window.__game || window.__game.scene.isActive('Game')));
   await page.keyboard.press('Enter');
-  await page.waitForFunction(()=>document.querySelector('#game canvas')?.height===852,{},{timeout:30000});
   const deadline = Date.now() + args.input * 1000;
   const rnd = (min, max) => min + Math.random() * (max - min);
   while (Date.now() < deadline) {

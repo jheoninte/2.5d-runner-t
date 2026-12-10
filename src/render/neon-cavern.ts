@@ -23,10 +23,15 @@ export class NeonCavern {
   private edgeRock=new T.MeshStandardMaterial({color:0x18283e,roughness:.82,metalness:.18,flatShading:true,envMapIntensity:.25});
   private metal=new T.MeshStandardMaterial({color:0x334669,metalness:.8,roughness:.34});
   constructor(profile?:StageArtProfile){
-    this.minerals=new MineralGarden(profile?.sites);
+    const vaultFinish = !!profile;
+    this.minerals=new MineralGarden(profile?.sites,vaultFinish);
+    if (vaultFinish) {
+      this.terrain.color.setHex(0x1a2d46);
+      this.edgeRock.color.setHex(0x273a55);
+    }
     const staticArt=new T.Group();this.root.add(staticArt);
-    const background=new T.ShaderMaterial({depthWrite:false,uniforms:{},vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-      fragmentShader:`varying vec2 vUv;void main(){vec3 c=mix(vec3(.012,.019,.055),vec3(.035,.075,.15),vUv.y);float h=exp(-length((vUv-vec2(.52,.55))*vec2(2.,1.4))*4.);c+=vec3(.052,.026,.105)*h;gl_FragColor=vec4(c*.18,1.);}`});
+    const background=new T.ShaderMaterial({depthWrite:false,uniforms:{vault:{value:vaultFinish?1:0}},vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+      fragmentShader:`varying vec2 vUv;uniform float vault;void main(){vec3 c=mix(vec3(.012,.019,.055),vec3(.035,.075,.15),vUv.y);float h=exp(-length((vUv-vec2(.52,.55))*vec2(2.,1.4))*4.);c+=vec3(.052,.026,.105)*h;vec3 fill=vec3(.025,.053,.096)*vault*(.35+.65*h);gl_FragColor=vec4(c*.18+fill,1.);}`});
     const sky=new T.Mesh(new T.PlaneGeometry(48,28),background);sky.position.set(16,9,-17);staticArt.add(sky);
     if(profile?.celestial){this.celestial=new CelestialBackdrop(profile.celestial);this.root.add(this.celestial.root);}
     const glow=(color:number,intensity:number)=>{const m=new T.MeshStandardMaterial({color,emissive:color,emissiveIntensity:intensity,roughness:.3,metalness:.4});this.glowMaterials.push(m);this.baselineIntensity.push(intensity);return m;};

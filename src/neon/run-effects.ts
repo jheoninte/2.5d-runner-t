@@ -16,7 +16,10 @@ export class RunEffects {
   private edgePower=0;
   private now=0;
   private puffAngles={floor:{angle:{min:200,max:340}},ceiling:{angle:{min:20,max:160}}};
-  constructor(private scene:Phaser.Scene,private counts:EffectCounts){
+  constructor(private scene:Phaser.Scene,private counts:EffectCounts,worldEffects=true){
+    // The screen-space pulse is also visible in 3D mode.
+    this.edge=scene.add.graphics().setDepth(33).setVisible(false).setName('event-edge-pulse');
+    if (!worldEffects) return;
     for(let i=0;i<VISUAL.budget.puffs;i++){
       // maxParticles counts reserved dead particles too in Phaser 3.90. Limit
       // live particles instead; reserve exactly that many and reuse them.
@@ -28,8 +31,6 @@ export class RunEffects {
       emitter.reserve(VISUAL.budget.burstParticles);this.bursts.push({emitter,until:-1,speedConfig:{speed:{min:72,max:240}}});
     }
     for(let i=0;i<VISUAL.budget.rings;i++)this.rings.push({image:scene.add.image(0,0,'ripple').setDepth(11).setBlendMode(Phaser.BlendModes.ADD).setActive(false).setVisible(false),start:-1,duration:0,size:0,flat:false});
-    // HUD camera owns this border; world-space rings/particles remain below depth 29.
-    this.edge=scene.add.graphics().setDepth(33).setVisible(false).setName('event-edge-pulse');
   }
   private release(slot:EmitterSlot,kind:'puffs'|'bursts'){
     if(slot.until<0)return;slot.until=-1;this.counts[kind]--;

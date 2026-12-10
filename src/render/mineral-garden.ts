@@ -14,7 +14,7 @@ export class MineralGarden {
   private sheen:T.ShaderMaterial;
   private glows=new T.Group();
   private clock=0;
-  constructor(sites:readonly MineralSite[]=BASE_MINERAL_SITES){
+  constructor(sites:readonly MineralSite[]=BASE_MINERAL_SITES, facetedFinish=false){
     const stone=new T.MeshStandardMaterial({color:0x182a3d,roughness:.92,metalness:.07,flatShading:true,envMapIntensity:.24});
     const chips=new T.Group();this.root.add(chips);
     const glass=[0x81d8e8,0x8cbaed,0x67cfc4].map(color=>new T.MeshPhysicalMaterial({color,transparent:true,opacity:M.shellOpacity,
@@ -30,6 +30,7 @@ export class MineralGarden {
     const glowMaterial=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,
       uniforms:{opacity:{value:M.glowOpacity}},vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
       fragmentShader:`varying vec2 vUv;uniform float opacity;void main(){vec2 p=(vUv-.5)*2.;float a=exp(-dot(p,p)*4.)*(1.-smoothstep(.65,1.,length(p)));gl_FragColor=vec4(.18,.7,.84,a*opacity);}`});
+    const facetsMaterial = facetedFinish ? new T.MeshBasicMaterial({vertexColors:true,toneMapped:false,fog:false}) : undefined;
     this.root.add(this.glows);
     for(const site of sites){
       const direction=site.ceiling?-1:1;
@@ -44,15 +45,19 @@ export class MineralGarden {
         const root=new T.Vector3(site.x+Math.cos(angle)*spread,site.y,site.z+Math.sin(angle)*spread*.48);
         const height=site.height*(i===0?1:.2+hash(seed+2)*.57),radius=height*(.095+hash(seed+3)*.09);
         const tilt=(hash(seed+4)-.5)*.9,facets=5+(seed%3);
-        const geometry=this.shard(height,radius,facets,seed);
+        const hue = facetedFinish ? new T.Color(site.ceiling && site.x > 9 ? 0xb5a4ff : 0x88dbff) : undefined;
+        const geometry=this.shard(height,radius,facets,seed,hue);
         const stoneRoot=new T.Mesh(new T.IcosahedronGeometry(1,1),stone);
         stoneRoot.position.copy(root);stoneRoot.position.y+=direction*.03;
         stoneRoot.scale.set(radius*1.65,.14,radius*1.5);this.root.add(stoneRoot);
         record.roots.push({point:root,socket:stoneRoot,height,tilt,facets});
         const crystal=new T.Group();crystal.position.copy(root);crystal.rotation.set((hash(seed+5)-.5)*.28,hash(seed+6)*Math.PI,site.ceiling?Math.PI+tilt:tilt);cluster.add(crystal);
-        const shell=new T.Mesh(geometry,(site.front?nearGlass:glass)[(site.seed+i)%glass.length]);shell.renderOrder=site.front?4:0;crystal.add(shell);
-        const heart=new T.Mesh(geometry,inner);heart.scale.set(.36,.85,.36);heart.position.y=height*.025;crystal.add(heart);
-        const shimmer=new T.Mesh(geometry,this.sheen);shimmer.scale.setScalar(1.002);shimmer.renderOrder=site.front?5:1;crystal.add(shimmer);
+        const shell = new T.Mesh(geometry, facetsMaterial ?? (site.front?nearGlass:glass)[(site.seed+i)%glass.length]);
+        shell.renderOrder=site.front?4:0;crystal.add(shell);
+        if (!facetedFinish) {
+          const heart=new T.Mesh(geometry,inner);heart.scale.set(.36,.85,.36);heart.position.y=height*.025;crystal.add(heart);
+          const shimmer=new T.Mesh(geometry,this.sheen);shimmer.scale.setScalar(1.002);shimmer.renderOrder=site.front?5:1;crystal.add(shimmer);
+        }
         for(let chip=0;chip<3;chip++){
           const a=hash(seed+chip+30)*Math.PI*2,r=radius*(1.1+hash(seed+chip+50));
           const fragment=new T.Mesh(new T.IcosahedronGeometry(1,0),stone);fragment.position.set(root.x+Math.cos(a)*r,site.y-direction*.03,root.z+Math.sin(a)*r);
@@ -93,15 +98,25 @@ export class MineralGarden {
     for(let i=0;i<positions.length;i+=9)for(let k=0;k<3;k++){const t=positions[i+3+k];positions[i+3+k]=positions[i+6+k];positions[i+6+k]=t;}
     const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(positions,3));g.computeVertexNormals();return g;
   }
-  private shard(height:number,radius:number,facets:number,seed:number){
+  private shard(height:number,radius:number,facets:number,seed:number,hue?:T.Color){
     const positions:number[]=[],colors:number[]=[],rings:T.Vector3[][]=[];
     for(let row=0;row<2;row++){
       const ring:T.Vector3[]=[];for(let i=0;i<facets;i++){const a=i/facets*Math.PI*2,r=radius*(.82+hash(seed+i)*.2)*(row===0?1:.78);ring.push(new T.Vector3(Math.cos(a)*r,row*height*(.56+hash(seed+10)*.22),Math.sin(a)*r));}rings.push(ring);
     }
     const tip=new T.Vector3(radius*(hash(seed+12)-.5)*.8,height,radius*(hash(seed+13)-.5)*.55);
+    const facetColor = new T.Color();
+    const glint = new T.Color(0xd9f6ff);
     for(let i=0;i<facets;i++){
       const next=(i+1)%facets,shade=.64+hash(seed+i+17)*.36;
-      for(const p of [rings[0][i],rings[0][next],rings[1][i],rings[0][next],rings[1][next],rings[1][i],rings[1][i],rings[1][next],tip]){positions.push(p.x,p.y,p.z);colors.push(shade*.86,shade,Math.min(1,shade*1.06));}
+      for(const p of [rings[0][i],rings[0][next],rings[1][i],rings[0][next],rings[1][next],rings[1][i],rings[1][i],rings[1][next],tip]){
+        positions.push(p.x,p.y,p.z);
+        if (hue) {
+          const strength = .26 + hash(seed+i+44) * .83;
+          const highlight = p === tip ? .67 : p.y > 0 ? .22 : 0;
+          facetColor.copy(hue).multiplyScalar(strength * (p.y > 0 ? 1 : .51)).lerp(glint,highlight);
+          colors.push(facetColor.r,facetColor.g,facetColor.b);
+        } else colors.push(shade*.86,shade,Math.min(1,shade*1.06));
+      }
     }
     for(let i=0;i<positions.length;i+=9)for(let k=0;k<3;k++){const t=positions[i+3+k];positions[i+3+k]=positions[i+6+k];positions[i+6+k]=t;}
     const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(positions,3));g.setAttribute('color',new T.Float32BufferAttribute(colors,3));g.computeVertexNormals();return g;

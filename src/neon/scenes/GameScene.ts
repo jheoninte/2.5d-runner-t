@@ -1,3 +1,5 @@
+import { fiveStagePreview } from '../preview';
+import { fullBleed } from '../fullBleed';
 import { NeonStageArt } from '../../render/neon-stage-art';
 import { artPreferences, ART_STAGE_COUNT } from '../../render/presentation';
 import Phaser from 'phaser';
@@ -16,7 +18,7 @@ import {RunEffects} from '../run-effects';
 import {NeonAccents, NEON_POLISH} from '../neon-accents';
 import {StudioEffects} from '../studio-effects';
 import {JuiceRenderer} from '../juice-renderer';
-import {drawTechPanel} from '../ui-skin';
+import { paintUiPanel } from '../ui-skin';
 import {writePlayerPose,type PlayerPose} from '../player-pose';
 import {goalPose} from '../../render/goal-pose';
 import { audio } from '../audio';
@@ -42,6 +44,7 @@ const THUMB_MODE = new URLSearchParams(window.location.search).has('thumb');
 const TROUBLE_PANEL_EVERY = 6;
 const TOUCH_HEIGHT = 132;
 const VIEW_HEIGHT = H + TOUCH_HEIGHT;
+const CLEAR = { reveal: 410, settle: 330, hold: 1450, rise: 24, size: 66, sparks: 20 } as const;
 
 export class GameScene extends Phaser.Scene {
   private readonly measurement = new AnalyticsSession(logAnalyticsEvent);
@@ -92,7 +95,7 @@ export class GameScene extends Phaser.Scene {
   private playerPose:PlayerPose={x:0,y:0,scaleX:1,scaleY:1,angle:0};
   private cameraTarget={x:0,y:0};
   private aura!: Phaser.GameObjects.Image;
-  private radiance!: Radiance;
+  private radiance?: Radiance;
   private footLight!: Phaser.GameObjects.Image;
   private wake!: Phaser.GameObjects.Particles.ParticleEmitter;
   private lastWake = 0;
@@ -110,6 +113,8 @@ export class GameScene extends Phaser.Scene {
   private deathText!: Phaser.GameObjects.Text;
   private rescueHintShown=false;
   private hintText!: Phaser.GameObjects.Text;
+  private hintPlate!: Phaser.GameObjects.Image;
+  private hint!: Phaser.GameObjects.Container;
   private panel?: Phaser.GameObjects.Container;
   private muteIcon!: Phaser.GameObjects.Graphics;
   private revText!: Phaser.GameObjects.Text;
@@ -121,6 +126,7 @@ export class GameScene extends Phaser.Scene {
   private tombsMade = 0;
   private peeked = false;
   private reducedMotion = false;
+  private has3DWorld = false;
   private ceremony?: Phaser.GameObjects.Container;
   private controlGuide?: Phaser.GameObjects.Container;
   private entering = false;
@@ -179,26 +185,32 @@ export class GameScene extends Phaser.Scene {
     this.lv = new Level(this.meta.def);
     this.reveal = new Uint8Array(COLS * 18);
     this.world = new World(this.lv, this.reveal, this.tomb);
-    this.radiance = new Radiance(this);
     this.lastWake = 0;
 
+    this.has3DWorld = this.idx < ART_STAGE_COUNT
+      && !(import.meta.env.DEV && new URLSearchParams(location.search).get('art') === '2d');
+    this.radiance = this.has3DWorld ? undefined : new Radiance(this);
     this.buildBackdrop();
-    this.buildZones();
-    this.buildTiles();
+    if (!this.has3DWorld) {
+      this.buildZones();
+      this.buildTiles();
+    }
     this.buildHazards();
     this.buildMechanisms();
-    this.buildActors();
-    this.runEffects=new RunEffects(this,this.activeFx);
-    this.neonAccents = new NeonAccents(this);
-    this.studioEffects = new StudioEffects(this,this.exitImg,this.lv.portals.map(p=>({x:(p.col+.5)*TILE,y:(p.row+.5)*TILE,
-      tint:p.pair===0?(p.id===0?COL.cyan:COL.magenta):(p.id===0?COL.yellow:COL.green),reverse:!!p.id})),this.reducedMotion);
-    this.juiceRenderer=new JuiceRenderer(this,this.world,this.exitImg,this.player,this.antenna,this.reducedMotion);
+    this.runEffects = new RunEffects(this, this.activeFx, !this.has3DWorld);
+    if (!this.has3DWorld) {
+      this.buildActors();
+      this.neonAccents = new NeonAccents(this);
+      this.studioEffects = new StudioEffects(this,this.exitImg,this.lv.portals.map(p=>({x:(p.col+.5)*TILE,y:(p.row+.5)*TILE,
+        tint:p.pair===0?(p.id===0?COL.cyan:COL.magenta):(p.id===0?COL.yellow:COL.green),reverse:!!p.id})),this.reducedMotion);
+      this.juiceRenderer = new JuiceRenderer(this,this.world,this.exitImg,this.player,this.antenna,this.reducedMotion);
+    } else this.syncPlayer(0);
     this.exitWasUnlocked = this.lv.keys.length === 0;
     this.buildHud();
     this.buildInput();
     this.showControlGuide();
     this.configureWorldCamera();
-    if(this.idx<ART_STAGE_COUNT&&!(import.meta.env.DEV&&new URLSearchParams(location.search).get('art')==='2d')){
+    if (this.has3DWorld) {
       const art=new NeonStageArt(this,this.world,this.reducedMotion,this.idx);
       this.events.once(Phaser.Scenes.Events.SHUTDOWN,()=>art.destroy());
     }
@@ -257,22 +269,45 @@ export class GameScene extends Phaser.Scene {
   private configureWorldCamera(): void {
     const worldCamera = this.cameras.main;
     const uiCamera = this.cameras.add(0, 0, W, VIEW_HEIGHT).setName('hud-camera');
-    worldCamera.setViewport(0, 0, W, H).setBounds(0, 0, W, H);
-    const cssWidth = this.game.canvas.getBoundingClientRect().width;
-    worldCamera.setZoom(!THUMB_MODE && cssWidth < 1100 ? 1.22 : 1);
+    const surround = this.add.image(W / 2, H / 2, this.has3DWorld ? 'home-cavern' : 'bg-visit').setDepth(28).setName('cavern-surround');
+    const surroundCamera = this.cameras.add().setName('surround-camera');
+    worldCamera.setBounds(0, 0, W, H);
+    // Render the rear scenery first, before the fixed board and safe-area HUD.
+    Phaser.Utils.Array.BringToTop(this.cameras.cameras, worldCamera);
+    Phaser.Utils.Array.BringToTop(this.cameras.cameras, uiCamera);
+    const cover = fullBleed(this, (x, y, width, height, fit) => {
+      surroundCamera.setViewport(0, 0, width, height).setScroll(x, y);
+      worldCamera.setViewport(-x, -y, W, H);
+      uiCamera.setViewport(0, 0, width, height).setScroll(x, y);
+      worldCamera.setZoom(!THUMB_MODE && W * fit < 1100 ? 1.22 : 1);
+    }, VIEW_HEIGHT);
+    cover(surround);
     worldCamera.startFollow(this.cameraTarget, true, this.reducedMotion ? 1 : 0.12, this.reducedMotion ? 1 : 0.12);
     const goalLabel=()=>this.layoutGoalLabel();
     worldCamera.on(Phaser.Cameras.Scene2D.Events.FOLLOW_UPDATE,goalLabel);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN,()=>worldCamera.off(Phaser.Cameras.Scene2D.Events.FOLLOW_UPDATE,goalLabel));
-    // Also classify transient particles and panels created after scene setup.
+    const pending = new Set<Phaser.GameObjects.GameObject>(this.children.list);
+    const queue = (child: Phaser.GameObjects.GameObject) => { pending.add(child); };
     const filter = () => {
-      for (const child of this.children.list) {
-        const ui = (child as Phaser.GameObjects.Image).depth >= 29;
-        child.cameraFilter = ui ? worldCamera.id : uiCamera.id;
+      for (const child of pending) {
+        if (child.displayList !== this.children) continue;
+        const art = child as Phaser.GameObjects.Image;
+        if (child === surround) child.cameraFilter = worldCamera.id | uiCamera.id;
+        else if (this.has3DWorld && art.depth < 20 && child.name !== 'neon-2.5d-world') {
+          if (child instanceof Phaser.GameObjects.Text) {
+            child.setDepth(19.5);
+            child.cameraFilter = uiCamera.id | surroundCamera.id;
+          } else child.cameraFilter = worldCamera.id | uiCamera.id | surroundCamera.id;
+        } else child.cameraFilter = (art.depth >= 29 ? worldCamera.id : uiCamera.id) | surroundCamera.id;
       }
+      pending.clear();
     };
-    filter(); this.events.on(Phaser.Scenes.Events.PRE_RENDER, filter);
-    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.events.off(Phaser.Scenes.Events.PRE_RENDER, filter));
+    this.events.on(Phaser.Scenes.Events.ADDED_TO_SCENE, queue);
+    this.events.on(Phaser.Scenes.Events.PRE_RENDER, filter);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      this.events.off(Phaser.Scenes.Events.ADDED_TO_SCENE, queue);
+      this.events.off(Phaser.Scenes.Events.PRE_RENDER, filter);
+    });
   }
 
   private transitionToStage(index: number): void {
@@ -294,7 +329,7 @@ export class GameScene extends Phaser.Scene {
       .setData('seed', profile.seed).setData('atmosphere', profile);
     this.grid = this.add.tileSprite(W / 2, H / 2, W, H, 'grid').setDepth(1).setAlpha(profile.gridAlpha);
     // Sparse peripheral dust adopts the place's muted color, never the hazard palette.
-    const count = this.reducedMotion ? 0 : Math.min(VISUAL.budget.ambient, profile.ambientCount);
+    const count = this.reducedMotion || this.has3DWorld ? 0 : Math.min(VISUAL.budget.ambient, profile.ambientCount);
     for (let i = 0; i < count; i++) {
       const x = i % 2 ? W - 30 - random() * 140 : 30 + random() * 140;
       const s = this.add.image(x, 110 + random() * (H - 190), 'square')
@@ -344,7 +379,7 @@ export class GameScene extends Phaser.Scene {
         const row = Math.floor(i / COLS), col = i % COLS;
         const clearBelow = row < 13 && [1,2,3,4].every(offset => lv.kind[i + COLS * offset] === KIND.NONE);
         const ceilingPath=lv.zones.some(z=>z.type==='g'&&col>=z.c0&&col<=z.c1&&row+1>=z.r0&&row+1<=z.r1);
-        if (clearBelow && !ceilingPath && col % 8 === 3 && !this.dressing?.ceiling(x, y, col)) {
+        if (!this.has3DWorld && clearBelow && !ceilingPath && col % 8 === 3 && !this.dressing?.ceiling(x, y, col)) {
           const lamp = this.add.image(x, y + 49, 'lantern').setDepth(3);
           const light = this.add.image(x, y + 68, 'light_halo').setTint(0xffb53f)
             .setScale(0.62).setAlpha(0.25).setBlendMode(Phaser.BlendModes.ADD).setDepth(3);
@@ -375,51 +410,51 @@ export class GameScene extends Phaser.Scene {
     lv.spikes.forEach((s, i) => {
       const col = Math.floor(s.x / TILE), row = Math.floor(s.y / TILE);
       const spike = this.add.image(col * TILE + TILE / 2, row * TILE + TILE / 2, lv.spikeFlip[i] ? 'spike_flip' : 'spike').setDepth(6);
-      this.radiance.attach(spike, VISUAL.danger);
+      this.radiance?.attach(spike, VISUAL.danger);
     });
     lv.hspikes.forEach((hs) => {
       const img = this.add.image(hs.col * TILE + TILE / 2, hs.row * TILE + TILE / 2, hs.flip ? 'spike_flip' : 'spike').setDepth(6).setAlpha(0);
       this.hsSprites.push(img);
-      this.radiance.attach(img, VISUAL.danger);
+      this.radiance?.attach(img, VISUAL.danger);
     });
     lv.movers.forEach((m) => {
       const img = this.add.image(0, m.row * TILE + 26, 'saw').setDepth(6);
       const glow = this.add.image(0, img.y, 'glow').setTint(COL.red).setAlpha(0.45).setBlendMode(Phaser.BlendModes.ADD).setScale(0.8).setDepth(6);
-      this.tweens.add({ targets: img, angle: 360, duration: 500, repeat: -1 });
+      if (!this.has3DWorld) this.tweens.add({ targets: img, angle: 360, duration: 500, repeat: -1 });
       img.setData('glow', glow);
-      this.radiance.attach(img, VISUAL.danger);
+      this.radiance?.attach(img, VISUAL.danger);
       this.moverSprites.push(img);
     });
     // exit
     const e = lv.exit;
     const eg = this.add.image(e.x + TILE / 2, e.y + TILE / 2, 'glow').setTint(VISUAL.goal).setBlendMode(Phaser.BlendModes.ADD).setScale(1.4).setDepth(6);
-    this.tweens.add({ targets: eg, alpha: 0.4, scale: 1.7, duration: 900, yoyo: true, repeat: -1 });
+    if (!this.has3DWorld) this.tweens.add({ targets: eg, alpha: 0.4, scale: 1.7, duration: 900, yoyo: true, repeat: -1 });
     this.exitGlow = eg;
     this.exitImg = this.add.image(e.x + TILE / 2, e.y + TILE / 2, 'door').setDepth(7);
-    this.radiance.attach(this.exitImg, VISUAL.goal, true);
+    this.radiance?.attach(this.exitImg, VISUAL.goal, true);
     lv.fakes.forEach((f) => {
       const door = this.add.image(f.x + TILE / 2, f.y + TILE / 2, 'door_fake').setDepth(7);
       this.fakeSprites.push(door);
-      this.radiance.attach(door, VISUAL.goal, true);
+      this.radiance?.attach(door, VISUAL.goal, true);
       this.add.image(f.x + TILE / 2, f.y + TILE / 2, 'glow').setTint(VISUAL.goal).setAlpha(0.35).setBlendMode(Phaser.BlendModes.ADD).setScale(1.3).setDepth(6);
     });
     // 'k' doors: indistinguishable from the real exit on purpose (touching one springs the trap)
     lv.kdoors.forEach((d) => {
       const door = this.add.image(d.x + TILE / 2, d.y + TILE / 2, 'door').setDepth(7);
       this.kSprites.push(door);
-      this.radiance.attach(door, VISUAL.goal, true);
+      this.radiance?.attach(door, VISUAL.goal, true);
       this.add.image(d.x + TILE / 2, d.y + TILE / 2, 'glow').setTint(VISUAL.goal).setAlpha(0.5).setBlendMode(Phaser.BlendModes.ADD).setScale(1.4).setDepth(6);
     });
     // 'd' doors: look exactly like the exit
     lv.backDoors.forEach((d) => {
       const door = this.add.image(d.x + TILE / 2, d.y + TILE / 2, 'door').setDepth(7);
-      this.radiance.attach(door, VISUAL.goal, true);
+      this.radiance?.attach(door, VISUAL.goal, true);
       this.add.image(d.x + TILE / 2, d.y + TILE / 2, 'glow').setTint(VISUAL.goal).setAlpha(0.5).setBlendMode(Phaser.BlendModes.ADD).setScale(1.4).setDepth(6);
     });
     // flying spikes
     lv.zspikes.forEach((z) => {
       const spike = this.add.image(0, 0, 'spike').setAngle(z.dir < 0 ? -90 : 90).setDepth(6).setVisible(false);
-      this.radiance.attach(spike, VISUAL.danger);
+      this.radiance?.attach(spike, VISUAL.danger);
       const warn = text(this, 0, 0, '!', 40, '#ffcf91', '#ff4d5e').setDepth(8).setVisible(false);
       const lane = this.add.graphics().setDepth(4).setVisible(false);
       lane.fillStyle(VISUAL.danger, 0.07).fillRect(TILE, z.row * TILE + 4, W - TILE * 2, TILE - 4);
@@ -441,7 +476,7 @@ export class GameScene extends Phaser.Scene {
       const cx = p.col * TILE + TILE / 2, cy = p.row * TILE + TILE / 2;
       this.add.image(cx, cy, 'glow').setTint(col).setAlpha(0.5).setBlendMode(Phaser.BlendModes.ADD).setScale(0.9).setDepth(6);
       const img = this.add.image(cx, cy, key).setDepth(7);
-      this.radiance.attach(img, col);
+      this.radiance?.attach(img, col);
       if(!this.reducedMotion)this.tweens.add({ targets: img, angle: p.id ? -360 : 360, duration: 2200, repeat: -1 });
     });
   }
@@ -520,7 +555,7 @@ export class GameScene extends Phaser.Scene {
     const name = `${this.idx + 1}  ${this.meta.name[lang]}`;
     const hud = VISUAL.hud;
     const title = text(this, hud.title.x, hud.title.y, name, 32, '#edf7ff').setOrigin(0, 0.5).setDepth(30).setName('hud-level-title');
-    const plate = this.add.graphics().setDepth(29).setVisible(!THUMB_MODE);
+    const plate = this.add.image(0, 0, '__DEFAULT').setDepth(29).setVisible(!THUMB_MODE);
     this.deathText = text(this, hud.deaths.x, hud.deaths.y, `${t('deaths')}: 0`, 30, '#ffb0bb', undefined, false).setOrigin(0, 0.5).setDepth(30);
     this.revText = text(this, W / 2, 56, '', 28, '#ffa347', '#ffa347').setDepth(30).setAlpha(0);
 
@@ -533,13 +568,13 @@ export class GameScene extends Phaser.Scene {
     });
     snd.setDepth(30).setName('hud-sound');
     const layout = () => {
-      const css = Math.max(0.1, this.game.canvas.getBoundingClientRect().width / W);
+      const css = Math.max(0.1, this.game.canvas.getBoundingClientRect().width / this.scale.gameSize.width);
       const size = Math.max(76, 52 / css), gap = Math.max(12, 8 / css), margin = Math.max(14, 12 / css);
       [pause, snd, menu].forEach((b, i) => b.setPosition(W - margin - size / 2 - i * (size + gap), margin + size / 2).setScale(size / 64));
       const maxTitleWidth = Math.max(120, W - 3 * size - 2 * gap - 3 * margin - 30);
       title.setScale(Math.min(1, maxTitleWidth / Math.max(1, title.width)));
-      const plateWidth=Math.max(250,title.displayWidth+28);
-      plate.clear();drawTechPanel(plate,14,10,plateWidth,82,VISUAL.surface);
+      const plateWidth = Math.max(274, title.displayWidth + 36);
+      paintUiPanel(plate.setPosition(14 + plateWidth / 2, 51), plateWidth, 82);
     };
     layout();
     this.events.on('language-changed', layout);
@@ -547,8 +582,10 @@ export class GameScene extends Phaser.Scene {
     this.scale.on(Phaser.Scale.Events.RESIZE, layout);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.scale.off(Phaser.Scale.Events.RESIZE, layout));
 
-    this.hintText = text(this, hud.hint.x, hud.hint.y, '', 24, '#ffffff', undefined, false)
-      .setBackgroundColor('#07101e').setPadding(18, 8).setDepth(30);
+    this.hintPlate = this.add.image(0, 0, '__DEFAULT');
+    this.hintText = text(this, 0, 0, '', 24, '#ffffff', undefined, false)
+      .setWordWrapWidth(W * 0.68, true);
+    this.hint = this.add.container(hud.hint.x, hud.hint.y, [this.hintPlate, this.hintText]).setDepth(30);
   }
 
   private buildInput(): void {
@@ -571,13 +608,10 @@ export class GameScene extends Phaser.Scene {
     });
 
     {
-      const deck = this.add.graphics().setDepth(31).setName('touch-deck');
-      deck.fillStyle(0x081328).fillRect(0, H, W, TOUCH_HEIGHT);
-      deck.lineStyle(2, 0x62e6ff, 0.55).lineBetween(0, H, W, H);
       const mk = (x0: number, y0: number, w: number, h: number, gx: number, gscale: number, flag: 'left' | 'right' | 'jump') => {
-        const pad = this.add.graphics().setDepth(31).setName(`touch-pad-${flag}`);
-        const glyph = this.add.graphics().setPosition(gx, H + TOUCH_HEIGHT / 2).setDepth(32).setAlpha(0.7).setScale(gscale).setName(`touch-glyph-${flag}`);
-        glyph.fillStyle(0xb9f7ff);
+        const pad = this.add.image(x0 + w / 2, y0 + h / 2, '__DEFAULT').setDepth(31).setName(`touch-pad-${flag}`);
+        const glyph = this.add.graphics().setPosition(gx, H + TOUCH_HEIGHT / 2).setDepth(32).setAlpha(0.92).setScale(gscale).setName(`touch-glyph-${flag}`);
+        glyph.fillStyle(0xc4f9ff);
         if (flag === 'jump') glyph.fillTriangle(-24, 4, 0, -22, 24, 4).fillRect(-9, 4, 18, 22);
         else if (flag === 'left') glyph.fillTriangle(-20, 0, 12, -22, 12, 22);
         else glyph.fillTriangle(20, 0, -12, -22, -12, 22);
@@ -585,16 +619,8 @@ export class GameScene extends Phaser.Scene {
         const hitArea = new Phaser.Geom.Ellipse(w / 2, h / 2, w, h);
         const zone = this.add.zone(x0, y0, w, h).setOrigin(0, 0).setDepth(32).setName(`touch-${flag}`)
           .setInteractive(hitArea, Phaser.Geom.Ellipse.Contains);
-        const paintPad = (pressed: boolean) => {
-          const cx=x0+w/2,cy=y0+h/2,pw=w-24,ph=h-24;
-          const rim=pressed?0x8bffe1:0x62bcd0;
-          pad.clear();
-          pad.fillStyle(0x020812,.7).fillEllipse(cx,cy+5,pw+4,ph+2,64);
-          pad.fillStyle(pressed?0x244955:0x142b3e).fillEllipse(cx,cy,pw,ph,64);
-          pad.fillStyle(pressed?0x305c65:0x1c3549,.65).fillEllipse(cx,cy-4,pw-14,ph-17,64);
-          pad.lineStyle(2,rim,pressed?.95:.72).strokeEllipse(cx,cy,pw,ph,64);
-          pad.lineStyle(1,0xb9f7ff,pressed?.48:.19).strokeEllipse(cx,cy-1,pw-10,ph-9,64);
-        };
+        const paintPad = (pressed: boolean) => paintUiPanel(pad, w - 24, h - 24,
+          'open', pressed ? 'pressed' : 'rest', pressed ? 0x95ffe5 : undefined, 0, true);
         paintPad(false);
         pad.setData('paint', paintPad);
         const held = this.touchPointers[flag];
@@ -611,7 +637,7 @@ export class GameScene extends Phaser.Scene {
         const release = (pointer: Phaser.Input.Pointer) => {
           held.delete(pointer.id); this.touch[flag] = held.size > 0;
           paintPad(held.size > 0);
-          if (!held.size) glyph.setAlpha(0.7).setScale(gscale);
+          if (!held.size) glyph.setAlpha(0.92).setScale(gscale);
         };
         zone.on('pointerdown', press);
         zone.on('pointerover', (p: Phaser.Input.Pointer) => { if (p.isDown) press(p); });
@@ -628,7 +654,7 @@ export class GameScene extends Phaser.Scene {
     for (const flag of ['left', 'right', 'jump'] as const) {
       this.touchPointers[flag].clear();
       this.children.getByName(`touch-pad-${flag}`)?.getData('paint')?.(false);
-      (this.children.getByName(`touch-glyph-${flag}`) as Phaser.GameObjects.Graphics | null)?.setAlpha(0.7).setScale(flag === 'jump' ? 1 : 0.9);
+      (this.children.getByName(`touch-glyph-${flag}`) as Phaser.GameObjects.Graphics | null)?.setAlpha(0.92).setScale(flag === 'jump' ? 1 : 0.9);
     }
   }
 
@@ -653,9 +679,12 @@ export class GameScene extends Phaser.Scene {
   }
 
   private setHint(msg: string, flash = false): void {
-    this.hintText.setText(msg).setAlpha(1);
-    this.tweens.killTweensOf(this.hintText);
-    if (flash) this.tweens.add({ targets: this.hintText, alpha: 0.75, duration: 900, yoyo: true, repeat: -1 });
+    this.hintText.setText(msg);
+    const width = this.hintText.width + 38, height = this.hintText.height + 18;
+    paintUiPanel(this.hintPlate, width, height);
+    this.hint.setAlpha(1);
+    this.tweens.killTweensOf(this.hint);
+    if (flash && !this.reducedMotion) this.tweens.add({ targets: this.hint, alpha: 0.75, duration: 900, yoyo: true, repeat: -1 });
   }
 
   // ------------------------------------------------------------------ flow
@@ -699,16 +728,20 @@ export class GameScene extends Phaser.Scene {
     this.measurement.start(this.idx + 1);
     if (!this.resumeMode) this.achievementAttempt = { spring: false, key: false, gravity: false, portal: false };
     this.state = 'play';
-    if (this.resumeMode) clip.resume(); else clip.start(this.game.canvas);
+    if (this.resumeMode) clip.resume();
+    else clip.start(this.game.canvas, platform.native, callback => {
+      this.game.events.on(Phaser.Core.Events.POST_RENDER, callback);
+      return () => this.game.events.off(Phaser.Core.Events.POST_RENDER, callback);
+    });
     this.resumeMode = false;
-    this.tweens.killTweensOf(this.hintText);
-    this.tweens.add({ targets: this.hintText, alpha: 0, duration: 400 });
+    this.tweens.killTweensOf(this.hint);
+    this.tweens.add({ targets: this.hint, alpha: 0, duration: 400 });
     platform.gameplayStart();
   }
 
   update(_time: number, delta: number): void {
     this.runEffects?.update(delta);
-    if (sceneryMotionEnabled(this.reducedMotion)) {
+    if (!this.has3DWorld && sceneryMotionEnabled(this.reducedMotion)) {
       this.grid.tilePositionX += delta * 0.003;
       this.grid.tilePositionY += delta * 0.0015;
     }
@@ -774,7 +807,7 @@ export class GameScene extends Phaser.Scene {
           audio.sfx('jump');this.express(.72,1.32);this.juiceRenderer?.kickAntenna(-w.face*2);
           this.puff(w.x + PW / 2, w.gdir === 1 ? w.y + PH : w.y, this.juiceRenderer?.hasPhysicalSparks?5:7, 0x9fb4ff);
           this.ripple(w.x + PW / 2, w.gdir === 1 ? w.y + PH : w.y, VISUAL.player, 0.6, true);
-          this.radiance.flash(w.x + PW / 2, w.gdir === 1 ? w.y + PH : w.y, VISUAL.player, 0.65);
+          this.radiance?.flash(w.x + PW / 2, w.gdir === 1 ? w.y + PH : w.y, VISUAL.player, 0.65);
           break;
         case EV.LAND:
           haptics.land(d);
@@ -782,7 +815,7 @@ export class GameScene extends Phaser.Scene {
           this.puff(w.x + PW / 2, w.gdir === 1 ? w.y + PH : w.y, 5, 0x9fb4ff);
           this.juiceRenderer?.emit(w.x+PW/2,(w.gdir===1?w.y+PH:w.y)-w.gdir*2,VISUAL.surface,2,'land');
           if (d > 0.15) this.ripple(w.x + PW / 2, w.gdir === 1 ? w.y + PH : w.y, VISUAL.player, 0.6 + Math.min(0.6, d), true);
-          if (d > 0.3) this.radiance.flash(w.x + PW / 2, w.gdir === 1 ? w.y + PH : w.y, VISUAL.player, 0.6 + d * 0.5);
+          if (d > 0.3) this.radiance?.flash(w.x + PW / 2, w.gdir === 1 ? w.y + PH : w.y, VISUAL.player, 0.6 + d * 0.5);
           break;
         case EV.CRUMBLE_START:
           audio.sfx('crumble'); this.ripple(cellX(d), cellY(d), COL.orange, 0.65, true); break;
@@ -797,13 +830,13 @@ export class GameScene extends Phaser.Scene {
           if(!this.reducedMotion)this.runEffects?.pulse(VISUAL.state,.14);
           this.burst(cellX(d), cellY(d), COL.cyan, 22, 220);
           this.ripple(cellX(d), cellY(d), VISUAL.state, 1.4);
-          this.radiance.flash(cellX(d), cellY(d), VISUAL.state, 1.2);
+          this.radiance?.flash(cellX(d), cellY(d), VISUAL.state, 1.2);
           this.express(.4,1.6);
           break;
         case EV.FLIP:
           this.juiceRenderer?.kickAntenna(w.face*3);
           audio.sfx('flip');if(!this.reducedMotion)this.runEffects?.pulse(COL.purple,.16);
-          this.radiance.flash(w.x+PW/2,w.y+PH/2,COL.purple,.8);
+          this.radiance?.flash(w.x+PW/2,w.y+PH/2,COL.purple,.8);
           this.burst(w.x + PW / 2, w.y + PH / 2, COL.purple, 16, 200);
           break;
         case EV.REVERSE:
@@ -893,10 +926,10 @@ export class GameScene extends Phaser.Scene {
     const w = this.world, lv = this.lv;
     const pcx = w.x + PW / 2, pcy = w.y + PH / 2;
     const rescueHint=!THUMB_MODE&&w.rescueReady()&&!w.dead&&!w.won&&pcx>=lv.challenge.rescueFloor!.minCol*TILE;
-    if(this.hintText&&rescueHint!==this.rescueHintShown){
+    if(this.hint&&rescueHint!==this.rescueHintShown){
       this.rescueHintShown=rescueHint;
       if(rescueHint)this.setHint(this.meta.hint[lang]);
-      else {this.tweens.killTweensOf(this.hintText);this.hintText.setAlpha(0);}
+      else {this.tweens.killTweensOf(this.hint);this.hint.setAlpha(0);}
     }
 
     const required=lv.stage.exitMask<0?lv.allKeys:lv.stage.exitMask;
@@ -905,14 +938,14 @@ export class GameScene extends Phaser.Scene {
     if (NEON_POLISH.keyConfirmation && unlocked && !this.exitWasUnlocked && w.keyMask !== 0 && this.exitImg.visible) {
       this.studioEffects?.pulseGoal();
       this.ripple(this.exitImg.x, this.exitImg.y, VISUAL.goal, 1.15);
-      if (!this.reducedMotion) this.radiance.flash(this.exitImg.x, this.exitImg.y, VISUAL.goal, 0.85);
+      if (!this.reducedMotion) this.radiance?.flash(this.exitImg.x, this.exitImg.y, VISUAL.goal, 0.85);
     }
     this.exitWasUnlocked = unlocked;
-    this.mechanismArt.forEach(({ art, cell, kind }) => {
+    if (!this.has3DWorld) this.mechanismArt.forEach(({ art, cell, kind }) => {
       if (kind === KIND.GATE) { const open=w.gateOpenAt(cell);art.setVisible(!open); this.cellSprites.get(cell)?.setVisible(!open); }
       if(kind===KIND.BELT){const binding=lv.stage.bindingAt[cell];const dir=binding>=0&&w.stage.belts[binding]?w.stage.belts[binding]:lv.belt[cell];art.setScale(dir/lv.belt[cell],1).setX((cell%COLS)*TILE+(dir===lv.belt[cell]?0:TILE));}
     });
-    this.keyArt.forEach((art, index) => {
+    if (!this.has3DWorld) this.keyArt.forEach((art, index) => {
       art.setVisible(!(w.keyMask & (1 << index)));
       art.setY((lv.keys[index].row + 0.5) * TILE + Math.sin(w.t / 14 + index) * 3);
     });
@@ -941,6 +974,7 @@ export class GameScene extends Phaser.Scene {
       }
       if(this.laserDrawStates[index]===state)return;
       this.laserDrawStates[index]=state;
+      if (this.has3DWorld) return;
       art.clear().fillStyle(0x6b87a0).fillRect(9, 0, 22, 5).fillRect(9, 35, 22, 5);
       if (active && NEON_POLISH.progressiveWarnings) art.lineStyle(15, 0xff526e, 0.14).lineBetween(20, 5, 20, 35);
       art.lineStyle(active ? 8 : 3, active ? 0xff526e : warning ? 0xffca7b : 0x91aecb, active ? 1 : warning ? NEON_POLISH.progressiveWarnings?0.55+step*0.07:0.9 : 0.75);
@@ -956,6 +990,46 @@ export class GameScene extends Phaser.Scene {
       else if (warning) art.fillStyle(0xffca7b,Math.floor(w.t/5)%2?1:0.25).fillCircle(20,3,4);
     });
 
+    if (!this.has3DWorld) this.syncLegacyWorld(delta, pcx, pcy);
+
+    // flying spikes: warning flash at the edge they come from, then the spike itself
+    lv.zspikes.forEach((z, k) => {
+      const zi = this.zSprites[k];
+      const t0 = w.zt[k];
+      const warn = t0 >= 0 && t0 < Z_WARN;
+      const edgeX = z.dir < 0 ? W - 36 : 36;
+      const progress=Phaser.Math.Clamp(t0/Z_WARN,0,1);
+      const view=this.cameras.main.worldView;
+      const markerX=Phaser.Math.Clamp(edgeX,view.left+28,view.right-28);
+      zi.warn.setPosition(markerX, z.row * TILE + 26).setVisible(warn).setAlpha(NEON_POLISH.progressiveWarnings?0.7+0.3*progress:Math.floor(t0/4)%2?1:0.4);
+      if (this.has3DWorld) return;
+      zi.lane.setVisible(warn).setAlpha(NEON_POLISH.progressiveWarnings?0.45+0.55*progress:0.65+0.35*Math.sin(t0*0.5)**2);
+      zi.spike.setVisible(t0 >= Z_WARN).setPosition(zX(z.dir, Math.max(t0, 0)) + 18, z.row * TILE + 26);
+      if (t0 < Z_WARN) zi.spike.setVisible(false);
+    });
+
+    // reverse-controls banner
+    if (w.rev !== this.lastRev) {
+      this.lastRev = w.rev;
+      this.revText.setText(w.rev ? `⇄  ${t('controlsReversed')}` : '');
+      this.tweens.killTweensOf(this.revText);
+      this.revText.setAlpha(w.rev ? 1 : 0);
+    }
+
+    this.syncPlayer(delta);
+    this.studioEffects?.update(delta);
+    this.neonAccents?.update(delta,this.exitImg.x,this.exitImg.y);
+    if (this.state === 'play' && !w.dead && !w.won) {
+      this.neonAccents?.sample(this.player,this.exitImg,!w.onGround&&Math.abs(w.vy)>NEON_POLISH.launchSpeed,
+        w.runStage>0&&w.runT<RUN_FRAMES,this.reducedMotion);
+    }
+    this.radiance?.update(delta);
+    this.juiceRenderer?.render();
+    this.layoutGoalLabel();
+  }
+
+  private syncLegacyWorld(delta: number, pcx: number, pcy: number): void {
+    const w = this.world, lv = this.lv;
     // dynamic cells
     this.cellSprites.forEach((img, i) => {
       const k = lv.kind[i];
@@ -1036,21 +1110,6 @@ export class GameScene extends Phaser.Scene {
       img.setVisible(w.solid(i%COLS,Math.floor(i/COLS))).setTint(i===w.rescueCell?0x71ffff:0xffffff).setPosition(bx + (shaking ? Math.sin(w.t * 2.7) * 2.2 : 0), by);
     });
 
-    // flying spikes: warning flash at the edge they come from, then the spike itself
-    lv.zspikes.forEach((z, k) => {
-      const zi = this.zSprites[k];
-      const t0 = w.zt[k];
-      const warn = t0 >= 0 && t0 < Z_WARN;
-      const edgeX = z.dir < 0 ? W - 36 : 36;
-      const progress=Phaser.Math.Clamp(t0/Z_WARN,0,1);
-      const view=this.cameras.main.worldView;
-      const markerX=Phaser.Math.Clamp(edgeX,view.left+28,view.right-28);
-      zi.warn.setPosition(markerX, z.row * TILE + 26).setVisible(warn).setAlpha(NEON_POLISH.progressiveWarnings?0.7+0.3*progress:Math.floor(t0/4)%2?1:0.4);
-      zi.lane.setVisible(warn).setAlpha(NEON_POLISH.progressiveWarnings?0.45+0.55*progress:0.65+0.35*Math.sin(t0*0.5)**2);
-      zi.spike.setVisible(t0 >= Z_WARN).setPosition(zX(z.dir, Math.max(t0, 0)) + 18, z.row * TILE + 26);
-      if (t0 < Z_WARN) zi.spike.setVisible(false);
-    });
-
     // a level with a fake finish hides its real door until the floor goes (it appears as you fall)
     if (lv.kdoors.length) {
       const shown = w.tripped >= 0;
@@ -1107,25 +1166,6 @@ export class GameScene extends Phaser.Scene {
       // Follow the displayed door so this also works during a fleeing goal hop.
       zi.img.setVisible(!(Math.abs(zi.img.x-this.exitImg.x)<80&&zi.img.y>this.exitImg.y-90&&zi.img.y<this.exitImg.y+35));
     }
-
-    // reverse-controls banner
-    if (w.rev !== this.lastRev) {
-      this.lastRev = w.rev;
-      this.revText.setText(w.rev ? `⇄  ${t('controlsReversed')}` : '');
-      this.tweens.killTweensOf(this.revText);
-      this.revText.setAlpha(w.rev ? 1 : 0);
-    }
-
-    this.syncPlayer(delta);
-    this.studioEffects?.update(delta);
-    this.neonAccents?.update(delta,this.exitImg.x,this.exitImg.y);
-    if (this.state === 'play' && !w.dead && !w.won) {
-      this.neonAccents?.sample(this.player,this.exitImg,!w.onGround&&Math.abs(w.vy)>NEON_POLISH.launchSpeed,
-        w.runStage>0&&w.runT<RUN_FRAMES,this.reducedMotion);
-    }
-    this.radiance.update(delta);
-    this.juiceRenderer?.render();
-    this.layoutGoalLabel();
   }
 
   private layoutGoalLabel():void {
@@ -1141,6 +1181,7 @@ export class GameScene extends Phaser.Scene {
     const w = this.world;
     const cx = w.x + PW / 2, cy = w.y + PH / 2;
     this.cameraTarget.x=cx;this.cameraTarget.y=cy;
+    if (this.has3DWorld) return;
     if(this.juiceRenderer){
       this.juiceRenderer.pose(this.sx,this.sy);this.sx=this.juiceRenderer.stretchX.value;this.sy=this.juiceRenderer.stretchY.value;
       this.juiceRenderer.robot();
@@ -1188,10 +1229,9 @@ export class GameScene extends Phaser.Scene {
     this.shake(180, 0.006);
     // A void fall has no collision; reserve the sharp red impact for actual hazards.
     const impact = w.deathCause !== 'fall' && w.deathCause !== 'void';
-    if (impact && !this.reducedMotion)this.runEffects?.pulse(VISUAL.danger,.2);
     this.endCeremony(false, impact);
     this.ripple(w.x + PW / 2, w.y + PH / 2, impact ? VISUAL.danger : VISUAL.state, impact ? 1.4 : 0.85);
-    this.radiance.flash(w.x + PW / 2, w.y + PH / 2, impact ? VISUAL.danger : VISUAL.state, 1.15);
+    this.radiance?.flash(w.x + PW / 2, w.y + PH / 2, impact ? VISUAL.danger : VISUAL.state, 1.15);
     this.burst(w.x + PW / 2, w.y + PH / 2, COL.mint,this.juiceRenderer?.hasPhysicalSparks&&impact?12:24,340);
     if(impact)this.juiceRenderer?.impact();
     if(impact)this.juiceRenderer?.emit(w.x+PW/2,w.y+PH/2,COL.mint,12,'impact');
@@ -1311,14 +1351,13 @@ export class GameScene extends Phaser.Scene {
     audio.sfx('win');
     const w = this.world;
     this.ripple(w.x + PW / 2, w.y + PH / 2, VISUAL.goal, 2.5);
-    this.radiance.flash(w.x + PW / 2, w.y + PH / 2, VISUAL.goal, 2.1, true);
-    if (!this.reducedMotion)this.runEffects?.pulse(VISUAL.goal,.16);
+    this.radiance?.flash(w.x + PW / 2, w.y + PH / 2, VISUAL.goal, 2.1, true);
     this.endCeremony(true);
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; !this.has3DWorld && i < 4; i++) {
       this.runLater(i * 140, () => {
         if (!this.alive) return;
         this.burst(w.x + PW / 2 + Phaser.Math.Between(-60, 60), w.y + Phaser.Math.Between(-70, 0), [VISUAL.goal, VISUAL.player, VISUAL.goal, 0xfff1ce][i], 18, 240);
-        if (i === 2) this.radiance.flash(w.x + PW / 2, w.y + PH / 2 - 45, VISUAL.goal, 1.3, true);
+        if (i === 2) this.radiance?.flash(w.x + PW / 2, w.y + PH / 2 - 45, VISUAL.goal, 1.3, true);
       });
     }
     const secs = this.frames / 60;
@@ -1332,11 +1371,11 @@ export class GameScene extends Phaser.Scene {
     }
 
     const last = this.idx >= LEVELS.length + (this.previewContent?UPCOMING_LEVELS.length:0) - 1;
-    this.runLater(950, async (isCurrent) => {
+    this.runLater(CLEAR.hold, async (isCurrent) => {
       await clip.stop();
       if (!isCurrent()) return;
       this.ceremony?.destroy(); this.ceremony = undefined;
-      this.showPanel(t('complete'), [`${t('time')}: ${secs.toFixed(1)}s     ${t('deaths')}: ${this.deaths}`, this.tombsMade > 0 ? `${t('tombs')}: ${this.tombsMade}` : '', last ? t('more') : ''], [
+      this.showPanel(t('complete'), [`${t('time')}: ${secs.toFixed(1)}s     ${t('deaths')}: ${this.deaths}`, this.tombsMade > 0 ? `${t('tombs')}: ${this.tombsMade}` : '', last && !fiveStagePreview ? t('more') : ''], [
         last
           ? { label: t('menu'), color: COL.cyan, fn: () => this.toMenu() }
           : { label: t('next'), color: 0x39ffa2, primary: true, fn: () => void this.goNext(this.idx + 1) },
@@ -1353,32 +1392,53 @@ export class GameScene extends Phaser.Scene {
     const tint = won ? VISUAL.goal : impact ? VISUAL.danger : VISUAL.state;
     const c = this.add.container(0, 0).setDepth(34).setName('end-ceremony');
     this.ceremony = c;
-    const edge = this.add.graphics();
-    edge.fillStyle(tint, 0.13).fillRect(0, 0, 12, H).fillRect(W - 12, 0, 12, H);
-    edge.fillStyle(0x040923, 0.7).fillRect(0, 0, W, 88).fillRect(0, H - 66, W, 66);
-    edge.fillStyle(tint, 0.85).fillRect(0, 86, W, 2).fillRect(0, H - 66, W, 2);
-    c.add(edge);
-    const label = text(this, W / 2, 122, t(won ? 'complete' : 'retry'), 44,
-      won ? '#baffdf' : '#ffd7f6');
+    if (won) {
+      this.animateClear(c, tint);
+      return;
+    }
+    const label = text(this, W / 2, 122, t('retry'), 44, '#ffd7f6');
     if (label.width > W - 100) label.setScale((W - 100) / label.width);
     c.add(label);
     if (this.reducedMotion) return;
-    // One outward confirmation wave; failure fragments break apart, success rays rise.
+    // Failure fragments break apart behind the retry label.
     const cx = Phaser.Math.Clamp(this.world.x + PW / 2, 60, W - 60);
     const cy = Phaser.Math.Clamp(this.world.y + PH / 2, 100, H - 75);
-    const count = won ? 24 : 12;
+    const count = 12;
     for (let i = 0; i < count; i++) {
       const angle = i / count * Math.PI * 2;
-      const bit = this.add.rectangle(cx, cy, won ? 5 : 12, won ? 14 : 4, i % 3 ? tint : 0xe6faff)
+      const bit = this.add.rectangle(cx, cy, 12, 4, i % 3 ? tint : 0xe6faff)
         .setRotation(angle).setAlpha(0.9);
       c.add(bit);
-      const distance = won ? 110 + (i % 5) * 40 : 75 + (i % 3) * 35;
+      const distance = 75 + (i % 3) * 35;
       this.tweens.add({ targets: bit, x: cx + Math.cos(angle) * distance,
-        y: cy + Math.sin(angle) * distance - (won ? 60 : -25), rotation: angle + (won ? 2 : -1),
-        alpha: 0, duration: won ? 850 : 180, ease: 'Cubic.easeOut' });
+        y: cy + Math.sin(angle) * distance + 25, rotation: angle - 1,
+        alpha: 0, duration: 180, ease: 'Cubic.easeOut' });
     }
     c.setAlpha(0);
-    this.tweens.add({ targets: c, alpha: 1, duration: won ? 120 : 45 });
+    this.tweens.add({ targets: c, alpha: 1, duration: 45 });
+  }
+
+  private animateClear(c: Phaser.GameObjects.Container, tint: number): void {
+    const x = W / 2, y = VIEW_HEIGHT / 2;
+    const label = text(this, x, y, t('complete'), CLEAR.size, '#ecfff8', '#79eac7')
+      .setName('clear-title').setShadow(0, 4, '#082b26', 12, true, true);
+    const fit = Math.min(1, (W - 120) / label.width);
+    c.add(label.setScale(fit));
+    if (this.reducedMotion || !artPreferences().enhancedEffects) return;
+
+    label.setAlpha(0).setScale(fit * 0.86).setY(y + CLEAR.rise);
+    this.tweens.add({ targets: label, y, alpha: 1, scale: fit, duration: CLEAR.reveal, ease: 'Cubic.easeOut' });
+    for (let i = 0; i < CLEAR.sparks; i++) {
+      const angle = i / CLEAR.sparks * Math.PI * 2;
+      const radius = 112 + (i % 4) * 32;
+      const spark = this.add.rectangle(x + Math.cos(angle) * 54, y + Math.sin(angle) * 24,
+        i % 3 ? 4 : 7, i % 3 ? 4 : 7, i % 3 ? tint : 0xffebbc)
+        .setRotation(angle).setAlpha(0.68);
+      c.addAt(spark, 0);
+      this.tweens.add({ targets: spark, x: x + Math.cos(angle) * radius * 1.6,
+        y: y + Math.sin(angle) * radius * 0.58 - CLEAR.rise, rotation: angle + 1,
+        alpha: 0, duration: CLEAR.reveal + CLEAR.settle, delay: i % 4 * 24, ease: 'Cubic.easeOut' });
+    }
   }
 
   private showTroublePanel(): void {
@@ -1474,26 +1534,26 @@ export class GameScene extends Phaser.Scene {
   private showPanel(title: string, lines: string[], buttons: { label: string; color: number; fn: () => void; ad?: boolean; video?: boolean; primary?: boolean }[]): void {
     this.hidePanel();
     const c = this.add.container(0, 0).setDepth(40);
-    const dim = this.add.rectangle(W / 2, H / 2, W, H, 0x050720, 0.62).setInteractive();
-    const cssScale = Math.max(0.25, this.game.canvas.getBoundingClientRect().width / W);
+    const dim = this.add.rectangle(W / 2, H / 2, W, H, 0x050720, this.state === 'win' || this.state === 'panel' ? 0 : 0.62).setInteractive();
+    const cssScale = Math.max(0.25, this.game.canvas.getBoundingClientRect().height / this.scale.gameSize.height);
     const compact = cssScale < 0.8;
     const unit = compact ? 1 / cssScale : 1;
-    const width = compact ? Math.min(W - 32, 500 * unit) : 560;
-    const padding = (compact ? 10 : 28) * unit;
-    const gap = (compact ? 4 : 12) * unit;
-    const buttonHeight = (compact ? 44 : 56) * unit;
-    const buttonWidth = width - (compact ? 24 * unit : 140);
-    const heading = text(this, W / 2, 0, title, (compact ? 24 : 44) * unit, '#ffffff', '#36e6ff');
+    const width = compact ? Math.min(W - 48, 440 * unit) : 600;
+    const padding = (compact ? 6 : 28) * unit;
+    const gap = (compact ? 3 : 12) * unit;
+    const buttonHeight = (compact ? 44 : 62) * unit;
+    const buttonWidth = width - (compact ? 28 * unit : 120);
+    const heading = text(this, W / 2, 0, title, (compact ? 26 : 54) * unit, '#ffffff', '#36e6ff');
     if (heading.width > width - 32 * unit) heading.setScale((width - 32 * unit) / heading.width);
     const lineItems = lines.filter(Boolean).map(line => text(this, W / 2, 0, line, (compact ? 14 : 22) * unit, '#cfd8ff', undefined, false)
       .setWordWrapWidth(width - 32 * unit, true));
     const bodyHeight = lineItems.reduce((sum, line) => sum + line.height + (compact ? 4 : 10) * unit, 0);
-    const headingGap = (compact ? 6 : 22) * unit;
-    const buttonMargin = (compact ? 8 : 26) * unit;
+    const headingGap = (compact ? 4 : 22) * unit;
+    const buttonMargin = (compact ? 5 : 26) * unit;
     const h = padding * 2 + heading.displayHeight + headingGap + bodyHeight
       + buttonMargin + buttons.length * buttonHeight + Math.max(0, buttons.length - 1) * gap;
-    const bg = this.add.graphics();
-    drawTechPanel(bg,W/2-width/2,H/2-h/2,width,h,VISUAL.surface);
+    const bg = this.add.image(W / 2, H / 2, '__DEFAULT');
+    paintUiPanel(bg, width, h);
     c.add([dim, bg]);
     let y = H / 2 - h / 2 + padding;
     heading.y = y + heading.displayHeight / 2;
@@ -1511,7 +1571,7 @@ export class GameScene extends Phaser.Scene {
     for (const line of lineItems) { line.y = y + line.height / 2; c.add(line); y += line.height + (compact ? 4 : 10) * unit; }
     y += buttonMargin;
     for (const b of buttons) {
-      const btn = button(this, W / 2, y + buttonHeight / 2, buttonWidth, buttonHeight, b.label, b.fn, b.color, (compact ? 16 : 24) * unit, b.primary);
+      const btn = button(this, W / 2, y + buttonHeight / 2, buttonWidth, buttonHeight, b.label, b.fn, b.color, (compact ? 17 : 29) * unit, b.primary);
       if (b.video) addVideoIcon(this, btn, buttonWidth);
       c.add(btn);
       y += buttonHeight + gap;

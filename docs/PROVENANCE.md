@@ -132,3 +132,19 @@ Owner's d2c3898c and6add9899clipboard crops specify count placement and PAUSED t
 Owner explicitly supplied and selected the finished Trap Zero title background (`ChatGPT 画像 2026年12月10日 17_33_41-1.png`), standalone logo (`17_33_42-2.png`) and astronaut icon ZIP. The two PNGs are copied unchanged to `public/art/title/trapzero-title.png` and `trapzero-logo.png`. Supplied iOS icon PNGs and their iOS catalog entries are copied from the ZIP to `ios/App/App/Assets.xcassets/AppIcon.appiconset`. Other-platform assets are not imported.
 
 The earlier KEEP MOVING composite is composition reference only; its right-hand icon inset and lettering are not shipped as title art. A background-generation request was started before the owner supplied the finished assets, then canceled; no generated result is used. Actual play, settings and local-records buttons are code-native overlays, separate from the illustration. The owner-requested copyright is rendered as `Interest LLC. & COMINO Inc. All Rights Reserved.`. No upstream commercial-rights verification is asserted beyond the owner's supplied-asset authorization.
+
+## Campaign presentation and stage-select character
+
+The full campaign uses the 5-stage study's responsive cavern surround, touch controls over the scenery, and clear/retry overlays. The stage selection menu uses a small pre-rendered atlas from the existing Robot rig, materials, and cape motion. No third-party art or runtime dependency was added.
+
+## Stage 5 environment and HUD study
+
+Stage 5 uses a locally painted canvas atlas for the existing metal faces and vertex shading for the existing mineral geometry. The roof and floor lights are baked into the panel faces. The revised HUD is drawn with Phaser graphics. No reference pixels, gameplay edits, or additional scene lights were introduced. Captures and browser measurements are under the ignored artifacts/stage-five-art directory.
+
+## Stage-select home artwork
+
+The stage-select home uses locally authored 2D cavern, roof and sill plates, with shared canvas textures for the cut-corner metal card finishes. The reference informed the composition and palette. Its pixels were not imported. The existing Trap Zero logo and gameplay-rig idle atlas remain the visible brand and mascot. The starting title uses the original supplied cover.
+
+The in-game HUD, menus, and native game dialogs use locally authored Phaser graphics and CSS based on the supplied title's palette and chamfered controls. The campaign reuses the Stage 5 panel atlas and crystal finishing technique with each stage's own layout. The responsive gameplay surround and rotation prompt reuse the home cavern plate. Browser captures are under the ignored artifacts/screen-art and artifacts/browser directories.
+
+The next interface pass uses locally painted Canvas textures for the layered metal faces, bevels and baked corner lights on the game panels, HUD, stage cards and touch controls. Native dialogs use CSS materials with the same light direction. The owner screenshot informed the finish and proportions. Its pixels are not used in the runtime.

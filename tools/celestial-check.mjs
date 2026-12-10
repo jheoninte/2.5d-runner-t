@@ -2,7 +2,7 @@ import {chromium} from 'playwright';import assert from 'node:assert/strict';impo
 const out='artifacts/celestial';await mkdir(out,{recursive:true});const checks=[],errors=[],browser=await chromium.launch({headless:true});
 try{
  const page=await browser.newPage({viewport:{width:1280,height:852},reducedMotion:'no-preference'});page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
- await page.addInitScript(()=>localStorage.setItem('neon-2.5d.preview.v1',JSON.stringify({unlocked:29,bestDeaths:{},bestTime:{},muted:true,lang:'ko',controlsIntroduced:true})));
+ await page.addInitScript(()=>localStorage.setItem('trapzero.save.v1',JSON.stringify({unlocked:29,bestDeaths:{},bestTime:{},muted:true,lang:'ko',controlsIntroduced:true})));
  for(const stage of [21,24]){
   await page.goto(`http://127.0.0.1:5190/?stage=${stage}`);await page.waitForFunction(n=>{const s=window.__game?.scene.keys.Game;return s?.idx===n-1&&s.children.getByName('neon-2.5d-world')},stage,{timeout:60000});
   const initial=await page.evaluate(()=>{const s=window.__game.scene.keys.Game,a=s.children.getByName('neon-2.5d-world').getData('art');s.state='paused';a.render();return{kind:a.cavern.celestial.profile.kind,time:a.cavern.celestial.elapsed}});

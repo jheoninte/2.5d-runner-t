@@ -127,3 +127,8 @@ New procedural arrival shaders/geometry, an articulated visual knee rig, pure an
 ## Exit counter reference — 2026-12-10
 
 Owner's d2c3898c and6add9899clipboard crops specify count placement and PAUSED typography. No reference pixels imported. Reuse the already bundled Neon Display/Lilita One and its recorded OFL license; no new font/asset/dependency. Layout-only source scene changes, no simulator/maps or original-project edit.
+# Trap Zero supplied title, logo and app icon — 2026-12-10
+
+Owner explicitly supplied and selected the finished Trap Zero title background (`ChatGPT 画像 2026年12月10日 17_33_41-1.png`), standalone logo (`17_33_42-2.png`) and astronaut icon ZIP. The two PNGs are copied unchanged to `public/art/title/trapzero-title.png` and `trapzero-logo.png`. Supplied iOS icon PNGs and their iOS catalog entries are copied from the ZIP to `ios/App/App/Assets.xcassets/AppIcon.appiconset`. Other-platform assets are not imported.
+
+The earlier KEEP MOVING composite is composition reference only; its right-hand icon inset and lettering are not shipped as title art. A background-generation request was started before the owner supplied the finished assets, then canceled; no generated result is used. Actual play, settings and local-records buttons are code-native overlays, separate from the illustration. The owner-requested copyright is rendered as `Interest LLC. & COMINO Inc. All Rights Reserved.`. No upstream commercial-rights verification is asserted beyond the owner's supplied-asset authorization.

@@ -8,6 +8,7 @@ import { save, persist } from '../save';
 import { reconcileProgress } from '../progression';
 import { audio } from '../audio';
 import { platform } from '../platform';
+import { trackScreen } from '../analytics';
 import { text, button, iconButton, drawSettingsIcon, drawLockIcon } from '../ui';
 import { showLanguages, showSettings } from '../settings';
 import { COL } from '../art';
@@ -33,6 +34,7 @@ export class MenuScene extends Phaser.Scene {
   constructor() { super('Menu'); }
 
   create(): void {
+    trackScreen('menu');
     this.sceneryTweens = [];
     this.scale.setGameSize(W, H);
     this.starting = false;
@@ -63,8 +65,8 @@ export class MenuScene extends Phaser.Scene {
     const uiUnit = Math.max(1, this.scale.gameSize.width / this.game.canvas.getBoundingClientRect().width);
     const titleY = 100;
     const titleWidth = Math.max(280, Math.min(800, W - 368 * uiUnit - 32));
-    const heading = text(this, W / 2, titleY, t('title'), 52, '#fff4d0', '#191e36');
-    if (heading.width > titleWidth) heading.setScale(titleWidth / heading.width);
+    const heading = this.add.image(W / 2, titleY, 'trapzero-logo').setDisplaySize(280, 187).setBlendMode(Phaser.BlendModes.SCREEN);
+    if (280 > titleWidth) heading.setScale(heading.scaleX * titleWidth / 280);
     const tagline = text(this, W / 2, titleY + 44, t('tagline'), 22, '#e2c2ef', undefined, false);
     if (tagline.width > titleWidth) tagline.setScale(titleWidth / tagline.width);
 

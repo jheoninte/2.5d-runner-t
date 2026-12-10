@@ -6,7 +6,7 @@ const browser=await chromium.launch({headless:true});const errors=[],captures=[]
 try{
  const page=await browser.newPage({viewport:{width:1280,height:852}});
  page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
- await page.addInitScript(()=>localStorage.setItem('neon-2.5d.preview.v1',JSON.stringify({unlocked:0,bestDeaths:{},bestTime:{},muted:true,lang:'ko'})));
+ await page.addInitScript(()=>localStorage.setItem('trapzero.save.v1',JSON.stringify({unlocked:0,bestDeaths:{},bestTime:{},muted:true,lang:'ko'})));
  await page.goto(url,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.__game?.scene.isActive('Menu'),{},{timeout:60000});
  await page.screenshot({path:out+'/html-menu.png'});captures.push('html-menu.png');
  await page.goto(url+'/?stage=1',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.__game?.scene.keys.Game?.children.getByName('neon-2.5d-world'),{},{timeout:60000});

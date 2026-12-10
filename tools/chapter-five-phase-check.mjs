@@ -2,7 +2,7 @@ import {chromium} from 'playwright';import assert from 'node:assert/strict';impo
 const out='artifacts/chapter-five/phases';await mkdir(out,{recursive:true});const browser=await chromium.launch({headless:true}),checks=[],errors=[];
 try{
  const context=await browser.newContext({viewport:{width:1280,height:852},hasTouch:true});
- await context.addInitScript(()=>localStorage.setItem('neon-2.5d.preview.v1',JSON.stringify({unlocked:49,bestDeaths:{},bestTime:{},muted:true,lang:'ko',controlsIntroduced:true})));
+ await context.addInitScript(()=>localStorage.setItem('trapzero.save.v1',JSON.stringify({unlocked:49,bestDeaths:{},bestTime:{},muted:true,lang:'ko',controlsIntroduced:true})));
  const page=await context.newPage();page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
  await page.goto('http://127.0.0.1:5190/?stage=46');await page.waitForFunction(()=>window.__game?.scene.keys.Game?.children.getByName('neon-2.5d-world'),{},{timeout:60000});
  await page.evaluate(()=>{const s=window.__game.scene.keys.Game;s.state='paused';s.tweens.killTweensOf(s.hintText);s.hintText.setText('');});

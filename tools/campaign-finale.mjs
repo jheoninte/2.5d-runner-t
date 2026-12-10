@@ -1,6 +1,6 @@
 import {chromium} from 'playwright';import assert from 'node:assert/strict';import {mkdir,readFile,writeFile} from 'node:fs/promises';
 const out='artifacts/campaign-completion/finale';await mkdir(out,{recursive:true});const browser=await chromium.launch({headless:true}),errors=[],checks=[];
-try{const page=await browser.newPage({viewport:{width:1280,height:852}});await page.addInitScript(()=>localStorage.setItem('neon-2.5d.preview.v1',JSON.stringify({unlocked:149,bestDeaths:{},bestTime:{},muted:true,lang:'ko',controlsIntroduced:true})));page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+try{const page=await browser.newPage({viewport:{width:1280,height:852}});await page.addInitScript(()=>localStorage.setItem('trapzero.save.v1',JSON.stringify({unlocked:149,bestDeaths:{},bestTime:{},muted:true,lang:'ko',controlsIntroduced:true})));page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
  const tapes=JSON.parse(await readFile('tools/witnesses-51-150.json','utf8'));
  for(const stage of [97,150]){
   await page.goto(`http://127.0.0.1:5190/?stage=${stage}`);await page.waitForFunction(n=>window.__game?.scene.keys.Game?.idx===n-1&&window.__game.scene.keys.Game.children.getByName('neon-2.5d-world'),stage,{timeout:60000});

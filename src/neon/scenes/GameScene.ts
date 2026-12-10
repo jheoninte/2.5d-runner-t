@@ -24,6 +24,8 @@ import {SFX_TUNING} from '../sfx-kit';
 import { clip } from '../clip';
 import { haptics } from '../haptics';
 import { platform } from '../platform';
+import { logAnalyticsEvent, trackScreen } from '../analytics';
+import { AnalyticsSession } from '../analytics-session';
 import { save, persist } from '../save';
 import { t, lang, TEXT_KEYS } from '../i18n';
 import type { Lang } from '../langs';
@@ -42,6 +44,7 @@ const TOUCH_HEIGHT = 132;
 const VIEW_HEIGHT = H + TOUCH_HEIGHT;
 
 export class GameScene extends Phaser.Scene {
+  private readonly measurement = new AnalyticsSession(logAnalyticsEvent);
   private achievementAttempt = { spring: false, key: false, gravity: false, portal: false };
   private idx = 0;
   private previewContent=false;
@@ -144,6 +147,7 @@ export class GameScene extends Phaser.Scene {
   }
 
   create(): void {
+    trackScreen('gameplay');
     this.rescueHintShown=false;
     // Add a dedicated finger deck below the complete, unchanged simulation view.
     this.scale.setGameSize(W, VIEW_HEIGHT);
@@ -230,6 +234,7 @@ export class GameScene extends Phaser.Scene {
     window.addEventListener('blur', onBlur);
     window.addEventListener('resize', onResize);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      this.measurement.end(false, this.frames / 60, this.deaths, 'exit');
       this.events.off('scenery-motion-changed', this.refreshSceneryMotion);
       this.dressing?.destroy(); this.dressing=undefined; this.sceneryDustTweens=[];
       this.resetRunEffects();
@@ -678,6 +683,7 @@ export class GameScene extends Phaser.Scene {
   private quickRestart(): void {
     if (this.entering || this.offersShown()) return;
     if (this.state !== 'play' && this.state !== 'ready') return;
+    this.measurement.end(false, this.frames / 60, this.deaths, 'retry');
     if (this.state === 'play') platform.gameplayStop();
     void clip.stop();
     this.resetRunEffects();
@@ -690,6 +696,7 @@ export class GameScene extends Phaser.Scene {
 
   private beginPlay(): void {
     if (this.state !== 'ready' || this.entering || this.offersShown()) return;
+    this.measurement.start(this.idx + 1);
     if (!this.resumeMode) this.achievementAttempt = { spring: false, key: false, gravity: false, portal: false };
     this.state = 'play';
     if (this.resumeMode) clip.resume(); else clip.start(this.game.canvas);
@@ -1173,6 +1180,7 @@ export class GameScene extends Phaser.Scene {
     this.state = 'dead';
     platform.gameplayStop();
     this.deaths++;
+    this.measurement.end(false, this.frames / 60, this.deaths, this.world.deathCause);
     this.deathText.setText(`${t('deaths')}: ${this.deaths}`);
     audio.sfx('die');
     haptics.death();
@@ -1278,6 +1286,7 @@ export class GameScene extends Phaser.Scene {
 
   private async restart(afterDeath = false, noAd = false): Promise<void> {
     if (!this.alive) return;
+    this.measurement.end(false, this.frames / 60, this.deaths, 'retry');
     const epoch=this.effectEpoch;
     this.hidePanel();
     this.state = 'break';
@@ -1293,6 +1302,8 @@ export class GameScene extends Phaser.Scene {
 
   private onWin(): void {
     if (this.state !== 'play') return;
+    this.measurement.end(true, this.frames / 60, this.deaths, 'complete');
+    trackScreen('complete');
     this.state = 'win';
     this.dressing?.celebrate(this.world.won);
     haptics.win();
@@ -1390,6 +1401,7 @@ export class GameScene extends Phaser.Scene {
   }
 
   private async replay(): Promise<void> {
+    this.measurement.end(false, this.frames / 60, this.deaths, 'retry');
     this.deaths = 0; this.tombsMade = 0;
     this.tomb.fill(0); this.tombOrder = [];
     this.tombSprites.forEach((s) => s.destroy()); this.tombSprites.clear();
@@ -1408,6 +1420,7 @@ export class GameScene extends Phaser.Scene {
   // ------------------------------------------------------------------ pause + panels
   private pause(): void {
     if (this.state !== 'play') return;
+    trackScreen('pause');
     this.state = 'paused';
     this.resetTouch();
     this.jumpQueued = false; this.jumpPrev = false;
@@ -1447,6 +1460,7 @@ export class GameScene extends Phaser.Scene {
 
   private async resume(): Promise<void> {
     if (this.state !== 'paused') return;
+    trackScreen('gameplay');
     this.hidePanel();
     this.state = 'break';
     await Promise.resolve();

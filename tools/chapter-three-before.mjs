@@ -2,7 +2,7 @@ import {chromium} from 'playwright';import {readFile} from 'node:fs/promises';
 const browser=await chromium.launch({headless:true});
 try{
  const page=await browser.newPage({viewport:{width:1280,height:852}});
- await page.addInitScript(()=>localStorage.setItem('neon-2.5d.preview.v1',JSON.stringify({unlocked:29,bestDeaths:{},bestTime:{},muted:true,lang:'ko',controlsIntroduced:true})));
+ await page.addInitScript(()=>localStorage.setItem('trapzero.save.v1',JSON.stringify({unlocked:29,bestDeaths:{},bestTime:{},muted:true,lang:'ko',controlsIntroduced:true})));
  const tapes=JSON.parse(await readFile('artifacts/chapter-three/before-witnesses.json','utf8'));
  for(const stage of [21,26,30]){
   await page.goto(`http://127.0.0.1:5190/?stage=${stage}`);await page.waitForFunction(n=>window.__game?.scene.keys.Game?.idx===n-1,stage);

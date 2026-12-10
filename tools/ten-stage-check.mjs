@@ -2,7 +2,7 @@ import {chromium} from 'playwright';import assert from 'node:assert/strict';impo
 const browser=await chromium.launch({headless:true}),out='artifacts/ten-stages',errors=[],checks=[];await mkdir(out,{recursive:true});const tapes=JSON.parse(await readFile('tools/witnesses-01-10.json','utf8'));
 try{
  const page=await browser.newPage({viewport:{width:1280,height:852},reducedMotion:'no-preference'});page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
- await page.addInitScript(()=>localStorage.setItem('neon-2.5d.preview.v1',JSON.stringify({unlocked:9,bestDeaths:{},bestTime:{},muted:true,lang:'ko',controlsIntroduced:true})));
+ await page.addInitScript(()=>localStorage.setItem('trapzero.save.v1',JSON.stringify({unlocked:9,bestDeaths:{},bestTime:{},muted:true,lang:'ko',controlsIntroduced:true})));
  for(const stage of [2,3,4,5,6,7,8,9,10,1]){
   await page.goto(`http://127.0.0.1:5190/?stage=${stage}`);await page.waitForFunction(n=>{const s=window.__game?.scene.keys.Game;return s?.idx===n-1&&s.children.getByName('neon-2.5d-world')},stage,{timeout:60000});
   const initial=await page.evaluate(()=>{const s=window.__game.scene.keys.Game,a=s.children.getByName('neon-2.5d-world').getData('art');s.state='paused';a.render();return {profile:a.profile.title,sites:a.profile.sites.length,hidden:s.lv.hiddenCells.length,ghost:s.lv.kind.filter(k=>k===3).length,fallers:s.lv.fallers.length,spikes:s.lv.hspikes.length,flying:s.lv.zspikes.length,fakes:s.lv.fakes.length,hasCape:!!a.stage.robot.cape,transport:!!a.transport,oval:['left','right','jump'].every(k=>s.children.getByName('touch-'+k).input.hitArea.type===1)}});

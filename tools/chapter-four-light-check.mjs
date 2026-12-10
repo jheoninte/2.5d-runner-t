@@ -2,7 +2,7 @@ import {chromium} from 'playwright';import {writeFile,readFile} from 'node:fs/pr
 const browser=await chromium.launch({headless:true}),checks=[],errors=[],out='artifacts/chapter-four';
 try{
  const page=await browser.newPage({viewport:{width:1280,height:852}});page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
- await page.addInitScript(()=>localStorage.setItem('neon-2.5d.preview.v1',JSON.stringify({unlocked:39,bestDeaths:{},bestTime:{},muted:true,lang:'ko',controlsIntroduced:true})));
+ await page.addInitScript(()=>localStorage.setItem('trapzero.save.v1',JSON.stringify({unlocked:39,bestDeaths:{},bestTime:{},muted:true,lang:'ko',controlsIntroduced:true})));
  for(let stage=36;stage<=40;stage++){
   await page.goto(`http://127.0.0.1:5190/?stage=${stage}`);await page.waitForFunction(n=>{const s=window.__game?.scene.keys.Game;return s?.idx===n-1&&s.children.getByName('neon-2.5d-world')},stage,{timeout:60000});
   const data=await page.evaluate(()=>{const s=window.__game.scene.keys.Game,a=s.children.getByName('neon-2.5d-world').getData('art');s.state='paused';s.tweens.killTweensOf(s.hintText);s.hintText.setText('');a.render();return{lampX:a.profile.centreLightX,lampZ:a.profile.centreLightZ,endpoints:a.stage.portals.endpoints.map(e=>({name:e.root.name,color:e.iris.material.uniforms.tint.value.getHex()}))}});assert.equal(data.lampX,14.2);assert.equal(data.lampZ,-3.5);checks.push({stage,...data});await page.screenshot({path:`${out}/final-${stage}.png`});

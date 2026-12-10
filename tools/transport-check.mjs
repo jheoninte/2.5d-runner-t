@@ -6,7 +6,7 @@ const browser=await chromium.launch({headless:true}),errors=[],checks=[],frames=
 const pass=(name,data={})=>{checks.push({name,status:'PASS',...data});console.log('PASS '+name)};
 try{
  const page=await browser.newPage({viewport:{width:1280,height:852},reducedMotion:'no-preference'});page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
- await page.addInitScript(()=>localStorage.setItem('neon-2.5d.preview.v1',JSON.stringify({unlocked:0,bestDeaths:{},bestTime:{},muted:true,lang:'ko'})));
+ await page.addInitScript(()=>localStorage.setItem('trapzero.save.v1',JSON.stringify({unlocked:0,bestDeaths:{},bestTime:{},muted:true,lang:'ko'})));
  await page.goto(url+'/?stage=1');await page.waitForFunction(()=>window.__game?.scene.keys.Game?.children.getByName('neon-2.5d-world'),{},{timeout:60000});
  const witness=JSON.parse(await readFile('tools/witnesses.json','utf8'))['original-01'];
  const win=await page.evaluate(async tape=>{

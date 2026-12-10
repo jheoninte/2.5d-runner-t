@@ -3,7 +3,7 @@ const browser=await chromium.launch({headless:true}),out='artifacts/flight',chec
 const tapes=JSON.parse(await readFile('tools/witnesses-01-10.json','utf8'));
 try{
  const page=await browser.newPage({viewport:{width:1280,height:852},reducedMotion:'no-preference'});page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
- await page.addInitScript(()=>localStorage.setItem('neon-2.5d.preview.v1',JSON.stringify({unlocked:19,bestDeaths:{},bestTime:{},muted:true,lang:'ko',controlsIntroduced:true})));
+ await page.addInitScript(()=>localStorage.setItem('trapzero.save.v1',JSON.stringify({unlocked:19,bestDeaths:{},bestTime:{},muted:true,lang:'ko',controlsIntroduced:true})));
  for(const [stage,threshold,name]of [[8,65,'left'],[10,130,'right']]){
   await page.goto(`http://127.0.0.1:5190/?stage=${stage}`);await page.waitForFunction(()=>window.__game?.scene.keys.Game?.children.getByName('neon-2.5d-world'),{},{timeout:60000});
   const data=await page.evaluate(async({tape,threshold})=>{

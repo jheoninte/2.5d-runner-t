@@ -8,7 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test tools/game.test.ts tools/robot-motion.test.ts tools/cape.test.ts tools/ten-stage.test.ts tools/next-ten.test.ts tools/terrain-glitch.test.ts tools/challenges.test.ts tools/chapter-three.test.ts tools/celestial.test.ts tools/chapter-four.test.ts tools/chapter-five.test.ts tools/campaign.test.ts",
+    "test": "tsx --test tools/game.test.ts tools/robot-motion.test.ts tools/cape.test.ts tools/ten-stage.test.ts tools/next-ten.test.ts tools/terrain-glitch.test.ts tools/challenges.test.ts tools/chapter-three.test.ts tools/celestial.test.ts tools/chapter-four.test.ts tools/chapter-five.test.ts tools/campaign.test.ts tools/analytics.test.ts tools/clip.test.ts",
     "solve": "tsx tools/solve.ts",
     "test:browser": "node tools/browser-check.mjs",
     "test:smoke": "node tools/smoke-test.mjs http://127.0.0.1:5186 --idle 3 --input 6",
@@ -34,13 +34,21 @@
     "solve:chapter-five": "tsx tools/solve-chapter-five.ts",
     "test:chapter-five": "node tools/chapter-five-check.mjs",
     "solve:campaign": "tsx tools/solve-campaign.ts",
-    "test:campaign": "node tools/campaign-check.mjs"
+    "test:campaign": "node tools/campaign-check.mjs",
+    "ios:sync": "npm run build && cap sync ios",
+    "ios:open": "cap open ios",
+    "test:analytics": "node tools/analytics-browser-check.mjs",
+    "test:title": "node tools/title-check.mjs"
   },
   "dependencies": {
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/ios": "^9.1.1",
     "phaser": "^3.90.0",
     "three": "^0.181.2"
   },
   "devDependencies": {
+    "@capacitor/cli": "^9.1.1",
     "@types/node": "^22.0.0",
     "@types/three": "^0.181.0",
     "playwright": "^1.56.0",
@@ -51,5 +59,8 @@
   "engines": {
     "node": ">=22.12.0",
     "npm": ">=10"
+  },
+  "overrides": {
+    "tar": "^8.1.7"
   }
 }

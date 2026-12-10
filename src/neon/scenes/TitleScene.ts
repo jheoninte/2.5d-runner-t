@@ -3,110 +3,69 @@ import { W, H } from '../sim';
 import { audio } from '../audio';
 import { platform } from '../platform';
 import { t, lang } from '../i18n';
-import { text } from '../ui';
+import { text, drawSettingsIcon } from '../ui';
 import { startup } from './BootScene';
-import { titleLogo } from '../titleArt';
 import { fullBleed } from '../fullBleed';
+import { showSettings, showRecords } from '../settings';
+import { trackScreen } from '../analytics';
 
-/** Illustrated loading cover; finishes automatically at the home screen. */
+/** Owner-supplied finished cover with real controls over the illustration. */
 export class TitleScene extends Phaser.Scene {
-
   constructor() { super('Title'); }
 
   create(): void {
-    this.input.enabled = false;
+    trackScreen('loading');
     platform.gameplayStop();
     this.cameras.main.setBackgroundColor('#080b27');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const cover = fullBleed(this);
-
-    if (this.textures.exists('title-chamber')) {
-      const background = this.illustration(W / 2, H / 2, 'title-chamber');
-      cover(background);
-    } else {
-      // A failed artwork download must never prevent starting the game.
-      cover(this.add.image(W / 2, H / 2, 'bg'));
-    }
-    cover(this.add.image(W / 2, H / 2, 'vignette').setTint(0x05081b).setAlpha(0.22));
-
-    // A quiet central panel separates the live menu from the illustrated hazards.
-    if (!this.textures.exists('title-vignette')) {
-      const tex = this.textures.createCanvas('title-vignette', W, H)!;
-      const ctx = tex.getContext();
-      const shade = ctx.createRadialGradient(720, 430, 80, 720, 430, 700);
-      shade.addColorStop(0, 'rgba(5,8,27,0.8)');
-      shade.addColorStop(0.6, 'rgba(5,8,27,0.35)');
-      shade.addColorStop(1, 'rgba(5,8,27,0.55)');
-      ctx.fillStyle = shade;
-      ctx.fillRect(0, 0, W, H);
-      tex.refresh();
-    }
-    cover(this.add.image(W / 2, H / 2, 'title-vignette'));
-
-    const requestedLogo = titleLogo(lang);
-    const logoKey = this.textures.exists(requestedLogo) ? requestedLogo : 'title-logo-en';
-    if (this.textures.exists(logoKey)) {
-      const logo = this.illustration(W / 2, 221, logoKey).setName('localized-title-logo');
-      logo.setScale(Math.min(960 / logo.width, 306 / logo.height));
-    } else {
-      const logo = text(this, W / 2, 221, 'NEON TRICKSTER', 80, '#79f7ff');
-      logo.setScale(Math.min(1, 960 / logo.width));
-    }
-
-    if (this.textures.exists('title-robot')) {
-      const robot = this.illustration(314, 531, 'title-robot');
-      robot.setScale(Math.min(350 / robot.width, 280 / robot.height));
-      if (!reducedMotion) this.tweens.add({ targets: robot, y: 521, duration: 2200,
-        yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
-    } else {
-      this.add.image(314, 531, 'player').setScale(4);
-    }
-
-    // Local exit light and peripheral motes leave the logo and labels crisp.
-    if (!reducedMotion) {
-      for (const [x, y, tint, scale] of [[1160, 344, 0x52ff97, 1.2], [100, 570, 0xff507d, 0.7]]) {
-        const halo = this.add.image(x, y, 'light_halo').setTint(tint)
-          .setScale(scale).setAlpha(0.13).setBlendMode(Phaser.BlendModes.ADD);
-        this.tweens.add({ targets: halo, alpha: 0.34, duration: 1500, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
-      }
-      for (let i = 0; i < 14; i++) {
-        const x = i % 2 ? 1050 + ((i * 37) % 180) : 30 + ((i * 47) % 170);
-        const y = 200 + ((i * 71) % 460);
-        const mote = this.add.image(x, y, 'spark').setTint(i % 3 ? 0x74eeff : 0xff81d5)
-          .setScale(0.12 + (i % 3) * 0.09).setAlpha(0);
-        this.tweens.add({ targets: mote, x: x + 26, y: y - 70, alpha: { from: 0.65, to: 0 },
-          duration: 2400 + i * 87, delay: i * 140, repeat: -1, ease: 'Sine.easeOut' });
-      }
-    }
-
-    const tagline = text(this, 770, 416, t('tagline'), 22, '#d7e4ff');
-    if (tagline.width > 450) tagline.setScale(450 / tagline.width);
-    const loading = text(this, 770, 492, t('loading'), 20, '#c3e4ef').setName('loading-label');
-    const percent = text(this, 770, 566, '0%', 18, '#62efff');
-    this.add.rectangle(770, 534, 384, 14, 0x142b46).setStrokeStyle(1, 0x496780);
-    const fill = this.add.rectangle(580, 534, 0, 8, 0x62efff).setOrigin(0, 0.5).setName('title-progress');
-    text(this, W / 2, H - 28, 'Interest LLC. & Comino Inc. All Rights Reserved.', 18, '#d3ddec', undefined, false)
+    cover(this.add.image(W / 2, H / 2, 'trapzero-title').setName('trapzero-title-background'));
+    // The supplied cover already contains its finished logo. Never draw it twice.
+    const loading = text(this, W / 2, 458, t('loading'), 23, '#c7faff', '#091b38').setName('loading-label');
+    const copyright = text(this, W / 2, H - 18,
+      'Interest LLC. & COMINO Inc. All Rights Reserved.', 22, '#d7e5fa', '#061124', false)
       .setName('title-copyright');
-    const progress = { value: 0 };
-    this.tweens.add({ targets: progress, value: 0.9, duration: reducedMotion ? 350 : 1300, ease: 'Sine.easeOut',
-      onUpdate: () => { fill.width = 380 * progress.value; percent.setText(`${Math.round(progress.value * 100)}%`); },
-      onComplete: () => {
-        void startup.ready.then(async () => {
-          if (!this.scene.isActive()) return;
-          if (!this.scene.isActive()) return;
-          this.tweens.add({ targets: progress, value: 1, duration: reducedMotion ? 80 : 220,
-            onUpdate: () => { fill.width = 380 * progress.value; percent.setText(`${Math.round(progress.value * 100)}%`); },
-            onComplete: () => this.time.delayedCall(180, () => this.scene.start('Menu')) });
-        });
-      },
+    copyright.setResolution(3);
+    let started = false;
+    const play = () => {
+      if (started || document.querySelector('.game-dialog')) return;
+      started = true; audio.unlock(); audio.sfx('click'); this.scene.start('Menu');
+    };
+    void startup.ready.then(() => {
+      if (!this.scene.isActive()) return;
+      loading.destroy();
+      this.action(446, 250, 68, 'title-play', t('play'), g => {
+        g.fillStyle(0xf2ffff).fillTriangle(-12,-19,-12,19,19,0);
+      }, play, true);
+      this.action(535, 180, 52, 'title-settings', t('settings'), drawSettingsIcon,
+        () => showSettings(this, () => {}, () => this.scene.restart()));
+      this.action(610, 180, 52, 'title-records', lang === 'ko' ? '플레이 기록' : lang === 'ja' ? 'プレイ記録' : 'Records', g => {
+        g.fillStyle(0xf5fbff).fillRoundedRect(-12,-18,24,25,4).fillRect(-3,7,6,12).fillRoundedRect(-14,18,28,5,2);
+        g.lineStyle(4,0xf5fbff).strokeRoundedRect(-23,-15,12,17,5).strokeRoundedRect(11,-15,12,17,5);
+      }, () => showRecords(this));
+      this.input.keyboard?.on('keydown-ENTER', play);
+      this.input.keyboard?.on('keydown-SPACE', play);
     });
-    loading.setAlpha(0.9);
-    if (!reducedMotion) this.cameras.main.fadeIn(300, 5, 8, 27);
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) this.cameras.main.fadeIn(250, 5, 8, 27);
   }
 
-  private illustration(x: number, y: number, key: string): Phaser.GameObjects.Image {
-    this.textures.get(key).setFilter(Phaser.Textures.FilterMode.LINEAR);
-    return this.add.image(x, y, key);
+  private action(y: number, width: number, height: number, name: string, label: string,
+    icon: (graphics: Phaser.GameObjects.Graphics) => void, activate: () => void, primary = false): void {
+    const container = this.add.container(W / 2, y).setName(name);
+    const panel = this.add.graphics();
+    const points = new Phaser.Geom.Polygon([-width/2+18,-height/2,width/2-18,-height/2,width/2,-height/2+18,width/2,height/2-18,width/2-18,height/2,-width/2+18,height/2,-width/2,height/2-18,-width/2,-height/2+18]).points;
+    const draw = (pressed=false) => {
+      panel.clear();
+      panel.fillStyle(pressed?0x153956:0x071b31,0.94).fillPoints(points,true);
+      panel.lineStyle(primary?12:7,0x20dfff,primary?0.10:0.05).strokePoints(points,true);
+      panel.lineStyle(primary?5:3,0x38cfff,0.28).strokePoints(points,true);
+      panel.lineStyle(primary?2.5:1.5,primary?0xa1ffff:0x7bc6ee,1).strokePoints(points,true);
+    };
+    draw(); const glyph = this.add.graphics(); icon(glyph);
+    container.add([panel,glyph]);
+    const canvas = this.game.canvas.getBoundingClientRect();
+    container.setSize(width, Math.min(82,Math.max(height,44*H/canvas.height))).setInteractive({useHandCursor:true});
+    container.setData('accessible-label',label);
+    container.on('pointerover',()=>draw(true));container.on('pointerout',()=>draw());
+    container.on('pointerdown',()=>{draw(true);audio.unlock();audio.sfx('click');activate();});
   }
-
 }

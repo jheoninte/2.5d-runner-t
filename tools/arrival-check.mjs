@@ -6,7 +6,7 @@ const browser=await chromium.launch({headless:true});const checks=[],errors=[],p
 const pass=(name,data={})=>{checks.push({name,status:'PASS',...data});console.log('PASS '+name)};
 try{
  const page=await browser.newPage({viewport:{width:1280,height:852},reducedMotion:'no-preference'});page.on('pageerror',e=>errors.push(e.stack));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
- await page.addInitScript(()=>localStorage.setItem('neon-2.5d.preview.v1',JSON.stringify({unlocked:0,bestDeaths:{},bestTime:{},muted:true,lang:'ko'})));
+ await page.addInitScript(()=>localStorage.setItem('trapzero.save.v1',JSON.stringify({unlocked:0,bestDeaths:{},bestTime:{},muted:true,lang:'ko'})));
  await page.goto(url+'/?stage=1',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.__game?.scene.keys.Game?.children?.getByName('neon-2.5d-world'),{},{timeout:60000});
  await page.evaluate(()=>window.__game.scene.keys.Game.state='paused');await page.screenshot({path:'artifacts/browser/readable-floor.png'});
  const palette=await page.evaluate(()=>{const a=window.__game.scene.keys.Game.children.getByName('neon-2.5d-world').getData('art');let colors=[];a.stage.root.traverse(o=>{if(o.isMesh&&o.material.color)colors.push(o.material.color.getHexString())});return{warmFloor:colors.includes('9b896b'),floorPanel:colors.includes('6e6557'),brightTop:colors.includes('e5c99b')};});assert.ok(palette.warmFloor&&palette.floorPanel&&palette.brightTop);pass('warm metal floor and bright top contrast with the blue cavern',palette);

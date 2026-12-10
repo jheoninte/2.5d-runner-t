@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 const url=process.env.GAME_URL??'http://127.0.0.1:5192';
 const out='artifacts/browser';await mkdir(out,{recursive:true});
-const browser=await chromium.launch({headless:true});
+const browser=await chromium.launch({headless:true,...(process.platform==='darwin'?{args:['--use-angle=metal','--enable-gpu']}: {})});
 const errors=[],report=[];
 const check=(name,details={})=>{report.push({name,status:'PASS',...details});console.log(`PASS ${name}`);};
 const attach=page=>{page.on('pageerror',e=>errors.push(e.stack??e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});page.on('crash',()=>errors.push('page crashed'));};
@@ -17,8 +17,11 @@ async function clickObject(page,scene,name){
 }
 try{
   const page=await browser.newPage({viewport:{width:1280,height:852},reducedMotion:'reduce'});attach(page);
-  await page.addInitScript(()=>localStorage.setItem('neon-2.5d.preview.v1',JSON.stringify({unlocked:0,bestDeaths:{},bestTime:{},muted:true,lang:'ko'})));
+  await page.addInitScript(()=>localStorage.setItem('trapzero.save.v1',JSON.stringify({unlocked:0,bestDeaths:{},bestTime:{},muted:true,lang:'ko'})));
   await page.goto(url,{waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>window.__game?.scene.isActive('Title'),{},{timeout:60000});
+  await page.waitForFunction(()=>!!window.__game.scene.keys.Title.children.getByName('title-play'));
+  await clickObject(page,'Title','title-play');
   await page.waitForFunction(()=>window.__game?.scene.isActive('Menu'),{},{timeout:60000});
   const menu=await page.evaluate(()=>{const s=window.__game.scene.keys.Menu;return{cards:s.cards.length,first:s.cards[0].name,position:[s.cards[0].x,s.cards[0].y],settings:!!s.children.getByName('home-settings'),language:!!s.children.getByName('home-language'),shop:!!s.children.getByName('home-remove-ads'),label:s.pageLabel.text};});
   assert.equal(menu.cards,20);assert.deepEqual(menu.position,[208,230]);assert.equal(menu.settings,true);assert.equal(menu.language,true);assert.equal(menu.shop,false);assert.match(menu.label,/150/);
@@ -26,10 +29,10 @@ try{
   await clickObject(page,'Menu','home-settings');
   await page.getByRole('dialog').waitFor();assert.equal(await page.locator('[data-setting="sound"]').count(),1);assert.equal(await page.locator('[data-setting="vibration"]').count(),1);
   await page.locator('[data-setting="enhanced-effects"]').click();
-  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('neon-2.5d.preview.v1')).enhancedEffects),false);
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('trapzero.save.v1')).enhancedEffects),false);
   await page.locator('[data-setting="enhanced-effects"]').click();
   await page.locator('[data-setting="art-quality"]').click();
-  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('neon-2.5d.preview.v1')).artQuality),'balanced');
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('trapzero.save.v1')).artQuality),'balanced');
   await page.locator('[data-setting="art-quality"]').click();
   await page.screenshot({path:out+'/neon-settings.png'});await page.locator('[data-action="confirm-settings"]').click();check('original settings dialog retains sound, vibration, scenery and language');
   await clickObject(page,'Menu','level-card-1');
@@ -53,12 +56,12 @@ try{
     const {replayInput}=await import('/src/core/stages/replay-input.ts');let held=false;
     for(const a of tape){for(let f=0;f<5;f++){const i=replayInput(a,f,held);held=i.jumpHeld;s.world.step(i);s.frames++;if(s.world.dead||s.world.won)break;}if(s.world.dead||s.world.won)break;}
     s.state='play';if(s.world.won)s.onWin();return{won:s.world.won,dead:s.world.dead,state:s.state};
-  },witness);assert.ok(won.won&&!won.dead);await page.waitForFunction(()=>!!window.__game.scene.keys.Game.panel,{},{timeout:30000});
+  },witness);assert.ok(won.won&&!won.dead);await page.waitForFunction(()=>!!window.__game.scene.keys.Game.panel,{},{timeout:30000}).catch(async error=>{console.log('CLEAR DIAGNOSTIC',await page.evaluate(()=>{const s=window.__game.scene.keys.Game;return {state:s.state,alive:s.alive,epoch:s.effectEpoch,timers:s.runTimers.size,clock:s.time.now,scale:s.time.timeScale,paused:s.time.paused,events:s.time._active.map(e=>({delay:e.delay,elapsed:e.elapsed,paused:e.paused}))};}));throw error;});
   await page.screenshot({path:`${out}/neon-clear.png`});check('clean first-stage witness reaches original clear panel',won);
   await clickObject(page,'Game','panel-menu');await page.waitForFunction(()=>window.__game.scene.isActive('Menu'));check('original HUD menu button returns to stage selection');
   await page.close();
   const mobile=await browser.newContext({viewport:{width:844,height:390},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
-  await mobile.addInitScript(()=>localStorage.setItem('neon-2.5d.preview.v1',JSON.stringify({unlocked:0,bestDeaths:{},bestTime:{},muted:true,lang:'ko'})));
+  await mobile.addInitScript(()=>localStorage.setItem('trapzero.save.v1',JSON.stringify({unlocked:0,bestDeaths:{},bestTime:{},muted:true,lang:'ko'})));
   const touch=await mobile.newPage();attach(touch);await touch.goto(url+'/?stage=1',{waitUntil:'domcontentloaded'});await touch.waitForFunction(()=>window.__game?.scene.isActive('Game')&&window.__game.scene.keys.Game.children.getByName('neon-2.5d-world'),{},{timeout:60000});
   const points=await touch.evaluate(()=>{const s=window.__game.scene.keys.Game,r=s.game.canvas.getBoundingClientRect();return{right:{x:r.x+384*r.width/1280,y:r.y+786*r.height/852,id:1},jump:{x:r.x+1088*r.width/1280,y:r.y+786*r.height/852,id:2}};});
   const cdp=await mobile.newCDPSession(touch);await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[points.right,points.jump]});await touch.waitForFunction(()=>{const w=window.__game.scene.keys.Game.world;return w.x>90&&w.y<600},{},{timeout:30000});

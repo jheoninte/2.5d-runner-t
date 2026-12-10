@@ -7,7 +7,7 @@ const pass=(name,data={})=>{checks.push({name,status:'PASS',...data});console.lo
 try{
  const page=await browser.newPage({viewport:{width:1280,height:852},reducedMotion:'no-preference'});
  page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
- await page.addInitScript(()=>localStorage.setItem('neon-2.5d.preview.v1',JSON.stringify({unlocked:0,bestDeaths:{},bestTime:{},muted:true,lang:'ko'})));
+ await page.addInitScript(()=>localStorage.setItem('trapzero.save.v1',JSON.stringify({unlocked:0,bestDeaths:{},bestTime:{},muted:true,lang:'ko'})));
  await page.goto(url+'/?stage=1');await page.waitForFunction(()=>window.__game?.scene.keys.Game?.children.getByName('neon-2.5d-world'),{},{timeout:60000});
  await page.evaluate(()=>window.__game.scene.keys.Game.state='paused');
  const rig=await page.evaluate(()=>{const a=window.__game.scene.keys.Game.children.getByName('neon-2.5d-world').getData('art'),r=a.stage.robot;return {shell:r.shellMaterial.color.getHexString(),points:a.beacon.positions.length/3,cloth:r.cape.sim.positions.length/3,eye:r.eyeMaterial.color.toArray(),hasTip:!!r.beaconTip};});

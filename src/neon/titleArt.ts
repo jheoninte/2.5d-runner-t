@@ -6,6 +6,8 @@ const LOGOS: Partial<Record<Lang, string>> = {
 };
 
 export const TITLE_ART = {
+  'trapzero-title': 'trapzero-title.png',
+  'trapzero-logo': 'trapzero-logo.png',
   'title-logo-en': 'logo-en.webp',
   'title-logo-ko': 'logo-ko.webp',
   'title-logo-ja': 'logo-ja.webp',

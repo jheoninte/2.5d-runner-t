@@ -20,6 +20,12 @@ artifacts/
 *.xcuserstate
 xcuserdata/
 DerivedData/
+GoogleService-Info.plist
+ios/App/App/public/
+ios/App/App/capacitor.config.json
+ios/App/App/config.xml
+*.ipa
+*.xcarchive/
 .build/
 .idea/
 Thumbs.db

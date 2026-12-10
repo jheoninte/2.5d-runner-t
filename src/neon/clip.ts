@@ -61,10 +61,13 @@ export class Clip {
     window.clearTimeout(this.timer);
     const rec = this.rec;
     const done=this.stopP,finish=this.finishRecording;
-    if (!rec) {await done;return;}
+    if (!done) return;
+    // WebKit/MediaRecorder may never deliver onstop after an interruption.
+    // Optional clip encoding must not hold the clear/retry flow indefinitely.
+    const fallback = window.setTimeout(() => finish?.(), 1500);
     this.rec = null;
-    try { if (rec.state !== 'inactive') rec.stop(); } catch { finish?.(); }
-    await done;
+    try { if (rec && rec.state !== 'inactive') rec.stop(); } catch { finish?.(); }
+    try { await done; } finally { window.clearTimeout(fallback); }
   }
 
   /** Share through the native sheet when possible (phones), otherwise download the file. */

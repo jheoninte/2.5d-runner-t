@@ -4,7 +4,7 @@ const tapes=JSON.parse(await readFile('tools/witnesses-11-20.json','utf8'));
 try{
  const page=await browser.newPage({viewport:{width:1280,height:852},reducedMotion:'no-preference'});
  page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
- await page.addInitScript(()=>localStorage.setItem('neon-2.5d.preview.v1',JSON.stringify({unlocked:19,bestDeaths:{},bestTime:{},muted:true,lang:'ko',controlsIntroduced:true})));
+ await page.addInitScript(()=>localStorage.setItem('trapzero.save.v1',JSON.stringify({unlocked:19,bestDeaths:{},bestTime:{},muted:true,lang:'ko',controlsIntroduced:true})));
  for(const stage of (process.env.CHECK_STAGES?process.env.CHECK_STAGES.split(',').map(Number):process.env.CHECK_STAGE?[Number(process.env.CHECK_STAGE)]:[11,12,13,14,15,16,17,18,19,20])){
   await page.goto(`http://127.0.0.1:5190/?stage=${stage}&art=chapter-two`);
   await page.waitForFunction(n=>{const s=window.__game?.scene.keys.Game;return s?.idx===n-1&&s.children.getByName('neon-2.5d-world')},stage,{timeout:60000});

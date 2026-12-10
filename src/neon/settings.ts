@@ -1,3 +1,4 @@
+import { trackScreen } from './analytics';
 import { appendArtSettings } from '../render/presentation';
 import Phaser from 'phaser';
 import { LANGS, LANG_NAME, type Lang } from './langs';
@@ -27,8 +28,9 @@ function icon(name: keyof typeof paths, label: string, action: () => void): HTML
 
 /** Native HTML dialogs preserve keyboard focus, readable type and 48px hit areas over the canvas. */
 function modal(scene: Phaser.Scene, title: string, build: (body: HTMLElement, close: () => void) => void,
-  options: { closeButton?: boolean } = {}): void {
+  options: { closeButton?: boolean; screen?: 'settings'|'language'|'records' } = {}): void {
   if (document.querySelector('.game-dialog')) return;
+  trackScreen(options.screen ?? 'settings');
   const previous = document.activeElement as HTMLElement | null;
   const inputEnabled = scene.input.enabled;
   const keyboardEnabled = scene.input.keyboard?.enabled;
@@ -95,7 +97,7 @@ export function showLanguages(scene: Phaser.Scene, applied: () => void): void {
       });
     });
     apply.classList.add('confirm'); apply.dataset.action = 'apply-language'; footer.append(apply); body.append(footer);
-  }, { closeButton: false });
+  }, { closeButton: false, screen: 'language' });
 }
 
 export function showSettings(scene: Phaser.Scene, changed: () => void = () => {}, languageApplied: () => void = () => { scene.scene.restart(); }): void {
@@ -171,3 +173,22 @@ export function showSettings(scene: Phaser.Scene, changed: () => void = () => {}
   }, { closeButton: false });
 }
 
+
+/** Local play records; no association with the old app's Game Center. */
+export function showRecords(scene: Phaser.Scene): void {
+  const heading = lang === 'ko' ? '플레이 기록' : lang === 'ja' ? 'プレイ記録' : 'Records';
+  modal(scene, heading, (body, close) => {
+    const records = Object.entries(save.bestTime).filter(([,seconds])=>Number.isFinite(seconds));
+    const summary = document.createElement('p');
+    summary.textContent = `${lang === 'ko' ? '완료한 스테이지' : lang === 'ja' ? 'クリアしたステージ' : 'Stages completed'}: ${records.length} / 150`;
+    body.append(summary);
+    const list = document.createElement('div'); list.className = 'title-records-list';
+    for (const [index, seconds] of records.sort((a,b)=>Number(a[0])-Number(b[0]))) {
+      const line = document.createElement('p');
+      line.textContent = `${String(Number(index)+1).padStart(3,'0')}  ·  ${t('time')}: ${seconds.toFixed(1)}s  ·  ${t('deaths')}: ${save.bestDeaths[Number(index)] ?? 0}`;
+      list.append(line);
+    }
+    body.append(list);
+    const confirm=icon('check',t('apply'),close);confirm.dataset.action='close-records';body.append(confirm);
+  }, {screen:'records'});
+}

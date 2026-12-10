@@ -7,7 +7,7 @@ const check=(name,details={})=>{checks.push({name,status:'PASS',...details});con
 try{
  const page=await browser.newPage({viewport:{width:1280,height:852},reducedMotion:'no-preference'});
  page.on('pageerror',e=>errors.push(e.stack));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
- await page.addInitScript(()=>localStorage.setItem('neon-2.5d.preview.v1',JSON.stringify({unlocked:0,bestDeaths:{},bestTime:{},muted:true,lang:'ko'})));
+ await page.addInitScript(()=>localStorage.setItem('trapzero.save.v1',JSON.stringify({unlocked:0,bestDeaths:{},bestTime:{},muted:true,lang:'ko'})));
  await page.goto(url+'/?stage=1',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.__game?.scene.keys.Game?.children?.getByName('neon-2.5d-world'),{},{timeout:60000});
  const initial=await page.evaluate(()=>{const s=window.__game.scene.keys.Game,a=s.children.getByName('neon-2.5d-world').getData('art');let meshes=0,materials=new Set();a.scene.traverse(o=>{if(o.isMesh){meshes++;materials.add(o.material)}});return{shadows:a.renderer.shadowMap.enabled,passes:a.composer.passes.length,meshes,materials:materials.size,particleCapacity:a.feedback.particles.count,projection:[a.camera.left,a.camera.right,a.camera.top,a.camera.bottom]};});
  assert.equal(initial.shadows,true);assert.equal(initial.passes,3);assert.equal(initial.particleCapacity,192);await page.screenshot({path:'artifacts/browser/art-high.png'});check('high preset renders reflection, shadow and bloom pipeline',initial);

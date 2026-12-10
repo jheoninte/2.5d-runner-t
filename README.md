@@ -1,3 +1,23 @@
+# Trap Zero — iPhone premium edition
+
+Windows에서 이어서 작업하려면 [Windows 인수인계](docs/WINDOWS_HANDOFF.md)를 먼저 확인하세요.
+
+Trap Zero is the independent paid iPhone game (`com.interest.trapzero`, US$3.99). The owner-authorized release preparation adds a Capacitor iOS shell and Firebase Analytics without IDFA. No ads or in-app purchases. Simulation and the 150-stage campaign remain authoritative in TypeScript.
+
+```sh
+npm ci
+npm run ios:sync
+npm run ios:open
+```
+
+The Xcode project is `ios/App/App.xcodeproj`. Use team INTEREST LLC. / 79978S7426. Build configuration is recorded in `ios/TrapZero.xcconfig`. Firebase configuration is excluded from Git; retrieve the app config for project `trapzero`, iOS app `1:929642174113:ios:a141f30cc5387695c802e0` through Firebase CLI and place it in `ios/App/App/GoogleService-Info.plist` before a clean native build. Do not import the old app's configuration.
+
+The owner-supplied title, logo and astronaut icons are now used. Title play opens stage selection, settings opens the original settings dialog, and the trophy opens local play records. Runtime analytics forwards screen and level-attempt events to the dedicated Firebase/GA4 project; browser development does not transmit events.
+
+See [release preparation](docs/APP_STORE_READINESS.md) and [measurement](analytics/firebase_analytics_screens_plan.md). Actual-device performance and final public-release disclosures remain separate checks. The older preview documentation below is historical and its no-analytics/no-iOS statements describe the pre-packaging baseline.
+
+---
+
 # Neon Trickster — 2.5D preview
 
 The active edition is the HTML5 Phaser + Three.js preview. The owner rejected the Godot visual direction and selected the earlier blue crystal cavern, warm metal floor and compact articulated robot, with the existing bright exit and elastic jump/landing pass. Original menus, controls, rules and 150 stages are preserved. No advertising or in-app purchases.

@@ -126,6 +126,7 @@
 						CreatedOnToolsVersion = 9.2;
 						LastSwiftMigration = 1100;
 						ProvisioningStyle = Automatic;
+						SystemCapabilities = { com.apple.GameCenter = { enabled = 1; }; };
 					};
 				};
 			};
@@ -310,6 +311,7 @@
 				CURRENT_PROJECT_VERSION = 2026121101;
 				DEVELOPMENT_TEAM = 79978S7426;
 				INFOPLIST_FILE = App/Info.plist;
+				CODE_SIGN_ENTITLEMENTS = App/GameCenter.entitlements;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -336,6 +338,7 @@
 				CURRENT_PROJECT_VERSION = 2026121101;
 				DEVELOPMENT_TEAM = 79978S7426;
 				INFOPLIST_FILE = App/Info.plist;
+				CODE_SIGN_ENTITLEMENTS = App/GameCenter.entitlements;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

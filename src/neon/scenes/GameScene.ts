@@ -28,6 +28,7 @@ import { haptics } from '../haptics';
 import { platform } from '../platform';
 import { logAnalyticsEvent, trackScreen } from '../analytics';
 import { AnalyticsSession } from '../analytics-session';
+import { gameCenter } from '../mobile/gameCenter';
 import { save, persist } from '../save';
 import { t, lang, TEXT_KEYS } from '../i18n';
 import type { Lang } from '../langs';
@@ -872,7 +873,7 @@ export class GameScene extends Phaser.Scene {
       if (code === EV.SPRING) this.achievementAttempt.spring = true;
       if (code === EV.KEY) this.achievementAttempt.key = true;
       if (code === EV.FLIP && d === -1) this.achievementAttempt.gravity = true;
-      if (code === EV.TELEPORT && this.lv.portals.some(p => p.row * COLS + p.col === d)) this.achievementAttempt.portal = true;
+      if (code === EV.TELEPORT && w.cool > 0 && this.lv.portals.some(p => p.row * COLS + p.col === d)) this.achievementAttempt.portal = true;
       const cellX = (c: number) => (c % COLS) * TILE + TILE / 2;
       const cellY = (c: number) => Math.floor(c / COLS) * TILE + TILE / 2;
       this.events.emit('sim-feedback',code,d,w);
@@ -1460,6 +1461,12 @@ export class GameScene extends Phaser.Scene {
     const bt = save.bestTime[this.idx];
     if (bt === undefined || secs < bt) save.bestTime[this.idx] = secs;
     save.unlocked = Math.max(save.unlocked, Math.min(this.idx + 1, LEVELS.length - 1));
+    gameCenter.record({
+      ...this.achievementAttempt,
+      fleeingExit: this.lv.runDest.length > 0,
+      fakeExit: this.lv.fakes.length > 0 && this.deaths === 0,
+    });
+    void gameCenter.sync();
     persist();
     }
 

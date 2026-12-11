@@ -117,3 +117,11 @@ git pull --ff-only
 npm ci
 npm run dev -- --port 5190
 ```
+
+## 출시 심사 인수인계 — 2026-12-11 22:31 JST
+
+- 최신 출시 후보는 **1.0 (2026121104)**이며, 앱과 Game Center 업적 12개를 합친 13개 항목이 App Store **심사 대기 중**으로 접수됐다. 승인 후 자동 출시 설정이다. 상세 기록은 [APP_STORE_READINESS.md](APP_STORE_READINESS.md#app-store-심사-접수--2026-12-11)를 참조한다.
+- `ios/ExportOptions.plist`의 `testFlightInternalTestingOnly`를 false로 수정했다. true로 올린 과거 빌드는 App Store 제출용으로 선택할 수 없다.
+- 다음 업로드는 **2026121104보다 높은 빌드 번호**를 사용한다. 저장된 프로젝트 기본 번호는 이전 값이므로 Mac에서 Archive할 때 확인한다.
+- App Store 개인정보 표시는 Firebase Analytics 수집에 맞춰 기기 ID·제품 상호작용·대략적인 위치, 분석 목적, 사용자 연결, 추적 없음으로 수정했다. 수집 없음으로 되돌리지 않는다.
+- 이 커밋 이후 Windows에서 추가한 코드는 이미 심사 중인 2026121104에 자동 반영되지 않는다. 변경 사항을 출시하려면 Mac에서 새 빌드를 만들어 업로드하고 제출 대상을 갱신해야 한다.

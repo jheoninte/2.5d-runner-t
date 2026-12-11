@@ -63,14 +63,43 @@ try{
   const mobile=await browser.newContext({viewport:{width:844,height:390},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
   await mobile.addInitScript(()=>localStorage.setItem('trapzero.save.v1',JSON.stringify({unlocked:0,bestDeaths:{},bestTime:{},muted:true,lang:'ko'})));
   const touch=await mobile.newPage();attach(touch);await touch.goto(url+'/?stage=1',{waitUntil:'domcontentloaded'});await touch.waitForFunction(()=>window.__game?.scene.isActive('Game')&&window.__game.scene.keys.Game.children.getByName('neon-2.5d-world'),{},{timeout:60000});
+  for (const [width,height,left,right,bottom] of [[736,414,0,0,0],[932,430,59,48,21],[844,390,48,42,18]]) {
+    await touch.setViewportSize({width,height});
+    await touch.evaluate(({left,right,bottom})=>{
+      for (const [side,value] of Object.entries({left,right,bottom})) document.documentElement.style.setProperty(`--safe-${side}`,`${value}px`);
+      window.dispatchEvent(new Event('resize'));
+    },{left,right,bottom});
+    const geometry=await touch.evaluate(()=>{
+      const s=window.__game.scene.keys.Game,r=s.game.canvas.getBoundingClientRect(),hud=s.cameras.getCamera('hud-camera'),world=s.cameras.main;
+      const scale=r.width/hud.width;
+      const zone=s.children.getByName('touch-jump');
+      const toX=x=>r.left+(x-hud.scrollX)*scale, toY=y=>r.top+(y-hud.scrollY)*scale;
+      return {world:[world.x,world.y,world.width,world.height], canvas:[hud.width,hud.height], css:[r.left,r.top,r.width,r.height],
+        foundation:s.children.getByName('neon-mobile-foundation')?.visible,
+        menu:toX(s.children.getByName('hud-menu').x), jumpRight:toX(zone.x+zone.width),
+        jumpBottom:toY(zone.y+zone.height), targetHeight:zone.height*scale};
+    });
+    assert.deepEqual(geometry.world,[0,0,...geometry.canvas]);assert.equal(geometry.canvas[0],1280);assert.equal(geometry.foundation,true);
+    assert.ok(geometry.css.every((value,i)=>Math.abs(value-[0,0,width,height][i])<=1),JSON.stringify(geometry));
+    assert.ok(geometry.menu>left&&geometry.jumpRight<=width-right&&geometry.jumpBottom<=height-bottom&&geometry.targetHeight>=44,JSON.stringify(geometry));
+    await touch.screenshot({path:`${out}/neon-mobile-${width}x${height}.png`});
+    check('full-width room and safe-area touch targets at '+width+'x'+height,geometry);
+  }
   const points=await touch.evaluate(()=>{const s=window.__game.scene.keys.Game,r=s.game.canvas.getBoundingClientRect(),c=s.cameras.getCamera('hud-camera');
-    const at=(x,id)=>({x:r.x+(x-c.scrollX)*r.width/c.width,y:r.y+(786-c.scrollY)*r.height/c.height,id});
-    return {right:at(384,1),jump:at(1088,2)};});
+    const at=(flag,id)=>{const z=s.children.getByName('touch-'+flag);return {x:r.x+(z.x+z.width/2-c.scrollX)*r.width/c.width,y:r.y+(z.y+z.height/2-c.scrollY)*r.height/c.height,id};};
+    return {right:at('right',1),jump:at('jump',2)};});
   const cdp=await mobile.newCDPSession(touch);await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[points.right,points.jump]});await touch.waitForFunction(()=>{const w=window.__game.scene.keys.Game.world;return w.x>90&&w.y<600},{},{timeout:30000});
   const moving=await touch.evaluate(()=>{const s=window.__game.scene.keys.Game;return{x:s.world.x,y:s.world.y,held:s.touch}});await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
   assert.ok(moving.x>87&&moving.y<605&&moving.held.right&&moving.held.jump);await touch.screenshot({path:`${out}/neon-touch-landscape.png`});check('original touch zones support simultaneous movement and jump',moving);
-  const projection=await touch.evaluate(()=>{const s=window.__game.scene.keys.Game;return{zoom:s.cameras.main.zoom,viewport:[s.cameras.main.width,s.cameras.main.height],canvas:[s.scale.gameSize.width,s.scale.gameSize.height]};});assert.equal(projection.zoom,1.22);assert.deepEqual(projection.viewport,[1280,720]);assert.ok(projection.canvas[0]>1280);check('phone keeps world projection while scenery fills the wider canvas',projection);
+  const projection=await touch.evaluate(()=>{
+    const s=window.__game.scene.keys.Game,c=s.cameras.main,original=s.cameraTarget.y,state=s.state;
+    s.state='paused';s.cameraTarget.y=638;s.events.emit('prerender');const floor=c.scrollY;
+    s.cameraTarget.y=75;s.events.emit('prerender');const ceiling=c.scrollY;
+    s.cameraTarget.y=original;s.state=state;s.events.emit('prerender');
+    return {floor,ceiling};
+  });assert.ok(projection.floor-projection.ceiling>100,JSON.stringify(projection));check('narrow vertical view pans up for upper hazards',projection);
   await touch.setViewportSize({width:390,height:844});assert.equal(await touch.locator('#rotate').isVisible(),true);await touch.screenshot({path:`${out}/neon-portrait.png`});check('original portrait rotation guidance retained');
+  await touch.setViewportSize({width:844,height:390});await touch.waitForFunction(()=>window.__game.scene.keys.Game.mobileFrame?.width===1280);assert.equal(await touch.locator('#rotate').isVisible(),false);check('landscape restores the full-width framing');
   await mobile.close();assert.deepEqual(errors,[]);check('no browser console errors, uncaught exceptions or crashes');
 }catch(e){report.push({name:'browser verification',status:'FAIL',error:String(e)});throw e;}
 finally{await writeFile(`${out}/neon-report.json`,JSON.stringify({url,report,errors},null,2));await browser.close();}

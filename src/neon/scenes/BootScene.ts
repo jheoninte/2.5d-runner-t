@@ -43,8 +43,8 @@ export class BootScene extends Phaser.Scene {
     void fonts.then(() => {
       hydrateLanguage();
       // Explicit local level reviews bypass the cover; normal launches show the title.
-      const params=new URLSearchParams(location.search);
-      const review=Number(params.get('stage')??(import.meta.env.DEV?params.get('reviewLevel'):0));
+      const params = new URLSearchParams(location.search);
+      const review = import.meta.env.DEV ? Number(params.get('stage') ?? params.get('reviewLevel')) : 0;
       if (Number.isInteger(review) && review >= 1 && review <= LEVELS.length+UPCOMING_LEVELS.length) {
         this.scene.start('Game', { index: review - 1 });
       } else {

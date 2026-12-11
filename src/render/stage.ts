@@ -49,6 +49,11 @@ export class StageView {
   private terrainGlitches:TerrainGlitch[]=[];
   readonly rockShatter:RockShatter;
   private readonly vaultPanels?: VaultPanels;
+
+  paintFoundation(ctx: CanvasRenderingContext2D, tile: number): void {
+    this.vaultPanels?.paintFoundation(ctx, COLS, tile, col => this.world.lv.kind[(ROWS - 1) * COLS + col] === KIND.SOLID);
+  }
+
   constructor(private world:World,private detailed=false,vaultFinish=false) {
     if (vaultFinish) this.vaultPanels = new VaultPanels();
     this.portals=new PortalField(world);this.root.add(this.portals.root);

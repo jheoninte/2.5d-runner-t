@@ -1,5 +1,5 @@
 import { fiveStagePreview } from '../preview';
-import { fullBleed } from '../fullBleed';
+import { fullBleed, type ScreenInsets } from '../fullBleed';
 import { NeonStageArt } from '../../render/neon-stage-art';
 import { artPreferences, ART_STAGE_COUNT } from '../../render/presentation';
 import Phaser from 'phaser';
@@ -39,11 +39,13 @@ type State = 'ready' | 'play' | 'dead' | 'paused' | 'win' | 'break' | 'panel';
 
 /** The [Skip level (ad)] button appears in the pre-run screen after this many deaths on a level. */
 /** `?thumb=1` hides every HUD element: used only to record clean store thumbnails. */
-const THUMB_MODE = new URLSearchParams(window.location.search).has('thumb');
+const THUMB_MODE = import.meta.env.DEV && new URLSearchParams(window.location.search).has('thumb');
 /** A fuller "tough one?" panel (retry / peek / skip / save clip) interrupts the auto-respawn this often. */
 const TROUBLE_PANEL_EVERY = 6;
 const TOUCH_HEIGHT = 132;
 const VIEW_HEIGHT = H + TOUCH_HEIGHT;
+const MOBILE_VIEW = '(orientation: landscape) and (pointer: coarse) and (max-height: 600px)';
+type MobileFrame = { x: number; y: number; width: number; height: number; fit: number; insets: ScreenInsets };
 const CLEAR = { reveal: 410, settle: 330, hold: 1450, rise: 24, size: 66, sparks: 20 } as const;
 
 export class GameScene extends Phaser.Scene {
@@ -94,6 +96,7 @@ export class GameScene extends Phaser.Scene {
   private exitWasUnlocked = false;
   private playerPose:PlayerPose={x:0,y:0,scaleX:1,scaleY:1,angle:0};
   private cameraTarget={x:0,y:0};
+  private mobileFrame?: MobileFrame;
   private aura!: Phaser.GameObjects.Image;
   private radiance?: Radiance;
   private footLight!: Phaser.GameObjects.Image;
@@ -155,7 +158,7 @@ export class GameScene extends Phaser.Scene {
   create(): void {
     trackScreen('gameplay');
     this.rescueHintShown=false;
-    // Add a dedicated finger deck below the complete, unchanged simulation view.
+    this.mobileFrame = undefined;
     this.scale.setGameSize(W, VIEW_HEIGHT);
     this.cameras.main.setViewport(0, 0, W, VIEW_HEIGHT);
     this.alive = true;
@@ -209,11 +212,13 @@ export class GameScene extends Phaser.Scene {
     this.buildHud();
     this.buildInput();
     this.showControlGuide();
-    this.configureWorldCamera();
+    let art: NeonStageArt | undefined;
     if (this.has3DWorld) {
-      const art=new NeonStageArt(this,this.world,this.reducedMotion,this.idx);
-      this.events.once(Phaser.Scenes.Events.SHUTDOWN,()=>art.destroy());
+      const stageArt = new NeonStageArt(this,this.world,this.reducedMotion,this.idx);
+      art = stageArt;
+      this.events.once(Phaser.Scenes.Events.SHUTDOWN,()=>stageArt.destroy());
     }
+    this.configureWorldCamera(art);
     this.events.on('scenery-motion-changed', this.refreshSceneryMotion);
     if (this.enterTransition) {
       this.entering = true;
@@ -266,29 +271,55 @@ export class GameScene extends Phaser.Scene {
   }
 
   /** Magnify the whole world together so visible surfaces still match collision geometry. */
-  private configureWorldCamera(): void {
+  private configureWorldCamera(art?: NeonStageArt): void {
     const worldCamera = this.cameras.main;
     const uiCamera = this.cameras.add(0, 0, W, VIEW_HEIGHT).setName('hud-camera');
     const surround = this.add.image(W / 2, H / 2, this.has3DWorld ? 'home-cavern' : 'bg-visit').setDepth(28).setName('cavern-surround');
     const surroundCamera = this.cameras.add().setName('surround-camera');
-    worldCamera.setBounds(0, 0, W, H);
+    const mobile = window.matchMedia(MOBILE_VIEW);
+    const useMobile = () => !!art && mobile.matches && !THUMB_MODE;
+    let top = 0;
+    const followMobile = (snap = false) => {
+      const frame = this.mobileFrame;
+      if (!frame) return;
+      const zoom = frame.width / W;
+      const visible = frame.height / zoom;
+      const limit = H + TILE - visible;
+      const target = limit < 0 ? limit / 2 : Phaser.Math.Clamp(this.cameraTarget.y - visible * 0.37, 0, limit);
+      // The lower resting view shows all three floor courses. Keep upper hazards visible as the player climbs.
+      top = snap || this.reducedMotion ? target : Phaser.Math.Linear(top, target, 0.16);
+      top = Phaser.Math.Clamp(top, Math.min(0, limit), Math.max(0, limit));
+      worldCamera.setScroll((W - frame.width) / 2, top + (visible - frame.height) / 2);
+    };
     // Render the rear scenery first, before the fixed board and safe-area HUD.
     Phaser.Utils.Array.BringToTop(this.cameras.cameras, worldCamera);
     Phaser.Utils.Array.BringToTop(this.cameras.cameras, uiCamera);
-    const cover = fullBleed(this, (x, y, width, height, fit) => {
+    const cover = fullBleed(this, (x, y, width, height, fit, insets) => {
       surroundCamera.setViewport(0, 0, width, height).setScroll(x, y);
-      worldCamera.setViewport(-x, -y, W, H);
       uiCamera.setViewport(0, 0, width, height).setScroll(x, y);
-      worldCamera.setZoom(!THUMB_MODE && W * fit < 1100 ? 1.22 : 1);
-    }, VIEW_HEIGHT);
+      const active = useMobile();
+      this.mobileFrame = active ? { x, y, width, height, fit, insets } : undefined;
+      if (active) {
+        worldCamera.stopFollow().removeBounds().setRoundPixels(false).setViewport(0, 0, width, height).setZoom(width / W);
+        followMobile(true);
+      } else {
+        worldCamera.setViewport(-x, -y, W, H).setBounds(0, 0, W, H);
+        worldCamera.setZoom(!THUMB_MODE && W * fit < 1100 ? 1.22 : 1);
+        worldCamera.startFollow(this.cameraTarget, true, this.reducedMotion ? 1 : 0.12, this.reducedMotion ? 1 : 0.12);
+      }
+      art?.showFoundation(active);
+      this.resetTouch();
+      this.events.emit('game-layout');
+    }, VIEW_HEIGHT, useMobile);
     cover(surround);
-    worldCamera.startFollow(this.cameraTarget, true, this.reducedMotion ? 1 : 0.12, this.reducedMotion ? 1 : 0.12);
     const goalLabel=()=>this.layoutGoalLabel();
     worldCamera.on(Phaser.Cameras.Scene2D.Events.FOLLOW_UPDATE,goalLabel);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN,()=>worldCamera.off(Phaser.Cameras.Scene2D.Events.FOLLOW_UPDATE,goalLabel));
     const pending = new Set<Phaser.GameObjects.GameObject>(this.children.list);
     const queue = (child: Phaser.GameObjects.GameObject) => { pending.add(child); };
     const filter = () => {
+      followMobile();
+      if (this.mobileFrame) goalLabel();
       for (const child of pending) {
         if (child.displayList !== this.children) continue;
         const art = child as Phaser.GameObjects.Image;
@@ -568,17 +599,35 @@ export class GameScene extends Phaser.Scene {
     });
     snd.setDepth(30).setName('hud-sound');
     const layout = () => {
+      const mobile = this.mobileFrame;
+      if (mobile) {
+        const { x, y, width, fit, insets } = mobile;
+        const top = y + (insets.top + 8) / fit;
+        const left = x + (insets.left + 8) / fit;
+        const right = x + width - (insets.right + 8) / fit;
+        [pause, snd, menu].forEach((b, i) => b.setPosition(right - (22 + 50 * i) / fit, top + 22 / fit).setScale(44 / (64 * fit)));
+        const titleWidth = Math.min(right - left - 152 / fit, Math.max(144 / fit, title.width * 15 / (32 * fit) + 22 / fit));
+        title.setPosition(left + 10 / fit, top + 13 / fit).setScale(Math.min(15 / (32 * fit), (titleWidth - 20 / fit) / Math.max(1, title.width)));
+        this.deathText.setPosition(left + 10 / fit, top + 31 / fit).setScale(Math.min(13 / (30 * fit), (titleWidth - 20 / fit) / Math.max(1, this.deathText.width)));
+        paintUiPanel(plate.setPosition(left + titleWidth / 2, top + 22 / fit), titleWidth, 44 / fit);
+        return;
+      }
       const css = Math.max(0.1, this.game.canvas.getBoundingClientRect().width / this.scale.gameSize.width);
       const size = Math.max(76, 52 / css), gap = Math.max(12, 8 / css), margin = Math.max(14, 12 / css);
       [pause, snd, menu].forEach((b, i) => b.setPosition(W - margin - size / 2 - i * (size + gap), margin + size / 2).setScale(size / 64));
       const maxTitleWidth = Math.max(120, W - 3 * size - 2 * gap - 3 * margin - 30);
-      title.setScale(Math.min(1, maxTitleWidth / Math.max(1, title.width)));
+      title.setPosition(hud.title.x, hud.title.y).setScale(Math.min(1, maxTitleWidth / Math.max(1, title.width)));
+      this.deathText.setPosition(hud.deaths.x, hud.deaths.y).setScale(1);
       const plateWidth = Math.max(274, title.displayWidth + 36);
       paintUiPanel(plate.setPosition(14 + plateWidth / 2, 51), plateWidth, 82);
     };
     layout();
     this.events.on('language-changed', layout);
-    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.events.off('language-changed', layout));
+    this.events.on('game-layout', layout);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      this.events.off('language-changed', layout);
+      this.events.off('game-layout', layout);
+    });
     this.scale.on(Phaser.Scale.Events.RESIZE, layout);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.scale.off(Phaser.Scale.Events.RESIZE, layout));
 
@@ -586,6 +635,13 @@ export class GameScene extends Phaser.Scene {
     this.hintText = text(this, 0, 0, '', 24, '#ffffff', undefined, false)
       .setWordWrapWidth(W * 0.68, true);
     this.hint = this.add.container(hud.hint.x, hud.hint.y, [this.hintPlate, this.hintText]).setDepth(30);
+    const placeHint = () => {
+      const frame = this.mobileFrame;
+      this.hint.setPosition(frame ? frame.x + (frame.width + (frame.insets.left - frame.insets.right) / frame.fit) / 2 : hud.hint.x,
+        frame ? frame.y + frame.height - (frame.insets.bottom + 80) / frame.fit : hud.hint.y);
+    };
+    this.events.on('game-layout', placeHint);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.events.off('game-layout', placeHint));
   }
 
   private buildInput(): void {
@@ -619,11 +675,44 @@ export class GameScene extends Phaser.Scene {
         const hitArea = new Phaser.Geom.Ellipse(w / 2, h / 2, w, h);
         const zone = this.add.zone(x0, y0, w, h).setOrigin(0, 0).setDepth(32).setName(`touch-${flag}`)
           .setInteractive(hitArea, Phaser.Geom.Ellipse.Contains);
-        const paintPad = (pressed: boolean) => paintUiPanel(pad, w - 24, h - 24,
-          'open', pressed ? 'pressed' : 'rest', pressed ? 0x95ffe5 : undefined, 0, true);
+        const held = this.touchPointers[flag];
+        let glyphScale = gscale;
+        let faceWidth = w - 24, faceHeight = h - 24;
+        const paintPad = (pressed: boolean) => {
+          paintUiPanel(pad, w - 24, h - 24, 'open', pressed ? 'pressed' : 'rest', pressed ? 0x95ffe5 : undefined, 0, true);
+          pad.setDisplaySize(pad.displayWidth * faceWidth / (w - 24), pad.displayHeight * faceHeight / (h - 24));
+          glyph.setAlpha(pressed ? 0.95 : 0.92).setScale(glyphScale * (pressed ? 0.9 : 1));
+          pad.setData('face', { width: faceWidth, height: faceHeight });
+        };
+        const layoutPad = () => {
+          const frame = this.mobileFrame;
+          if (frame) {
+            const { x, y, width, height, fit, insets } = frame;
+            const safeWidth = width * fit - insets.left - insets.right;
+            const moveWidth = Math.min(102, safeWidth * 0.21);
+            const jumpWidth = Math.min(147, safeWidth * 0.27);
+            const controlWidth = flag === 'jump' ? jumpWidth : moveWidth;
+            const horizontal = flag === 'jump' ? width * fit - insets.right - 10 - jumpWidth / 2
+              : insets.left + 10 + moveWidth / 2 + (flag === 'right' ? moveWidth + 10 : 0);
+            const cx = x + horizontal / fit, cy = y + height - (insets.bottom + 35) / fit;
+            faceWidth = controlWidth / fit; faceHeight = 54 / fit;
+            glyphScale = 0.63 / fit;
+            pad.setPosition(cx, cy).setAlpha(0.96); glyph.setPosition(cx, cy);
+            const hitWidth = faceWidth + 8 / fit, hitHeight = 60 / fit;
+            zone.setPosition(cx - hitWidth / 2, cy - hitHeight / 2).setSize(hitWidth, hitHeight);
+            hitArea.setTo(hitWidth / 2, hitHeight / 2, hitWidth, hitHeight);
+          } else {
+            faceWidth = w - 24; faceHeight = h - 24; glyphScale = gscale;
+            pad.setPosition(x0 + w / 2, y0 + h / 2).setAlpha(1); glyph.setPosition(gx, H + TOUCH_HEIGHT / 2);
+            zone.setPosition(x0, y0).setSize(w, h);
+            hitArea.setTo(w / 2, h / 2, w, h);
+          }
+          paintPad(held.size > 0);
+        };
         paintPad(false);
         pad.setData('paint', paintPad);
-        const held = this.touchPointers[flag];
+        this.events.on('game-layout', layoutPad);
+        this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.events.off('game-layout', layoutPad));
         const press = (pointer: Phaser.Input.Pointer) => {
           if (this.state !== 'ready' && this.state !== 'play') return;
           if (this.entering) return;
@@ -632,12 +721,10 @@ export class GameScene extends Phaser.Scene {
           this.dismissControlGuide();
           held.add(pointer.id); this.touch[flag] = true;
           paintPad(true);
-          glyph.setAlpha(0.95).setScale(gscale * 0.9);
         };
         const release = (pointer: Phaser.Input.Pointer) => {
           held.delete(pointer.id); this.touch[flag] = held.size > 0;
           paintPad(held.size > 0);
-          if (!held.size) glyph.setAlpha(0.92).setScale(gscale);
         };
         zone.on('pointerdown', press);
         zone.on('pointerover', (p: Phaser.Input.Pointer) => { if (p.isDown) press(p); });
@@ -654,7 +741,6 @@ export class GameScene extends Phaser.Scene {
     for (const flag of ['left', 'right', 'jump'] as const) {
       this.touchPointers[flag].clear();
       this.children.getByName(`touch-pad-${flag}`)?.getData('paint')?.(false);
-      (this.children.getByName(`touch-glyph-${flag}`) as Phaser.GameObjects.Graphics | null)?.setAlpha(0.92).setScale(flag === 'jump' ? 1 : 0.9);
     }
   }
 
@@ -662,12 +748,19 @@ export class GameScene extends Phaser.Scene {
     if (save.controlsIntroduced || save.unlocked > 0 || this.idx !== 0 || THUMB_MODE) return;
     const guide = this.add.container(0, 0).setDepth(33).setName('control-guide');
     this.controlGuide = guide;
-    for (const [x, width] of [[0, 256], [256, 256], [896, 384]]) {
+    for (const [i, flag] of (['left', 'right', 'jump'] as const).entries()) {
+      const pad = this.children.getByName(`touch-pad-${flag}`) as Phaser.GameObjects.Image;
       const rim = this.add.graphics().setAlpha(0.45);
-      rim.lineStyle(3, VISUAL.surface, 0.9).strokeEllipse(x + width / 2, H + TOUCH_HEIGHT / 2, width - 24, TOUCH_HEIGHT - 24, 64);
+      const layout = () => {
+        const { width, height } = pad.getData('face') as { width: number; height: number };
+        rim.clear().lineStyle(3, VISUAL.surface, 0.9).strokeEllipse(pad.x, pad.y, width, height, 64);
+      };
+      layout();
+      this.events.on('game-layout', layout);
+      rim.once(Phaser.GameObjects.Events.DESTROY, () => this.events.off('game-layout', layout));
       guide.add(rim);
       if (!this.reducedMotion) this.tweens.add({ targets: rim, alpha: 0.12, duration: 850,
-        delay: x / 4, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+        delay: i * 110, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
     }
   }
 
@@ -1535,10 +1628,12 @@ export class GameScene extends Phaser.Scene {
     this.hidePanel();
     const c = this.add.container(0, 0).setDepth(40);
     const dim = this.add.rectangle(W / 2, H / 2, W, H, 0x050720, this.state === 'win' || this.state === 'panel' ? 0 : 0.62).setInteractive();
-    const cssScale = Math.max(0.25, this.game.canvas.getBoundingClientRect().height / this.scale.gameSize.height);
+    const frame = this.mobileFrame;
+    const cssScale = frame?.fit ?? Math.max(0.25, this.game.canvas.getBoundingClientRect().height / this.scale.gameSize.height);
     const compact = cssScale < 0.8;
     const unit = compact ? 1 / cssScale : 1;
-    const width = compact ? Math.min(W - 48, 440 * unit) : 600;
+    const safeWidth = frame ? frame.width - (frame.insets.left + frame.insets.right) / frame.fit : W;
+    const width = compact ? Math.min(safeWidth - 24 * unit, 440 * unit) : 600;
     const padding = (compact ? 6 : 28) * unit;
     const gap = (compact ? 3 : 12) * unit;
     const buttonHeight = (compact ? 44 : 62) * unit;
@@ -1554,6 +1649,16 @@ export class GameScene extends Phaser.Scene {
       + buttonMargin + buttons.length * buttonHeight + Math.max(0, buttons.length - 1) * gap;
     const bg = this.add.image(W / 2, H / 2, '__DEFAULT');
     paintUiPanel(bg, width, h);
+    if (frame) {
+      const { x, y, width: vw, height: vh, fit, insets } = frame;
+      const top = y + (insets.top + 8) / fit;
+      const bottom = y + vh - (insets.bottom + 8) / fit;
+      const preferredBottom = bottom - 57 / fit;
+      const centerY = top + (Math.max(top + h, Math.min(bottom, preferredBottom)) - top) / 2;
+      c.setPosition(x + vw / 2 + (insets.left - insets.right) / (2 * fit) - W / 2,
+        Math.min(centerY, (top + bottom) / 2) - H / 2);
+      dim.setPosition(x + vw / 2 - c.x, y + vh / 2 - c.y).setSize(vw, vh);
+    }
     c.add([dim, bg]);
     let y = H / 2 - h / 2 + padding;
     heading.y = y + heading.displayHeight / 2;
@@ -1579,6 +1684,9 @@ export class GameScene extends Phaser.Scene {
     c.setAlpha(0);
     this.tweens.add({ targets: c, alpha: 1, duration: 160 });
     this.panel = c;
+    const resizePanel = () => this.showPanel(title, lines, buttons);
+    this.events.on('game-layout', resizePanel);
+    c.once(Phaser.GameObjects.Events.DESTROY, () => this.events.off('game-layout', resizePanel));
   }
 
   private hidePanel(): void {

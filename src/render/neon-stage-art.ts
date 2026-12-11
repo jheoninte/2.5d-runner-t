@@ -5,7 +5,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { W, H, EV, type World } from '../core/sim';
+import { W, H, TILE, EV, type World } from '../core/sim';
 import { StageView } from './stage';
 import { materials as m, disposeUnique } from './materials';
 import { NeonCavern } from './neon-cavern';
@@ -50,6 +50,18 @@ export class NeonStageArt {
   private draw=()=>{ if (!this.portraitOverlay.matches) this.render(); };
   private deviceEvent=(code:number,data:number,w:World)=>{if(w!==this.world)return;if(code===EV.SPRING)this.stage.devices.event(code,data,w);this.stage.portals.event(code,data,w);};
   private key='neon-world-2.5d';
+  private foundation?: Phaser.GameObjects.Image;
+
+  showFoundation(visible: boolean): void {
+    if (visible && !this.foundation) {
+      const key = 'neon-mobile-foundation';
+      const texture = this.host.textures.createCanvas(key, W, TILE)!;
+      this.stage.paintFoundation(texture.context, TILE);
+      texture.refresh();
+      this.foundation = this.host.add.image(W / 2, H + TILE / 2, key).setDepth(20.2).setName(key);
+    }
+    this.foundation?.setVisible(visible);
+  }
   constructor(private host:Phaser.Scene,private world:World,_reduced:boolean,index=0){
     this.profile=stageArtProfile(index,world.lv);this.cavern=new NeonCavern(this.profile);
     this.canvas=document.createElement('canvas');
@@ -147,6 +159,10 @@ export class NeonStageArt {
     this.host.events.off('sim-feedback',this.deviceEvent);
     this.host.events.off(Phaser.Scenes.Events.PRE_RENDER,this.draw);this.feedback.destroy();this.exitRadiance.destroy();
     this.stage.disposeEffects();
+    if (this.foundation) {
+      this.foundation.destroy();
+      this.host.textures.remove('neon-mobile-foundation');
+    }
     this.image.destroy();this.host.textures.remove(this.key);
     this.bloom.dispose();this.output.dispose();this.composer.dispose();this.environment.dispose();
     disposeUnique(this.scene);this.renderer.dispose();this.renderer.forceContextLoss();this.canvas.remove();

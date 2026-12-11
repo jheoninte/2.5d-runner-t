@@ -99,23 +99,6 @@ export function drawLockIcon(g: Phaser.GameObjects.Graphics, color = 0xd9bce1): 
   g.fillStyle(0x302238).fillCircle(0, 4, 2.5).fillRect(-1.5, 5, 3, 6);
 }
 
-/** A recorded video clip, with no advertising label. */
-export function addVideoIcon(scene: Phaser.Scene, btn: Phaser.GameObjects.Container, btnWidth: number): void {
-  addMediaIcon(scene, btn, btnWidth, 'video-clip-icon');
-}
-
-function addMediaIcon(scene: Phaser.Scene, btn: Phaser.GameObjects.Container, btnWidth: number, texture: string): void {
-  btn.getByName('video-icon')?.destroy();
-  const label = btn.list.find(child => child instanceof Phaser.GameObjects.Text) as Phaser.GameObjects.Text | undefined;
-  const gap = 16, iconWidth = Math.min(48, btn.height - 16);
-  if (label) {
-    label.setScale(Math.min(label.scaleX, (btnWidth - 64 - iconWidth - gap) / Math.max(1, label.width)));
-    label.x = (iconWidth + gap) / 2;
-  }
-  const x = -((label?.displayWidth ?? 0) + gap) / 2;
-  btn.add(scene.add.image(x, 0, texture).setDisplaySize(iconWidth, iconWidth).setName('video-icon'));
-}
-
 /** Gear drawn in the same vector stroke family as the sound/pause icons. */
 export function drawSettingsIcon(g: Phaser.GameObjects.Graphics): void {
   g.clear().lineStyle(3, 0xffffff).strokeCircle(0, 0, 11).strokeCircle(0, 0, 4);

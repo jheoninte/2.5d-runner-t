@@ -1,8 +1,8 @@
 import SwiftUI
+import UIKit
 import Capacitor
 import FirebaseAnalytics
 import GameKit
-import UIKit
 
 @objc(TrapZeroAnalyticsPlugin)
 final class TrapZeroAnalyticsPlugin: CAPPlugin, CAPBridgedPlugin {
@@ -27,6 +27,50 @@ final class TrapZeroAnalyticsPlugin: CAPPlugin, CAPBridgedPlugin {
         // https://firebase.google.com/docs/analytics/events?platform=ios
         Analytics.logEvent(name, parameters: parameters)
         call.resolve()
+    }
+}
+
+@objc(TrapZeroDisplayPlugin)
+final class TrapZeroDisplayPlugin: CAPPlugin, CAPBridgedPlugin {
+    let identifier = "TrapZeroDisplayPlugin"
+    let jsName = "TrapZeroDisplay"
+    let pluginMethods: [CAPPluginMethod] = [
+        CAPPluginMethod(name: "setGameplayActive", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "getThermalPressure", returnType: CAPPluginReturnPromise),
+    ]
+    private var observers: [NSObjectProtocol] = []
+
+    private var thermalPressure: [String: Bool] {
+        let state = ProcessInfo.processInfo.thermalState
+        return ["limited": state == .serious || state == .critical]
+    }
+
+    override func load() {
+        let notifications = NotificationCenter.default
+        observers.append(notifications.addObserver(forName: UIApplication.willResignActiveNotification, object: nil, queue: .main) { _ in
+            DispatchQueue.main.async { UIApplication.shared.isIdleTimerDisabled = false }
+        })
+        observers.append(notifications.addObserver(forName: ProcessInfo.thermalStateDidChangeNotification, object: nil, queue: .main) { [weak self] _ in
+            guard let self else { return }
+            self.notifyListeners("thermalPressureChanged", data: self.thermalPressure)
+        })
+    }
+
+    deinit {
+        for observer in observers { NotificationCenter.default.removeObserver(observer) }
+    }
+
+    @objc func setGameplayActive(_ call: CAPPluginCall) {
+        let playing = call.getBool("active") ?? false
+        DispatchQueue.main.async {
+            let app = UIApplication.shared
+            app.isIdleTimerDisabled = playing && app.applicationState == .active
+            call.resolve()
+        }
+    }
+
+    @objc func getThermalPressure(_ call: CAPPluginCall) {
+        call.resolve(thermalPressure)
     }
 }
 
@@ -142,6 +186,7 @@ final class TrapZeroGameCenterPlugin: CAPPlugin, CAPBridgedPlugin, GKGameCenterC
 final class GameViewController: CAPBridgeViewController {
     override func capacitorDidLoad() {
         bridge?.registerPluginInstance(TrapZeroAnalyticsPlugin())
+        bridge?.registerPluginInstance(TrapZeroDisplayPlugin())
         bridge?.registerPluginInstance(TrapZeroGameCenterPlugin())
     }
     override var supportedInterfaceOrientations: UIInterfaceOrientationMask { .landscape }

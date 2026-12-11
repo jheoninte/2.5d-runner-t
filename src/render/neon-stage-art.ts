@@ -16,6 +16,7 @@ import { HeadBeacon } from './head-beacon';
 import { ExitTransport } from './exit-transport';
 import {stageArtProfile,type StageArtProfile} from './stage-art-profile';
 import {goalPose} from './goal-pose';
+import { platform } from '../neon/platform';
 
 /** Replaces world artwork inside the original Phaser scene. No input, rules, UI or camera ownership. */
 export class NeonStageArt {
@@ -46,8 +47,23 @@ export class NeonStageArt {
   private shadowFrame = 0;
   private shadowWorldTick = -1;
   private shadowPhase = '';
+  private lastDrawAt = -Infinity;
+  private lastDrawPhase = '';
   private readonly portraitOverlay = window.matchMedia('(orientation: portrait) and (max-width: 900px)');
-  private draw=()=>{ if (!this.portraitOverlay.matches) this.render(); };
+  private draw = () => {
+    if (document.hidden || !platform.appActive || this.portraitOverlay.matches) {
+      this.lastDrawAt = -Infinity;
+      return;
+    }
+    const phase = (this.host as unknown as { state: string }).state;
+    const limit = phase === 'paused' || phase === 'panel' ? 12 : platform.thermalLimited ? 30 : 0;
+    const now = performance.now();
+    const delta = now - this.lastDrawAt;
+    if (limit && phase === this.lastDrawPhase && delta < 1000 / limit - 1) return;
+    this.lastDrawAt = now;
+    this.lastDrawPhase = phase;
+    this.render(Number.isFinite(delta) && limit ? delta : undefined);
+  };
   private deviceEvent=(code:number,data:number,w:World)=>{if(w!==this.world)return;if(code===EV.SPRING)this.stage.devices.event(code,data,w);this.stage.portals.event(code,data,w);};
   private key='neon-world-2.5d';
   private foundation?: Phaser.GameObjects.Image;
@@ -122,10 +138,10 @@ export class NeonStageArt {
     if(import.meta.env.DEV)this.image.setData('art',this);
     host.events.on(Phaser.Scenes.Events.PRE_RENDER,this.draw);host.events.on('sim-feedback',this.deviceEvent);
   }
-  render(){
+  render(deltaMs = this.host.game.loop.delta || 16.67){
     const options=artPreferences();
     const phase=(this.host as unknown as {state:string}).state;
-    const dt=['paused','panel','break'].includes(phase)?0:Math.min(.05,(this.host.game.loop.delta||16.67)/1000)*this.host.time.timeScale;
+    const dt=['paused','panel','break'].includes(phase)?0:Math.min(.05,deltaMs/1000)*this.host.time.timeScale;
     if(!options.reduceMotion)this.elapsed+=dt;
     this.stage.update(this.world,this.elapsed,options.reduceMotion,dt,options.enhancedEffects,options);
     const goal=goalPose(this.world);this.cavern.placeExit(goal.x,goal.y+.55,goal.visible);

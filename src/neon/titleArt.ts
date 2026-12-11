@@ -14,6 +14,14 @@ export const TITLE_ART = {
   'title-logo-zh': 'logo-zh.webp',
   'title-chamber': 'chamber.webp',
   'title-robot': 'robot.webp',
+  'neon-title-backdrop': 'cavern-title.webp',
+  'neon-title-logo': 'neon-title-logo.webp',
+  'neon-title-hero': 'neon-title-robot.webp',
+} as const;
+
+export const TITLE_LOOPS = {
+  'neon-title-cape': { file: 'neon-title-cape.webp', frameWidth: 300, frameHeight: 186, frames: 24, fps: 10 },
+  'neon-title-water': { file: 'neon-title-water.webp', frameWidth: 568, frameHeight: 84, frames: 24, fps: 12 },
 } as const;
 
 export function titleLogo(language: Lang): string {

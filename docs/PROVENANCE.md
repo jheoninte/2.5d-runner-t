@@ -1,5 +1,13 @@
 # Provenance — original Neon Trickster presentation
 
+## Layered title artwork — 2026-12-11
+
+The new title uses the owner-supplied cavern illustration (`11_14_08-1.png`), silver robot (`11_14_09-2.png`) and logo (`11_14_10-3.png`). The runtime WebP layers retain the illustration colors. The cape and water atlases use local, low-amplitude warps of the supplied art. All five assets are in `public/art/title/`. Beacon, logo and button lighting are rendered by the game. No external images or commercial asset dependency were added.
+
+## Neon Riff stage music — 2026-12-11
+
+The owner supplied `Neon Riff (1).m4a` through `Neon Riff (4).m4a` and requested their inclusion in the existing stage shuffle. The four Opus inputs were transcoded to stereo MP3 and level-matched to the existing tracks. The runtime copies are `public/audio/bgm_neon_riff_1.mp3` through `bgm_neon_riff_4.mp3`. The supplied audio remains the source material, and commercial distribution rights have not been independently verified.
+
 ## Full campaign presentation continuation — 2026-12-10
 
 Owner authorizes ordered continuation through150. New chapter palette/composition data, source-clock floor hardware, gravity arrow adaptation, ceiling contact art and local pose/cloth/transport adjustments are locally authored code-native extensions to the approved procedural style. No external raster/model/audio, reference pixels, dependency, service IDs, monetization or store integration introduced. All150serialized definitions and simulator hash match their before snapshot. Baseline build/definitions and native/phone/QA captures in artifacts/campaign-completion are evidence-only. Original project untouched. No commit, push or publication. Procedural study geometry remains subject to final production-art and rights acceptance.

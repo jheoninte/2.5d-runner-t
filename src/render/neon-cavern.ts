@@ -29,13 +29,14 @@ export class NeonCavern {
       this.terrain.color.setHex(0x1a2d46);
       this.edgeRock.color.setHex(0x273a55);
     }
+    for (const material of [this.terrain, this.edgeRock, this.farRock, this.metal]) material.color.multiplyScalar(0.86);
     const staticArt=new T.Group();this.root.add(staticArt);
     const background=new T.ShaderMaterial({depthWrite:false,uniforms:{vault:{value:vaultFinish?1:0}},vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-      fragmentShader:`varying vec2 vUv;uniform float vault;void main(){vec3 c=mix(vec3(.012,.019,.055),vec3(.035,.075,.15),vUv.y);float h=exp(-length((vUv-vec2(.52,.55))*vec2(2.,1.4))*4.);c+=vec3(.052,.026,.105)*h;vec3 fill=vec3(.025,.053,.096)*vault*(.35+.65*h);gl_FragColor=vec4(c*.18+fill,1.);}`});
+      fragmentShader:`varying vec2 vUv;uniform float vault;void main(){vec3 c=mix(vec3(.012,.019,.055),vec3(.035,.075,.15),vUv.y);float h=exp(-length((vUv-vec2(.52,.55))*vec2(2.,1.4))*4.);c+=vec3(.052,.026,.105)*h;vec3 fill=vec3(.025,.053,.096)*vault*(.35+.65*h);gl_FragColor=vec4((c*.18+fill)*.87,1.);}`});
     const sky=new T.Mesh(new T.PlaneGeometry(48,28),background);sky.position.set(16,9,-17);staticArt.add(sky);
     if(profile?.celestial){this.celestial=new CelestialBackdrop(profile.celestial);this.root.add(this.celestial.root);}
     const glow=(color:number,intensity:number)=>{const m=new T.MeshStandardMaterial({color,emissive:color,emissiveIntensity:intensity,roughness:.3,metalness:.4});this.glowMaterials.push(m);this.baselineIntensity.push(intensity);return m;};
-    const cyan=glow(0x41d9ff,3.5),violet=glow(0x8368ff,3.1),mint=glow(0x60e6d5,3.1);
+    const cyan=glow(0x41d9ff,3.2),violet=glow(0x8368ff,2.85),mint=glow(0x60e6d5,2.85);
     const stoneGeo=new T.DodecahedronGeometry(1,0);
     // Interlocking, irregular strata replace the old repeated rectangular pillars.
     for(let layer=0;layer<3;layer++){
@@ -106,7 +107,7 @@ export class NeonCavern {
   }
   private buildBeams(){
     for(const [x,y,w,h,angle,color]of [[3,10,2,15,-.35,0x398cff],[16,11,3,13,.25,0x836eff],[29,10,2.6,15,-.28,0x43d9df]]){
-      const material=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,uniforms:{tint:{value:new T.Color(color)},opacity:{value:ART.beamOpacity}},
+      const material=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,uniforms:{tint:{value:new T.Color(color)},opacity:{value:ART.beamOpacity*.9}},
         vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
         fragmentShader:`varying vec2 vUv;uniform vec3 tint;uniform float opacity;void main(){float a=pow(sin(vUv.x*3.141593),3.)*smoothstep(0.,.4,vUv.y)*(1.-smoothstep(.76,1.,vUv.y));gl_FragColor=vec4(tint,a*opacity);}`});
       const beam=new T.Mesh(new T.PlaneGeometry(w,h),material);beam.position.set(x,y,-1.2);beam.rotation.z=angle;this.beams.add(beam);

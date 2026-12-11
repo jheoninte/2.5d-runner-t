@@ -6,8 +6,10 @@ import { MenuScene } from './neon/scenes/MenuScene';
 import { GameScene } from './neon/scenes/GameScene';
 import { W,H } from './core/sim';
 import { audio } from './neon/audio';
+import { platform } from './neon/platform';
 
-document.addEventListener('visibilitychange',()=>audio.setBackground(document.hidden));
+document.addEventListener('visibilitychange',()=>platform.syncAudioActivity());
+platform.syncAudioActivity();
 window.addEventListener('pointerdown',()=>audio.unlock(),{capture:true});
 window.addEventListener('touchstart',()=>audio.unlock(),{capture:true,passive:true});
 const game=new Phaser.Game({

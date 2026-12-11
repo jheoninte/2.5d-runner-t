@@ -17,7 +17,12 @@ async function clickObject(page,scene,name){
 }
 try{
   const page=await browser.newPage({viewport:{width:1280,height:852},reducedMotion:'reduce'});attach(page);
-  await page.addInitScript(()=>localStorage.setItem('trapzero.save.v1',JSON.stringify({unlocked:0,bestDeaths:{},bestTime:{},muted:true,lang:'ko'})));
+  await page.addInitScript(()=>{
+    localStorage.setItem('trapzero.save.v1',JSON.stringify({unlocked:0,bestDeaths:{},bestTime:{},muted:true,lang:'ko'}));
+    window.__captureRequests=0;
+    const capture=HTMLCanvasElement.prototype.captureStream;
+    if(capture)HTMLCanvasElement.prototype.captureStream=function(...args){window.__captureRequests++;return capture.apply(this,args);};
+  });
   await page.goto(url,{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>window.__game?.scene.isActive('Title'),{},{timeout:60000});
   await page.waitForFunction(()=>!!window.__game.scene.keys.Title.children.getByName('title-play'));
@@ -37,6 +42,23 @@ try{
   await page.screenshot({path:out+'/neon-settings.png'});await page.locator('[data-action="confirm-settings"]').click();check('original settings dialog retains sound, vibration, scenery and language');
   await clickObject(page,'Menu','level-card-1');
   await page.waitForFunction(()=>window.__game?.scene.isActive('Game')&&window.__game.scene.keys.Game.children.getByName('neon-2.5d-world'),{},{timeout:60000});
+  const renderCadence=await page.evaluate(async()=>{
+    const source=performance.getEntriesByType('resource').find(entry=>new URL(entry.name).pathname==='/src/neon/platform.ts');
+    const {platform}=await import(source?.name??'/src/neon/platform.ts');
+    const s=window.__game.scene.keys.Game,art=s.children.getByName('neon-2.5d-world').getData('art');
+    const original={phase:s.state,appActive:platform.appActive,limited:platform.thermalLimited,now:performance.now,render:art.render,last:art.lastDrawAt,lastPhase:art.lastDrawPhase};
+    const sample=(limited,phase,appActive=true)=>{
+      const before=s.world.t;
+      s.state=phase;platform.thermalLimited=limited;platform.appActive=appActive;art.lastDrawAt=-Infinity;
+      let calls=0,now=0;
+      performance.now=()=>now;art.render=()=>{calls++;};
+      for(let i=0;i<60;i++){now=(i+1)*1000/60;art.draw();}
+      if(s.world.t!==before)throw Error('Render throttling changed the world clock');
+      return calls;
+    };
+    try{return {normal:sample(false,'ready'),hot:sample(true,'ready'),paused:sample(true,'paused'),inactive:sample(false,'ready',false),recovered:sample(false,'ready')};}
+    finally{s.state=original.phase;platform.appActive=original.appActive;platform.thermalLimited=original.limited;performance.now=original.now;art.render=original.render;art.lastDrawAt=original.last;art.lastDrawPhase=original.lastPhase;}
+  });assert.deepEqual(renderCadence,{normal:60,hot:30,paused:12,inactive:0,recovered:60});check('thermal render cadence recovers without changing the simulation clock',renderCadence);
   const hud=await page.evaluate(()=>{const s=window.__game.scene.keys.Game;return{canvas:[s.scale.gameSize.width,s.scale.gameSize.height],title:s.children.getByName('hud-level-title').text,pause:!!s.children.getByName('hud-pause'),sound:!!s.children.getByName('hud-sound'),menu:!!s.children.getByName('hud-menu'),deck:['left','right','jump'].map(k=>{const o=s.children.getByName('touch-'+k);return{x:o.x,y:o.y,w:o.width,h:o.height}}),ads:s.children.list.some(o=>/remove-ads|rewarded-ad/.test(o.name)),art:!!s.children.getByName('neon-2.5d-world'),surround:s.children.getByName('cavern-surround').visible,hasDeck:!!s.children.getByName('touch-deck')};});
   assert.deepEqual(hud.canvas,[1280,852]);assert.deepEqual(hud.deck,[{x:0,y:720,w:256,h:132},{x:256,y:720,w:256,h:132},{x:896,y:720,w:384,h:132}]);assert.ok(hud.pause&&hud.sound&&hud.menu&&hud.art&&hud.surround&&!hud.hasDeck&&!hud.ads);
   await page.screenshot({path:`${out}/neon-stage-01.png`});check('full stage and HUD icons with touch controls over the rear scenery',hud);
@@ -57,7 +79,9 @@ try{
     for(const a of tape){for(let f=0;f<5;f++){const i=replayInput(a,f,held);held=i.jumpHeld;s.world.step(i);s.frames++;if(s.world.dead||s.world.won)break;}if(s.world.dead||s.world.won)break;}
     s.state='play';if(s.world.won)s.onWin();return{won:s.world.won,dead:s.world.dead,state:s.state};
   },witness);assert.ok(won.won&&!won.dead);await page.waitForFunction(()=>!!window.__game.scene.keys.Game.panel,{},{timeout:90000}).catch(async error=>{console.log('CLEAR DIAGNOSTIC',await page.evaluate(()=>{const s=window.__game.scene.keys.Game;return {state:s.state,alive:s.alive,epoch:s.effectEpoch,timers:s.runTimers.size,clock:s.time.now,scale:s.time.timeScale,paused:s.time.paused,events:s.time._active.map(e=>({delay:e.delay,elapsed:e.elapsed,paused:e.paused}))};}));throw error;});
-  await page.screenshot({path:`${out}/neon-clear.png`});check('clean first-stage witness reaches original clear panel',won);
+  const capture=await page.evaluate(()=>{const s=window.__game.scene.keys.Game;return {streams:window.__captureRequests,labels:s.panel.list.flatMap(o=>o.list??[]).filter(o=>o.type==='Text').map(o=>o.text)};});
+  assert.equal(capture.streams,0);assert.deepEqual(capture.labels,['다음 레벨','다시 하기','메뉴']);
+  await page.screenshot({path:`${out}/neon-clear.png`});check('clean first-stage witness reaches clear panel without recording',capture);
   await clickObject(page,'Game','panel-menu');await page.waitForFunction(()=>window.__game.scene.isActive('Menu'));check('original HUD menu button returns to stage selection');
   await page.close();
   const mobile=await browser.newContext({viewport:{width:844,height:390},isMobile:true,hasTouch:true,reducedMotion:'reduce'});

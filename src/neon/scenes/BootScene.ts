@@ -5,7 +5,7 @@ import { hydrateLanguage, lang } from '../i18n';
 import { audio } from '../audio';
 import { save } from '../save';
 import { LEVELS, UPCOMING_LEVELS } from '../levels';
-import { TITLE_ART } from '../titleArt';
+import { TITLE_ART, TITLE_LOOPS } from '../titleArt';
 import { IDLE_ROBOT } from '../idleRobot';
 import { loadFonts } from '../typography';
 
@@ -15,7 +15,6 @@ export class BootScene extends Phaser.Scene {
   constructor() { super('Boot'); }
 
   preload(): void {
-    this.load.svg('video-clip-icon', `${import.meta.env.BASE_URL}art/ui/video-clip.svg`, {width:144,height:144});
     this.load.image('concept-crystal', `${import.meta.env.BASE_URL}art/cavern/crystal-cluster.png`);
     this.load.image('concept-metal', `${import.meta.env.BASE_URL}art/cavern/platform-face.png`);
     this.load.image('concept-lantern', `${import.meta.env.BASE_URL}art/cavern/lantern.png`);
@@ -27,6 +26,9 @@ export class BootScene extends Phaser.Scene {
     }
     for (const [key, file] of Object.entries(TITLE_ART)) {
       this.load.image(key, `${import.meta.env.BASE_URL}art/title/${file}`);
+    }
+    for (const [key, { file, frameWidth, frameHeight }] of Object.entries(TITLE_LOOPS)) {
+      this.load.spritesheet(key, `${import.meta.env.BASE_URL}art/title/${file}`, { frameWidth, frameHeight });
     }
   }
 

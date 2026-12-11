@@ -1,71 +1,172 @@
 import Phaser from 'phaser';
-import { W, H } from '../sim';
 import { audio } from '../audio';
 import { platform } from '../platform';
 import { t, lang } from '../i18n';
-import { text, drawSettingsIcon } from '../ui';
+import { text, iconButton, drawSettingsIcon } from '../ui';
+import { paintUiPanel } from '../ui-skin';
 import { startup } from './BootScene';
 import { fullBleed } from '../fullBleed';
 import { showSettings, showRecords } from '../settings';
 import { trackScreen } from '../analytics';
+import { TITLE_LOOPS } from '../titleArt';
+import { save } from '../save';
 
-/** Owner-supplied finished cover with real controls over the illustration. */
 export class TitleScene extends Phaser.Scene {
+  private animate?: (seconds: number) => void;
+  private seconds = 0;
+  private motion = true;
+
   constructor() { super('Title'); }
 
   create(): void {
     trackScreen('loading');
     platform.gameplayStop();
     this.cameras.main.setBackgroundColor('#080b27');
-    const cover = fullBleed(this);
-    cover(this.add.image(W / 2, H / 2, 'trapzero-title').setName('trapzero-title-background'));
-    // The supplied cover already contains its finished logo. Never draw it twice.
-    const loading = text(this, W / 2, 458, t('loading'), 23, '#c7faff', '#091b38').setName('loading-label');
-    const copyright = text(this, W / 2, H - 18,
-      'Interest LLC. & COMINO Inc. All Rights Reserved.', 22, '#d7e5fa', '#061124', false)
-      .setName('title-copyright');
-    copyright.setResolution(3);
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    this.seconds = 0;
+    this.animate = undefined;
+
+    const backdrop = this.add.image(0, 0, 'neon-title-backdrop').setOrigin(0).setName('trapzero-title-background');
+    const water = this.add.image(0, 0, 'neon-title-water', 0).setOrigin(0).setName('title-water');
+    const shadow = this.add.image(0, 0, 'glow').setTint(0x071226).setAlpha(0.75);
+    const cape = this.add.image(0, 0, 'neon-title-cape', 0).setOrigin(0).setName('title-cape');
+    const hero = this.add.image(0, 0, 'neon-title-hero').setOrigin(0).setName('title-hero');
+    const beacon = this.add.image(0, 0, 'glow').setTint(0x63e8ff).setBlendMode(Phaser.BlendModes.ADD)
+      .setAlpha(0.2).setName('title-beacon');
+    const logoHalo = this.add.image(0, 0, 'glow').setTint(0x7370ff).setBlendMode(Phaser.BlendModes.ADD)
+      .setAlpha(0.14).setName('title-logo-halo');
+    const logo = this.add.image(0, 0, 'neon-title-logo').setName('title-logo');
+    let shine: Phaser.FX.Shine | undefined;
+    const refreshMotion = () => {
+      this.motion = !save.reduceMotion && save.sceneryMotion !== false && !reducedMotion.matches;
+      if (this.motion) shine ??= logo.preFX?.addShine(0.27, 0.085, 2.6);
+      else if (shine) {
+        logo.preFX?.remove(shine);
+        shine = undefined;
+      }
+    };
+    refreshMotion();
+    reducedMotion.addEventListener('change', refreshMotion);
+    this.events.on('presentation-changed', refreshMotion);
+    this.events.on('scenery-motion-changed', refreshMotion);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      reducedMotion.removeEventListener('change', refreshMotion);
+      this.events.off('presentation-changed', refreshMotion);
+      this.events.off('scenery-motion-changed', refreshMotion);
+    });
+
+    const loading = text(this, 0, 0, t('loading'), 23, '#c7faff', '#091b38').setName('loading-label');
+    const copyright = text(this, 0, 0, 'Interest LLC. & COMINO Inc. All Rights Reserved.', 20, '#d7e5fa', '#061124', false)
+      .setName('title-copyright').setResolution(3).setShadow(0, 1.5, '#061124', 4, true, true);
+    let playButton: Phaser.GameObjects.Container | undefined;
+    let settings: Phaser.GameObjects.Container | undefined;
+    let records: Phaser.GameObjects.Container | undefined;
     let started = false;
+    let arrangeControls = () => {};
     const play = () => {
       if (started || document.querySelector('.game-dialog')) return;
-      started = true; audio.unlock(); audio.sfx('click'); this.scene.start('Menu');
+      started = true;
+      audio.unlock();
+      audio.sfx('click');
+      this.scene.start('Menu');
     };
+
+    fullBleed(this, (x, y, width, height, fit, insets) => {
+      this.cameras.main.setRoundPixels(false).setViewport(0, 0, width, height).setScroll(x, y);
+      const safeLeft = x + insets.left / fit;
+      const safeTop = y + insets.top / fit;
+      const safeWidth = width - (insets.left + insets.right) / fit;
+      const safeHeight = height - (insets.top + insets.bottom) / fit;
+      const cover = Math.max(width / backdrop.width, height / backdrop.height);
+      const pageX = x + (width - backdrop.width * cover) / 2;
+      const pageY = y + height - backdrop.height * cover;
+      backdrop.setPosition(pageX, pageY).setScale(cover);
+      water.setPosition(pageX + 453 * cover, pageY + 837 * cover).setDisplaySize(710 * cover, 104 * cover);
+
+      const ledgeX = Math.max(safeLeft + 191, pageX + 305 * cover);
+      const ledgeY = pageY + 637 * cover;
+      const actorScale = Phaser.Math.Clamp((ledgeY - safeTop - 18) / 1230, 0.1, 0.34);
+      const robotX = ledgeX - 682 * actorScale, robotY = ledgeY - 1321 * actorScale;
+      hero.setPosition(robotX, robotY).setScale(actorScale * 2);
+      cape.setPosition(robotX, robotY + 500 * actorScale).setScale(actorScale * 2);
+      shadow.setPosition(ledgeX, ledgeY + 4).setDisplaySize(264 * actorScale, 45 * actorScale);
+      beacon.setPosition(robotX + 450 * actorScale, robotY + 201 * actorScale).setDisplaySize(226 * actorScale, 226 * actorScale);
+
+      const uiHeight = Math.min(760, safeHeight);
+      const uiTop = safeTop + (safeHeight - uiHeight) / 2;
+      const rightX = safeLeft + safeWidth * 0.615;
+      const logoW = Math.min(680, safeWidth * 0.55);
+      logo.setPosition(rightX, uiTop + uiHeight * 0.298).setDisplaySize(logoW, logoW * logo.height / logo.width);
+      logoHalo.setPosition(logo.x, logo.y).setDisplaySize(logoW * 0.95, logoW * 0.55);
+      const playY = uiTop + uiHeight * 0.598;
+      if (loading.active) loading.setPosition(rightX, playY);
+      copyright.setPosition(safeLeft + safeWidth / 2, safeTop + safeHeight - 19)
+        .setScale(Math.max(1, 11 / (20 * fit)));
+      arrangeControls = () => {
+        playButton?.setPosition(rightX, playY).setScale(Math.max(1, 44 / (70 * fit)));
+        const iconScale = Math.max(1, 44 / (64 * fit));
+        const spacing = 43 * iconScale;
+        const toolsY = playY + 40 * Math.max(1, 44 / (70 * fit)) + 43 * iconScale;
+        settings?.setPosition(rightX - spacing, toolsY).setScale(iconScale);
+        records?.setPosition(rightX + spacing, toolsY).setScale(iconScale);
+      };
+      arrangeControls();
+    });
+
     void startup.ready.then(() => {
       if (!this.scene.isActive()) return;
       loading.destroy();
-      this.action(446, 250, 68, 'title-play', t('play'), g => {
-        g.fillStyle(0xf2ffff).fillTriangle(-12,-19,-12,19,19,0);
-      }, play, true);
-      this.action(535, 180, 52, 'title-settings', t('settings'), drawSettingsIcon,
-        () => showSettings(this, () => {}, () => this.scene.restart()));
-      this.action(610, 180, 52, 'title-records', lang === 'ko' ? '플레이 기록' : lang === 'ja' ? 'プレイ記録' : 'Records', g => {
-        g.fillStyle(0xf5fbff).fillRoundedRect(-12,-18,24,25,4).fillRect(-3,7,6,12).fillRoundedRect(-14,18,28,5,2);
-        g.lineStyle(4,0xf5fbff).strokeRoundedRect(-23,-15,12,17,5).strokeRoundedRect(11,-15,12,17,5);
-      }, () => showRecords(this));
+      const { control, halo } = this.playControl(play);
+      playButton = control;
+      settings = iconButton(this, 0, 0, drawSettingsIcon, () => showSettings(this, () => {}, () => this.scene.restart()))
+        .setName('title-settings').setData('accessible-label', t('settings'));
+      records = iconButton(this, 0, 0, g => {
+        g.fillStyle(0xf5fbff).fillRoundedRect(-10, -14, 20, 21, 4).fillRect(-3, 6, 6, 9).fillRoundedRect(-12, 14, 24, 4, 2);
+        g.lineStyle(3, 0xf5fbff).strokeRoundedRect(-18, -12, 9, 13, 4).strokeRoundedRect(9, -12, 9, 13, 4);
+      }, () => showRecords(this)).setName('title-records')
+        .setData('accessible-label', lang === 'ko' ? '플레이 기록' : lang === 'ja' ? 'プレイ記録' : 'Records');
+      arrangeControls();
       this.input.keyboard?.on('keydown-ENTER', play);
       this.input.keyboard?.on('keydown-SPACE', play);
+
+      this.animate = seconds => {
+        const capeLoop = TITLE_LOOPS['neon-title-cape'];
+        const waterLoop = TITLE_LOOPS['neon-title-water'];
+        cape.setFrame(Math.floor(seconds * capeLoop.fps) % capeLoop.frames);
+        water.setFrame(Math.floor(seconds * waterLoop.fps) % waterLoop.frames);
+        beacon.setAlpha(0.18 + 0.085 * Math.sin(seconds * 1.65));
+        halo.setAlpha(0.18 + 0.075 * Math.sin(seconds * 1.9));
+        logoHalo.setAlpha(0.14 + 0.04 * Math.sin(seconds * 1.1));
+      };
     });
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) this.cameras.main.fadeIn(250, 5, 8, 27);
+
+    if (this.motion) this.cameras.main.fadeIn(240, 5, 8, 27);
   }
 
-  private action(y: number, width: number, height: number, name: string, label: string,
-    icon: (graphics: Phaser.GameObjects.Graphics) => void, activate: () => void, primary = false): void {
-    const container = this.add.container(W / 2, y).setName(name);
-    const panel = this.add.graphics();
-    const points = new Phaser.Geom.Polygon([-width/2+18,-height/2,width/2-18,-height/2,width/2,-height/2+18,width/2,height/2-18,width/2-18,height/2,-width/2+18,height/2,-width/2,height/2-18,-width/2,-height/2+18]).points;
-    const draw = (pressed=false) => {
-      panel.clear();
-      panel.fillStyle(pressed?0x153956:0x071b31,0.94).fillPoints(points,true);
-      panel.lineStyle(primary?12:7,0x20dfff,primary?0.10:0.05).strokePoints(points,true);
-      panel.lineStyle(primary?5:3,0x38cfff,0.28).strokePoints(points,true);
-      panel.lineStyle(primary?2.5:1.5,primary?0xa1ffff:0x7bc6ee,1).strokePoints(points,true);
-    };
-    draw(); const glyph = this.add.graphics(); icon(glyph);
-    container.add([panel,glyph]);
-    const canvas = this.game.canvas.getBoundingClientRect();
-    container.setSize(width, Math.min(82,Math.max(height,44*H/canvas.height))).setInteractive({useHandCursor:true});
-    container.setData('accessible-label',label);
-    container.on('pointerover',()=>draw(true));container.on('pointerout',()=>draw());
-    container.on('pointerdown',()=>{draw(true);audio.unlock();audio.sfx('click');activate();});
+  update(_time: number, delta: number): void {
+    if (!this.motion || !this.animate || !platform.appActive || document.hidden) return;
+    this.seconds += Math.min(delta, 50) / 1000;
+    this.animate(this.seconds);
+  }
+
+  private playControl(activate: () => void): { control: Phaser.GameObjects.Container; halo: Phaser.GameObjects.Image } {
+    const control = this.add.container(0, 0).setSize(232, 70).setName('title-play')
+      .setData('accessible-label', t('play')).setInteractive({ useHandCursor: true });
+    const halo = this.add.image(0, 0, 'glow').setTint(0x41d8ff).setBlendMode(Phaser.BlendModes.ADD)
+      .setDisplaySize(312, 113).setAlpha(0.18).setName('title-play-glow');
+    const panel = this.add.image(0, 0, '__DEFAULT');
+    const glyph = this.add.graphics();
+    const label = text(this, 0, 0, t('play'), 26, '#effbff', undefined, true, 'emphasis');
+    label.setScale(Math.min(1, 132 / label.width));
+    label.x = 14;
+    glyph.setPosition(-label.displayWidth / 2 - 9, 0);
+    glyph.fillStyle(0xf2ffff).fillTriangle(-7, -11, -7, 11, 11, 0);
+    const paint = (state: 'rest' | 'hover' | 'pressed') => paintUiPanel(panel, 232, 70, 'focus', state);
+    paint('rest');
+    control.add([halo, panel, glyph, label]);
+    control.on('pointerover', () => paint('hover'));
+    control.on('pointerout', () => paint('rest'));
+    control.on('pointerdown', () => { paint('pressed'); activate(); });
+    return { control, halo };
   }
 }

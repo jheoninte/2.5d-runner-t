@@ -7,8 +7,6 @@ try {
  await page.goto((process.env.GAME_URL??'http://127.0.0.1:5190')+'/?stage=1&art=2d');
  await page.waitForFunction(()=>window.__game?.scene.isActive('Game'));
  const events=await page.evaluate(async()=>{
-   const {clip}=await import('/src/neon/clip.ts');
-   Object.defineProperty(clip,'supported',{get:()=>false});
    const scene=window.__game.scene.keys.Game;
    const output=[];scene.measurement.send=event=>output.push(event);
    scene.beginPlay();scene.deaths=3;scene.frames=180;

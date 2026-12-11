@@ -8,7 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test tools/game.test.ts tools/robot-motion.test.ts tools/cape.test.ts tools/ten-stage.test.ts tools/next-ten.test.ts tools/terrain-glitch.test.ts tools/challenges.test.ts tools/chapter-three.test.ts tools/celestial.test.ts tools/chapter-four.test.ts tools/chapter-five.test.ts tools/campaign.test.ts tools/analytics.test.ts tools/clip.test.ts",
+    "test": "tsx --test tools/game.test.ts tools/robot-motion.test.ts tools/cape.test.ts tools/ten-stage.test.ts tools/next-ten.test.ts tools/terrain-glitch.test.ts tools/challenges.test.ts tools/chapter-three.test.ts tools/celestial.test.ts tools/chapter-four.test.ts tools/chapter-five.test.ts tools/campaign.test.ts tools/analytics.test.ts",
     "solve": "tsx tools/solve.ts",
     "test:browser": "node tools/browser-check.mjs",
     "test:smoke": "node tools/smoke-test.mjs http://127.0.0.1:5186 --idle 3 --input 6",

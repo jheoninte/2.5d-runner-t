@@ -23,7 +23,6 @@ import {writePlayerPose,type PlayerPose} from '../player-pose';
 import {goalPose} from '../../render/goal-pose';
 import { audio } from '../audio';
 import {SFX_TUNING} from '../sfx-kit';
-import { clip } from '../clip';
 import { haptics } from '../haptics';
 import { platform } from '../platform';
 import { logAnalyticsEvent, trackScreen } from '../analytics';
@@ -33,7 +32,7 @@ import { save, persist } from '../save';
 import { t, lang, TEXT_KEYS } from '../i18n';
 import type { Lang } from '../langs';
 import { fontStack, type TextRole } from '../typography';
-import { text, button, iconButton, drawPauseIcon, drawSoundIcon, drawMenuIcon, drawSettingsIcon, addVideoIcon } from '../ui';
+import { text, button, iconButton, drawPauseIcon, drawSoundIcon, drawMenuIcon, drawSettingsIcon } from '../ui';
 import { showSettings } from '../settings';
 
 type State = 'ready' | 'play' | 'dead' | 'paused' | 'win' | 'break' | 'panel';
@@ -260,7 +259,6 @@ export class GameScene extends Phaser.Scene {
       this.neonAccents=undefined;
       this.studioEffects=undefined;
       this.juiceRenderer?.destroy();this.juiceRenderer=undefined;
-      void clip.stop();
       this.alive = false;
       document.removeEventListener('visibilitychange', onHide);
       window.removeEventListener('blur', onBlur);
@@ -275,7 +273,8 @@ export class GameScene extends Phaser.Scene {
   private configureWorldCamera(art?: NeonStageArt): void {
     const worldCamera = this.cameras.main;
     const uiCamera = this.cameras.add(0, 0, W, VIEW_HEIGHT).setName('hud-camera');
-    const surround = this.add.image(W / 2, H / 2, this.has3DWorld ? 'home-cavern' : 'bg-visit').setDepth(28).setName('cavern-surround');
+    const surround = this.add.image(W / 2, H / 2, this.has3DWorld ? 'home-cavern' : 'bg-visit')
+      .setTint(0xe9e9e9).setDepth(28).setName('cavern-surround');
     const surroundCamera = this.cameras.add().setName('surround-camera');
     const mobile = window.matchMedia(MOBILE_VIEW);
     const useMobile = () => !!art && mobile.matches && !THUMB_MODE;
@@ -682,6 +681,7 @@ export class GameScene extends Phaser.Scene {
         const paintPad = (pressed: boolean) => {
           paintUiPanel(pad, w - 24, h - 24, 'open', pressed ? 'pressed' : 'rest', pressed ? 0x95ffe5 : undefined, 0, true);
           pad.setDisplaySize(pad.displayWidth * faceWidth / (w - 24), pad.displayHeight * faceHeight / (h - 24));
+          pad.setAlpha(this.mobileFrame ? (pressed ? 0.91 : 0.81) : (pressed ? 0.96 : 0.88));
           glyph.setAlpha(pressed ? 0.95 : 0.92).setScale(glyphScale * (pressed ? 0.9 : 1));
           pad.setData('face', { width: faceWidth, height: faceHeight });
         };
@@ -698,13 +698,13 @@ export class GameScene extends Phaser.Scene {
             const cx = x + horizontal / fit, cy = y + height - (insets.bottom + 35) / fit;
             faceWidth = controlWidth / fit; faceHeight = 54 / fit;
             glyphScale = 0.63 / fit;
-            pad.setPosition(cx, cy).setAlpha(0.96); glyph.setPosition(cx, cy);
+            pad.setPosition(cx, cy); glyph.setPosition(cx, cy);
             const hitWidth = faceWidth + 8 / fit, hitHeight = 60 / fit;
             zone.setPosition(cx - hitWidth / 2, cy - hitHeight / 2).setSize(hitWidth, hitHeight);
             hitArea.setTo(hitWidth / 2, hitHeight / 2, hitWidth, hitHeight);
           } else {
             faceWidth = w - 24; faceHeight = h - 24; glyphScale = gscale;
-            pad.setPosition(x0 + w / 2, y0 + h / 2).setAlpha(1); glyph.setPosition(gx, H + TOUCH_HEIGHT / 2);
+            pad.setPosition(x0 + w / 2, y0 + h / 2); glyph.setPosition(gx, H + TOUCH_HEIGHT / 2);
             zone.setPosition(x0, y0).setSize(w, h);
             hitArea.setTo(w / 2, h / 2, w, h);
           }
@@ -808,7 +808,6 @@ export class GameScene extends Phaser.Scene {
     if (this.state !== 'play' && this.state !== 'ready') return;
     this.measurement.end(false, this.frames / 60, this.deaths, 'retry');
     if (this.state === 'play') platform.gameplayStop();
-    void clip.stop();
     this.resetRunEffects();
     this.world.reset();
     this.acc = 0; this.frames = 0; this.jumpQueued = false; this.resumeMode = false;
@@ -822,11 +821,6 @@ export class GameScene extends Phaser.Scene {
     this.measurement.start(this.idx + 1);
     if (!this.resumeMode) this.achievementAttempt = { spring: false, key: false, gravity: false, portal: false };
     this.state = 'play';
-    if (this.resumeMode) clip.resume();
-    else clip.start(this.game.canvas, platform.native, callback => {
-      this.game.events.on(Phaser.Core.Events.POST_RENDER, callback);
-      return () => this.game.events.off(Phaser.Core.Events.POST_RENDER, callback);
-    });
     this.resumeMode = false;
     this.tweens.killTweensOf(this.hint);
     this.tweens.add({ targets: this.hint, alpha: 0, duration: 400 });
@@ -1332,30 +1326,21 @@ export class GameScene extends Phaser.Scene {
     this.burst(w.x + PW / 2, w.y + PH / 2, impact ? COL.red : COL.purple, 12, 200);
     this.syncWorld(0);
 
-    // short-form moment: slow-mo + a taunt that names what just killed you (this is what ends up in the clip)
+    // A short slow-motion beat and a taunt identify the death cause.
     const taunt = this.trackFx(text(this, W / 2, 190, this.tauntFor(w.deathCause), 52, '#ffb3dc', '#ff3da6').setDepth(35));
     if (!this.reducedMotion) {
       taunt.setScale(0.8);
       this.tweens.add({ targets: taunt, scale: 1, duration: 120, ease: 'Back.easeOut' });
     }
     this.time.timeScale = 0.35; this.tweens.timeScale = 0.35;
-    this.runLater(190, (isCurrent) => {          // ~0.55s of real time at 0.35x: quick respawn, still a readable beat
-      void (async () => {
-        this.time.timeScale = 1; this.tweens.timeScale = 1;
-        taunt.destroy();
-        this.ceremony?.destroy(); this.ceremony = undefined;
-        const stopped = clip.stop();  // end the clip here, before any ad break or restart screen
-        if (!isCurrent()) return;
-        this.leaveTombstone();
-        const trouble = this.deaths >= TROUBLE_PANEL_EVERY && this.deaths % TROUBLE_PANEL_EVERY === 0;
-        if (trouble) {
-          await stopped;              // the clip must be ready before the panel offers it
-          if (!isCurrent()) return;
-          this.showTroublePanel();
-        } else {
-          void this.restart(true);
-        }
-      })();
+    this.runLater(190, () => {          // ~0.55s of real time at 0.35x
+      this.time.timeScale = 1; this.tweens.timeScale = 1;
+      taunt.destroy();
+      this.ceremony?.destroy(); this.ceremony = undefined;
+      this.leaveTombstone();
+      const trouble = this.deaths >= TROUBLE_PANEL_EVERY && this.deaths % TROUBLE_PANEL_EVERY === 0;
+      if (trouble) this.showTroublePanel();
+      else void this.restart(true);
     });
   }
 
@@ -1403,19 +1388,6 @@ export class GameScene extends Phaser.Scene {
       case 'fake': return t('tauntFake');
       default: return t('tauntVoid');
     }
-  }
-
-  private async saveClip(): Promise<void> {
-    const msg = t(this.tombsMade > 0 ? 'shareTextTomb' : 'shareText')
-      .replace('{n}', String(this.deaths)).replace('{k}', String(this.tombsMade)).replace('{lv}', this.meta.name[lang]);
-    const r = await clip.save(`neon-trickster-level${this.idx + 1}`, msg);
-    if (!this.alive) return;
-    const toast = text(this, W / 2, H - 90, r === 'fail' ? t('clipFail') : t('clipDone'), 26, '#ffffff', r === 'fail' ? '#ff4d5e' : '#38ff9c').setDepth(50);
-    this.tweens.add({ targets: toast, alpha: 0, delay: 1400, duration: 500, onComplete: () => toast.destroy() });
-  }
-
-  private clipButton(): { label: string; color: number; fn: () => void; video?: boolean }[] {
-    return clip.supported && clip.has ? [{ label: t('clipSave'), color: COL.mint, video: true, fn: () => void this.saveClip() }] : [];
   }
 
   private async restart(afterDeath = false, noAd = false): Promise<void> {
@@ -1471,16 +1443,13 @@ export class GameScene extends Phaser.Scene {
     }
 
     const last = this.idx >= LEVELS.length + (this.previewContent?UPCOMING_LEVELS.length:0) - 1;
-    this.runLater(CLEAR.hold, async (isCurrent) => {
-      await clip.stop();
-      if (!isCurrent()) return;
+    this.runLater(CLEAR.hold, () => {
       this.ceremony?.destroy(); this.ceremony = undefined;
       this.showPanel(t('complete'), [`${t('time')}: ${secs.toFixed(1)}s     ${t('deaths')}: ${this.deaths}`, this.tombsMade > 0 ? `${t('tombs')}: ${this.tombsMade}` : '', last && !fiveStagePreview ? t('more') : ''], [
         last
           ? { label: t('menu'), color: COL.cyan, fn: () => this.toMenu() }
           : { label: t('next'), color: 0x39ffa2, primary: true, fn: () => void this.goNext(this.idx + 1) },
         { label: t('replay'), color: COL.yellow, fn: () => void this.replay() },
-        ...this.clipButton(),
         ...(last ? [] : [{ label: t('menu'), color: COL.cyan, fn: () => this.toMenu() }]),
       ]);
     });
@@ -1545,7 +1514,6 @@ export class GameScene extends Phaser.Scene {
     this.state = 'panel';
     this.showPanel(t('tough'), [`${t('deaths')}: ${this.deaths}`], [
       { label: t('retry'), color: COL.green, primary:true, fn: () => void this.restart(true) },
-      ...this.clipButton(),
       { label: t('menu'), color: COL.cyan, fn: () => this.toMenu() },
     ]);
   }
@@ -1585,7 +1553,6 @@ export class GameScene extends Phaser.Scene {
     this.resetTouch();
     this.jumpQueued = false; this.jumpPrev = false;
     this.input.keyboard?.resetKeys();
-    clip.pause();
     platform.gameplayStop();
     this.showPanel(t('paused'), [], [
       { label: t('resume'), color: COL.green, primary:true, fn: () => void this.resume() },
@@ -1631,7 +1598,7 @@ export class GameScene extends Phaser.Scene {
     this.setHint(t('resumeHint'), true);
   }
 
-  private showPanel(title: string, lines: string[], buttons: { label: string; color: number; fn: () => void; ad?: boolean; video?: boolean; primary?: boolean }[]): void {
+  private showPanel(title: string, lines: string[], buttons: { label: string; color: number; fn: () => void; primary?: boolean }[]): void {
     this.hidePanel();
     const c = this.add.container(0, 0).setDepth(40);
     const dim = this.add.rectangle(W / 2, H / 2, W, H, 0x050720, this.state === 'win' || this.state === 'panel' ? 0 : 0.62).setInteractive();
@@ -1684,7 +1651,6 @@ export class GameScene extends Phaser.Scene {
     y += buttonMargin;
     for (const b of buttons) {
       const btn = button(this, W / 2, y + buttonHeight / 2, buttonWidth, buttonHeight, b.label, b.fn, b.color, (compact ? 17 : 29) * unit, b.primary);
-      if (b.video) addVideoIcon(this, btn, buttonWidth);
       c.add(btn);
       y += buttonHeight + gap;
     }

@@ -4,15 +4,27 @@ import { save, persist } from './save';
 import {SfxPlayer,SFX_KIT,SFX_TUNING,type SfxName} from './sfx-kit';
 
 type Wave = OscillatorType;
-const STAGE_TRACKS = ['stage1', 'stage2', 'stage3', 'stage4'] as const;
+const STAGE_TRACKS = ['stage1', 'stage2', 'stage3', 'stage4', 'neonRiff1', 'neonRiff2', 'neonRiff3', 'neonRiff4'] as const;
 type StageTrack = typeof STAGE_TRACKS[number];
 export type TrackName = 'menu' | StageTrack;
-const TRACK_FILE: Record<TrackName, string> = { menu: 'bgm_menu.mp3', stage1: 'bgm_stage_1.mp3', stage2: 'bgm_stage_2.mp3', stage3: 'bgm_stage_3.mp3', stage4: 'bgm_stage_4.mp3' };
+const TRACK_FILE: Record<TrackName, string> = {
+  menu: 'bgm_menu.mp3',
+  stage1: 'bgm_stage_1.mp3',
+  stage2: 'bgm_stage_2.mp3',
+  stage3: 'bgm_stage_3.mp3',
+  stage4: 'bgm_stage_4.mp3',
+  neonRiff1: 'bgm_neon_riff_1.mp3',
+  neonRiff2: 'bgm_neon_riff_2.mp3',
+  neonRiff3: 'bgm_neon_riff_3.mp3',
+  neonRiff4: 'bgm_neon_riff_4.mp3',
+};
 // A single audio transport survives retries; each different stage draws a new song.
 const TRACK_GAIN_MENU = 0.3;
 const TRACK_LOWPASS_HZ = 1800;
 const FADE = 0.9;
 const MODE_EXIT_FADE = 0.025;
+const BACKGROUND_FADE_OUT = 0.045;
+const FOREGROUND_FADE_IN = 0.12;
 type PlayingTrack = { name: TrackName; src: AudioBufferSourceNode; gain: GainNode; started: number; duration: number; modeStopped?: boolean };
 
 class AudioEngine {
@@ -36,11 +48,13 @@ class AudioEngine {
   private noise!: AudioBuffer;
   private suspended = false;
   private background = false;
+  private fadeOutTimer?: ReturnType<typeof setTimeout>;
   private recovering = false;
   private recoveryPending = false;
   muted = save.muted;
   private effects=new Set<AudioScheduledSourceNode>();
   stopEffects():void {
+    if (this.fadeOutTimer !== undefined) return;
     for(const source of this.effects){try{source.stop();}catch{/* already ended */}}this.effects.clear();
     this.kit?.reset();
     this.focusUntil=0;this.focusDepth=1;
@@ -50,6 +64,7 @@ class AudioEngine {
 
   /** Must be called from a user gesture. Safe to call repeatedly. */
   unlock(): void {
+    if (this.background || this.suspended || this.fadeOutTimer !== undefined) return;
     if (!this.ctx) {
       const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       if (!AC) return;
@@ -79,7 +94,7 @@ class AudioEngine {
 
   /** WebKit can report `interrupted` after an audio-session interruption. Retry on gestures too. */
   private recover(fromGesture = false): void {
-    if (!this.ctx || this.suspended || this.background) return;
+    if (!this.ctx || this.suspended || this.background || this.fadeOutTimer !== undefined) return;
     // A resume started outside a gesture may remain pending across a suspend/resume
     // race. Do not let that promise swallow the next real gesture's resume call.
     if (this.recovering && !fromGesture) { this.recoveryPending = true; return; }
@@ -93,38 +108,72 @@ class AudioEngine {
   }
 
   setBackground(background: boolean): void {
+    if (this.background === background) return;
     this.background = background;
-    if(background)this.stopEffects();
     this.syncSuspension();
   }
 
   private applyMute(): void {
     if (!this.ctx) return;
-    this.master.gain.value = this.muted || this.suspended || this.background ? 0 : 1;
+    const gain = this.master.gain;
+    gain.cancelScheduledValues(this.ctx.currentTime);
+    gain.setValueAtTime(this.muted || this.suspended || this.background ? 0 : 1, this.ctx.currentTime);
   }
 
   setMuted(m: boolean): void {
     this.muted = m;
-    if(m)this.stopEffects();
     save.muted = m;
     persist();
+    if (this.fadeOutTimer !== undefined) return;
     this.applyMute();
+    if (m) this.stopEffects();
   }
 
   /** Used while an ad is playing. */
   setSuspended(s: boolean): void {
+    if (this.suspended === s) return;
     this.suspended = s;
-    if(s)this.stopEffects();
     this.syncSuspension();
   }
 
   private syncSuspension(): void {
-    this.applyMute();
-    if (this.ctx) {
-      if (this.suspended || this.background) {
-        void this.ctx.suspend().catch(() => {}).then(() => this.recover());
-      } else this.recover();
+    const ctx = this.ctx;
+    if (!ctx || ctx.state === 'closed' || this.fadeOutTimer !== undefined) return;
+    const gain = this.master.gain;
+    const now = ctx.currentTime;
+    if (typeof gain.cancelAndHoldAtTime === 'function') gain.cancelAndHoldAtTime(now);
+    else {
+      const current = gain.value;
+      gain.cancelScheduledValues(now);
+      gain.setValueAtTime(current, now);
     }
+    if (!this.suspended && !this.background) {
+      gain.linearRampToValueAtTime(this.muted ? 0 : 1, now + FOREGROUND_FADE_IN);
+      this.recover();
+      return;
+    }
+
+    const end = now + BACKGROUND_FADE_OUT;
+    const finish = () => {
+      // JS timers can fire before the ramp has rendered, or after WebKit has already stopped the clock.
+      if (this.fadeOutTimer !== undefined && ctx.state === 'running' && ctx.currentTime < end) {
+        this.fadeOutTimer = setTimeout(finish, Math.ceil((end - ctx.currentTime) * 1000));
+        return;
+      }
+      this.fadeOutTimer = undefined;
+      gain.cancelScheduledValues(ctx.currentTime);
+      gain.setValueAtTime(0, ctx.currentTime);
+      this.stopEffects();
+      if (this.suspended || this.background) {
+        if (ctx.state !== 'closed') void ctx.suspend().catch(() => {}).then(() => this.recover());
+      } else this.syncSuspension();
+    };
+    if (ctx.state !== 'running' || this.muted) {
+      finish();
+      return;
+    }
+    gain.linearRampToValueAtTime(0, end);
+    this.fadeOutTimer = setTimeout(finish, BACKGROUND_FADE_OUT * 1000);
   }
 
   private tone(freq: number, dur: number, type: Wave, vol: number, when = 0, slideTo?: number, bus?: GainNode): void {
@@ -164,7 +213,7 @@ class AudioEngine {
   }
 
   sfx(name: SfxName, strength = 1): void {
-    if (!this.ctx || this.muted || this.suspended || this.background) return;
+    if (!this.ctx || this.muted || this.suspended || this.background || this.fadeOutTimer !== undefined) return;
     if(SFX_TUNING.enabled){
       this.kit??=new SfxPlayer(this.ctx,this.sfxBus,this.noise);
       if(this.kit.play(name,strength)&&SFX_TUNING.musicDucking&&SFX_KIT[name].duck<1&&this.musicFocus){

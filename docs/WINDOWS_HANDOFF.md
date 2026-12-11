@@ -88,3 +88,32 @@ node_modules, dist, artifacts, Archive/IPA, 실제 기기·브라우저 캡처, 
 ## 푸시 직전 검증
 
 70개 단위 테스트, 타입 검사, 프로덕션 빌드가 통과했다. Git에 넣을 파일만 별도 빈 폴더로 추출해 새 npm ci와 프로덕션 빌드를 다시 성공시켰다. 해당 폴더에는 기존 node_modules, Firebase plist 또는 로컬 산출물이 없었다. 이 검증은 macOS에서 수행했으며 Windows 실기동 확인을 대신하지 않는다.
+
+## 최신 인수인계 — 2026-12-11
+
+이 절은 위의 초기 배포 기록보다 우선한다. 최신 소스는 `codex/trapzero-game-center`이며 이번 인수인계에서 기본 브랜치 `codex/foundation`에도 반영한다.
+
+- Windows 최신 작업 커밋: `3b0310b`. 애니메이션 타이틀, 새 BGM, 모바일 전폭·안전 영역·카메라, 녹화 제거, 열 상태에 따른 렌더 주기 및 유휴 잠금 제어를 포함한다.
+- Game Center 명세: [GAME_CENTER_ACHIEVEMENTS.md](GAME_CENTER_ACHIEVEMENTS.md). 독립 앱의 업적 12개를 App Store Connect에 등록했다. 총 350점, 숨김 4개, 모두 단회 달성, 한국어·영어 문구 및 업적 PNG를 연결했다. 공개 출시 심사는 아직 제출하지 않았다.
+- GameKit Capacitor 플러그인과 로컬 획득·재보고 코드는 소스에 포함된다. 서명된 Archive에서 `com.apple.developer.game-center=true`를 확인했다. 타이틀의 업적 기능은 이 독립 앱의 Game Center를 사용한다.
+- 최신 배포: **1.0 (2026121103)**. TestFlight 처리 완료 후 **Owner** 내부 그룹(소유자 1명)에 연결했고 **테스트 중** 상태를 확인했다. 다음 업로드는 이보다 높은 빌드 번호를 사용한다. 저장된 Xcode 설정의 번호와 실제 업로드 번호가 다를 수 있으므로 Archive 시 명시한다.
+- macOS 검증: 일반 테스트 69개 + 업적 전용 테스트 2개, 타입 검사·solver·프로덕션 빌드·iOS 서명 Archive·업로드 통과. 브라우저 전체 진단 재실행은 18개 통과, 타이틀은 세 화면 크기에서 통과했다. 일시정지 직후 R 입력 대기는 앞선 실행에서 간헐적으로 시간 초과했다.
+- 음향 수명 주기 검사는 기본 실행에서 통과했으나 Metal 실행에서는 빠른 비활성/활성 전환 후 같은 BGM 객체 유지 검사가 실패했다. 오디오 컨텍스트는 running으로 복귀하고 효과음은 정리됐다. 실제 iPhone에서 BGM 연속성과 복귀 동작을 확인해야 한다.
+- 실제 Game Center 로그인·업적 획득·오프라인 재접속·계정 전환의 종단 검증은 실기기에서 남아 있다. 자동 테스트나 서버 등록 완료를 실기기 검증으로 해석하지 않는다.
+- 공개 출시 전: 장시간 실기기 성능·발열·터치 확인, 스토어 스크린샷/설명/지원 URL/개인정보처리방침/연령 등급/수집 정보, 판매 국가·가격 확인 및 Game Center 업적 포함 심사 제출이 남아 있다.
+
+추가 업적 테스트:
+
+```powershell
+node --import tsx --test tools/achievements.test.ts
+```
+
+Windows 작업을 시작할 때:
+
+```powershell
+git fetch origin
+git switch codex/foundation
+git pull --ff-only
+npm ci
+npm run dev -- --port 5190
+```

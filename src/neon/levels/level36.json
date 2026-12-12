@@ -33,20 +33,16 @@
     "#...............#.......##FF#..#",
     "#...............#..............#",
     "#...............#..............#",
+    "#...............#....K.........#",
+    "#...............#..####........#",
     "#...............#..............#",
-    "#...............#..............#",
-    "#...............#..............#",
-    "#..P....K....a..#...E..........#",
+    "#..P.........a..#...E..........#",
     "###############.#.######.......#",
     "#...............#.......^^^^^^^#",
     "#...............#.......########"
   ],
   "zones": [],
   "route": [
-    [
-      8,
-      14
-    ],
     [
       12,
       14
@@ -56,30 +52,67 @@
       7
     ],
     [
+      21,
+      11
+    ],
+    [
       20,
       14
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
-  "noTombCells": [],
+  "noTombCells": [
+    [
+      19,
+      11
+    ],
+    [
+      20,
+      11
+    ],
+    [
+      21,
+      11
+    ],
+    [
+      22,
+      11
+    ],
+    [
+      24,
+      7
+    ],
+    [
+      25,
+      7
+    ],
+    [
+      26,
+      7
+    ],
+    [
+      27,
+      7
+    ]
+  ],
   "design": {
-    "structure": "portal-brake-and-drop",
+    "structure": "portal-landing-and-inward-key",
     "chapter": 8,
     "lesson": "introduce",
     "spatialProfile": "offset-ledges",
-    "decision": "Brake on the permanent inner corner and commit to the inward drop before the outer rim disappears",
+    "decision": "Brake after teleporting, then drop inward twice. The bright goal and the key occupy different landing heights.",
     "signature": {
-      "route": "portal-brake-and-drop",
+      "route": "portal-landing-and-inward-key",
       "primaryMechanic": "portal",
       "secondaryMechanics": [
-        "spikes",
+        "triggered-crumble",
         "keys",
-        "triggered-crumble"
+        "spikes"
       ],
-      "trick": "The high arrival keeps momentum and its marked outer rim starts cracking after arrival",
-      "decision": "Brake on the permanent inner corner and commit to the inward drop before the outer rim disappears",
-      "retryChange": "The original inward drop remains usable after the cracked outer tiles are gone"
+      "trick": "The key is inside the far room on the shelf beneath the inner edge. The high arrival retains horizontal momentum.",
+      "decision": "Brake after teleporting, then drop inward twice. The bright goal and the key occupy different landing heights.",
+      "retryChange": "Turn toward the wall on arrival, not toward the cracking outer rim and spike bed."
     }
   },
   "bindings": [

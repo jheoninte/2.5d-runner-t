@@ -30,10 +30,10 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#.........L....................#",
-    "#.........L....................#",
-    "#.........L...K...........E....#",
-    "#.........L#######...###########",
+    "#.........L...............E....#",
+    "#.........L.............########",
+    "#.........L...K.....DDD........#",
+    "#.........L#######D#D..........#",
     "#.........L....................#",
     "#.........L....................#",
     "#..P......L....................#",
@@ -56,58 +56,90 @@
       10
     ],
     [
-      26,
+      19,
       10
+    ],
+    [
+      21,
+      9
+    ],
+    [
+      26,
+      8
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
   "noTombCells": [
     [
-      10,
-      8
-    ],
-    [
-      10,
-      9
-    ],
-    [
-      10,
+      17,
       10
     ],
     [
-      10,
-      11
+      18,
+      10
     ],
     [
-      10,
-      12
+      19,
+      10
     ],
     [
-      10,
-      13
+      20,
+      10
     ],
     [
-      10,
-      14
+      21,
+      10
+    ],
+    [
+      22,
+      10
+    ],
+    [
+      19,
+      9
+    ],
+    [
+      20,
+      9
+    ],
+    [
+      21,
+      9
+    ],
+    [
+      22,
+      9
+    ],
+    [
+      23,
+      9
+    ],
+    [
+      24,
+      9
+    ],
+    [
+      25,
+      9
     ]
   ],
   "design": {
-    "structure": "timed-spring-viaduct",
+    "structure": "spring-window-to-staggered-terraces",
     "chapter": 14,
     "lesson": "introduce",
     "spatialProfile": "split-level",
-    "decision": "Read the column from the permanent spring approach, then steer onto the wide key balcony",
+    "decision": "Time the launch across the laser, then stop on stone to read the upper platform before the exit jump.",
     "signature": {
-      "route": "timed-spring-viaduct",
+      "route": "spring-window-to-staggered-terraces",
       "primaryMechanic": "spring",
       "secondaryMechanics": [
-        "laser",
-        "keys"
+        "timed-laser",
+        "offset-phase-platforms"
       ],
-      "trick": "The tall column cannot be avoided by jumping higher; the launch needs a clear flight interval",
-      "decision": "Read the column from the permanent spring approach, then steer onto the wide key balcony",
-      "retryChange": "Wait before contacting the spring instead of trying to brake inside the beam"
+      "trick": "The spring crossing lands on a low viaduct. Its last stone pad is a staging point for the higher blinking terrace.",
+      "decision": "Time the launch across the laser, then stop on stone to read the upper platform before the exit jump.",
+      "retryChange": "Treat the laser and the high terrace as separate timing decisions."
     }
   },
   "bindings": [],

@@ -32,12 +32,12 @@
     "#..............................#",
     "#..............................#",
     "#....E..................b......#",
-    "#..##########DDDDDDDDD########.#",
+    "#..##########DDD>>>DDD########.#",
     "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#...P.....................K..a.#",
-    "########DDDDDDDDDDD#############",
+    "#.........................K....#",
+    "#.......................#####..#",
+    "#...P........................a.#",
+    "########DDDDD##DDDD#############",
     "#..............................#",
     "################################"
   ],
@@ -52,8 +52,12 @@
       14
     ],
     [
-      26,
+      19,
       14
+    ],
+    [
+      26,
+      12
     ],
     [
       29,
@@ -64,7 +68,7 @@
       9
     ],
     [
-      22,
+      20,
       9
     ],
     [
@@ -80,34 +84,107 @@
   "schemaVersion": 1,
   "noTombCells": [
     [
-      4,
-      16
+      8,
+      14
     ],
     [
-      26,
-      16
+      9,
+      14
     ],
     [
-      29,
-      16
+      10,
+      14
+    ],
+    [
+      11,
+      14
+    ],
+    [
+      12,
+      14
+    ],
+    [
+      13,
+      14
+    ],
+    [
+      14,
+      14
+    ],
+    [
+      15,
+      14
+    ],
+    [
+      16,
+      14
+    ],
+    [
+      17,
+      14
+    ],
+    [
+      18,
+      14
+    ],
+    [
+      13,
+      9
+    ],
+    [
+      14,
+      9
+    ],
+    [
+      15,
+      9
+    ],
+    [
+      16,
+      9
+    ],
+    [
+      17,
+      9
+    ],
+    [
+      18,
+      9
+    ],
+    [
+      19,
+      9
+    ],
+    [
+      20,
+      9
+    ],
+    [
+      21,
+      9
+    ],
+    [
+      22,
+      9
     ]
   ],
   "design": {
-    "structure": "clock-bridge-portal-loop",
+    "structure": "paired-clock-bridges-with-opposing-tread",
     "chapter": 12,
     "lesson": "twist",
     "spatialProfile": "return-spur",
-    "decision": "Retrieve the lower key, then observe the upper return bridge from its permanent bank",
+    "decision": "Climb off the lower route for the key, take the portal and choose the takeoff point while the belt pushes the other way.",
     "signature": {
-      "route": "clock-bridge-portal-loop",
-      "primaryMechanic": "blinking-floor",
+      "route": "paired-clock-bridges-with-opposing-tread",
+      "primaryMechanic": "periodic-floor",
       "secondaryMechanics": [
         "portal",
-        "keys"
+        "opposing-conveyor",
+        "elevated-key"
       ],
-      "trick": "The portal leads to a second bridge whose phase differs from the lower outward route",
-      "decision": "Retrieve the lower key, then observe the upper return bridge from its permanent bank",
-      "retryChange": "If the upper crossing is missed, loop through the lower portal instead of chasing a vanished landing"
+      "trick": "A stone bank splits the outbound phases. The return bridge interrupts two differently timed sections with an opposing belt.",
+      "decision": "Climb off the lower route for the key, take the portal and choose the takeoff point while the belt pushes the other way.",
+      "retryChange": "Use the left edge of the tread only while the next disappearing segment is available."
     }
   },
   "bindings": [],

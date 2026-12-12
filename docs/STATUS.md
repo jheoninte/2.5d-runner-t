@@ -1,3 +1,45 @@
+# Chapter 91–100 trap and route revision — 2026-12-12
+
+- The spring and summit rooms now use key-triggered cracks at takeoff points, shorter beam openings, an uneven conveyor stair with a falling rock, and a drop that requires steering sideways before reaching the spike floor. Portal approaches add a two-stage ascent and a downward jump beneath an inverted ceiling lip.
+- The final rooms add a second fleeing-door retreat, a ceiling baffle guarded by two key-triggered teeth, a false runway with a catch shelf, and a false exit behind a trapped portal approach. The hundredth room ends with two timed launches and an arrival bank from which to read the last beam and jump the broken seam.
+- Launch content revision 21 uses existing deterministic rules and art. All ten revised rooms have fresh zero-death input witnesses, and all ten prior witnesses fail on the new layouts. Removing the lateral correction in 93 or the waiting inputs in 100 gives a verified death at the corresponding trap. Replay inputs are in `tools/witnesses-51-150.json` and browser captures are in `artifacts/chapter-91-100-refresh/`. Human playtesting remains open.
+
+# Chapter 81–90 trap and route revision — 2026-12-12
+
+- The mirror rooms add a failing seam at the control boundary, false banks and a key-triggered gap on the return, a revealing bridge with a collapsing edge, a portal crossing with an armed return beam, and a rocky descent to an offset key shelf.
+- The mirage rooms make the apparent upper road a decoy, lower the true route through an armed passage, break the summit approach behind the pickup, force a controlled drop on the safe side of a sealed floor, and finish with a return portal above a failing landing and a timed jump from the recovery shelf.
+- Launch content revision 20 uses existing deterministic rules and existing art. The original inputs no longer win the revised ten rooms. Fresh ordinary inputs clear all ten without deaths or retained shells. Removing the timed wait in either 84 or 90 results in a collision at the active beam. Inputs are in `tools/witnesses-51-150.json` and review captures are in `artifacts/chapter-81-90-refresh/`. Human playtesting remains open.
+
+# Chapter 71–80 puzzle revision — 2026-12-12
+
+- The fleeing-door rooms now vary the return route through a crumbling ridge, a raised key over a timed low corridor, a lower catch shelf, a third retreat past a falling rock, and a spring ascent to a revealed roof.
+- The gravity rooms add a lowered ceiling lip, a laser with both a timed ceiling route and an inverted jump below the active beam, a key-triggered conveyor reversal across a ground gap, an overhang to clear in both directions, and a two-gate finale with a collapsing landing.
+- Launch content revision 19 uses the existing deterministic rules. Fresh ordinary inputs clear all ten rooms without deaths or retained shells. Level 77 also has a verified alternate input trace under the active beam. Witnesses are in `tools/witnesses-51-150.json` and review captures are in `artifacts/chapter-71-80-refresh/`. Human difficulty and enjoyment remain open for playtest.
+
+# Chapter 61–70 puzzle revision — 2026-12-12
+
+- The next ten launch rooms use a spring exit from a key basin, a collapsing shaft to an upper balcony, a reverse-control bridge, an inverted three-key relay, and a choice of belt and upper routes. The light towers add two terrace phases after a spring launch, a falling-rock approach and lower exit, a gap between opposite-phase curtains, a double crossing for a fleeing door, and an inverted vault followed by a spring and second portal.
+- Fresh ordinary inputs clear all ten without a death or retained shell. Former clear inputs no longer finish these revisions. Fixed idle, right-only and periodic right-jump inputs win zero rooms in either version. The 68 witness descends through the curtain gap and the 69 witness waits during the live return phase before completing the double crossing.
+- Launch content revision 18 uses the existing deterministic rules and solver. Witnesses are in `tools/witnesses-51-150.json`, and comparison traces and desktop/mobile captures are in `artifacts/chapter-61-70-refresh/`. Human difficulty and enjoyment remain open for playtest.
+
+# Chapter 51–60 puzzle revision — 2026-12-12
+
+- The next ten rooms alternate fragile spans with permanent takeoff points, add a high spring-only return, a lower bypass under a disabled beam, and a staged collapse during a two-hop door chase. The clock rooms add a deliberate drop into a recovery portal, a basin key and spring exit, an opposing belt, offset stair phases, and a gated waterfall ending in a key-triggered drop to a portal.
+- Fresh inputs replay cleanly through all ten rooms. The prior 54 input remains valid and nine other prior clears fail to finish the revisions. Idle, fixed right and fixed-cadence right-and-jump win zero of ten in both versions. The campaign tests exercise the intended mechanisms, including all three wave steps in 55, the basin key and spring in 57, and the timed beam crossing and drop in 60.
+- The launch content revision is 17. Simulation and solver rules retain their existing contracts. Witnesses are in `tools/witnesses-51-150.json`. Comparison traces and browser captures are in `artifacts/chapter-51-60-refresh/`. Human difficulty and enjoyment remain open for playtest.
+
+# Chapter 41–50 puzzle revision — 2026-12-12
+
+- The next ten launch rooms now have staggered key access, a ravine spring catch, either-order conveyor routing, a one-way bridge and portal shortcut, and asymmetric summits with an inverted key vault. The laser rooms introduce an elevated return, a transfer of danger to the basin, two opposing windows, a reversed conveyor approach, and a finale with separate outward and elevated return portal pairs.
+- Fresh ordinary-input witnesses clear all ten without a death or retained shell. Stage 43 has a clean witness for each key order. The old clear inputs still work on 42 and 46 and fail to finish the other eight revisions. Idle, fixed right and fixed-cadence right-and-jump win zero of ten in either version.
+- Launch content revision 16 uses existing simulation and solver rules. Witnesses are in `tools/witnesses-41-50.json`. Comparison traces and browser captures are in `artifacts/chapter-41-50-refresh/`. Human difficulty and enjoyment remain open for playtest.
+
+# Chapter 31–40 puzzle revision — 2026-12-12
+
+- Reworked ten launch levels with the existing deterministic stage vocabulary. Stage 30 remains the lead-in. The chapter now covers controlled drops, a periodic landing, an underpass that collapses behind the player, falling-rock bait, a three-stop door chase, portal braking, reversed controls, an inverted key shelf, a timed laser bulkhead, and a two-key portal loop.
+- Fresh inputs clear all ten rooms without a death or a retained shell. Prior winning inputs stop short or fail on all ten revisions. Idle, hold-right and fixed-cadence right-and-jump policies win zero of ten in either version. The stage 39 old route dies as the beam activates at phase 32. A fresh run waits on the permanent bank and crosses after the cycle resets.
+- The launch content revision is 15. Level IDs, ordinary controls, physics and solver rules carry through. Human difficulty and enjoyment are open for playtest. Witnesses are in `tools/witnesses-31-40.json`. Browser captures and comparison traces are in `artifacts/chapter-31-40-refresh/`.
+
 # Owner-authorized GitHub source handoff — 2026-12-10
 
 - Owner explicitly requests the complete source on GitHub for building on a MacBook. Prepared the first commit on existing codex/foundation for origin jheoninte/2.5d-runner-t; the remote had no refs at preflight. All active150stage source/data, renderer/UI, runtime art/audio/fonts/licenses, tests/fixtures and retained inactive Godot source are included. Build/dependency/cache/test-output directories, credentials and comparison-only art references are excluded. No runtime secret required.

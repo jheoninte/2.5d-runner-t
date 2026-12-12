@@ -37,9 +37,9 @@
     "#..b............L..............#",
     "#.###...........L..............#",
     "#.EGP...........L......K.......#",
-    "#########DDDD##DDDD#############",
-    "#..........a...................#",
-    "#############..................#"
+    "#########DDDD##DDDD#qqq#########",
+    "#.............a................#",
+    "#######################........#"
   ],
   "zones": [],
   "route": [
@@ -61,19 +61,15 @@
     ],
     [
       20,
-      14
+      16
     ],
     [
       14,
-      14
+      16
     ],
     [
-      13,
-      14
-    ],
-    [
-      7,
-      14
+      3,
+      12
     ],
     [
       2,
@@ -84,55 +80,149 @@
   "schemaVersion": 1,
   "noTombCells": [
     [
-      16,
-      11
+      9,
+      14
     ],
     [
-      16,
-      12
+      10,
+      14
     ],
     [
-      16,
-      13
+      11,
+      14
+    ],
+    [
+      12,
+      14
+    ],
+    [
+      13,
+      14
+    ],
+    [
+      14,
+      14
+    ],
+    [
+      15,
+      14
     ],
     [
       16,
       14
     ],
     [
-      2,
+      17,
+      14
+    ],
+    [
+      18,
+      14
+    ],
+    [
+      19,
+      14
+    ],
+    [
+      20,
+      14
+    ],
+    [
+      21,
+      14
+    ],
+    [
+      22,
+      14
+    ],
+    [
+      18,
       16
     ],
     [
-      3,
+      19,
       16
     ],
     [
-      4,
+      20,
+      16
+    ],
+    [
+      21,
+      16
+    ],
+    [
+      22,
       16
     ]
   ],
   "design": {
-    "structure": "blink-bridge-mid-island-clock",
+    "structure": "clock-island-to-low-return-port",
     "chapter": 12,
     "lesson": "introduce",
     "spatialProfile": "return-spur",
-    "decision": "Settle on the island before choosing a joint floor-and-beam window in each direction",
+    "decision": "Use the middle island to read the clocks, then drop below the bridge and re-enter from the lower corridor.",
     "signature": {
-      "route": "blink-bridge-mid-island-clock",
-      "primaryMechanic": "blinking-floor",
+      "route": "clock-island-to-low-return-port",
+      "primaryMechanic": "periodic-floor",
       "secondaryMechanics": [
-        "keys",
-        "recovery-portal",
-        "laser"
+        "laser",
+        "tripwire",
+        "portal"
       ],
-      "trick": "The permanent middle island separates two floor phases and the second span has a visible beam clock",
-      "decision": "Settle on the island before choosing a joint floor-and-beam window in each direction",
-      "retryChange": "A newly visible first span is not a promise about the second span; use the island and recovery portal"
+      "trick": "The far key opens a drop pocket behind the second clock bridge. The old recovery portal doubles as the planned return.",
+      "decision": "Use the middle island to read the clocks, then drop below the bridge and re-enter from the lower corridor.",
+      "retryChange": "When the high route disappears, look at the portal below the middle island."
     }
   },
-  "bindings": [],
-  "triggers": [],
+  "bindings": [
+    {
+      "id": "far-key",
+      "type": "key",
+      "cell": [
+        23,
+        14
+      ]
+    },
+    {
+      "id": "drop-pocket",
+      "type": "tripwire",
+      "cells": [
+        [
+          20,
+          15
+        ],
+        [
+          21,
+          15
+        ],
+        [
+          22,
+          15
+        ]
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "open-return-pocket",
+      "condition": {
+        "event": "collectKey",
+        "key": "far-key"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "tripFloor",
+          "target": "drop-pocket",
+          "delayTicks": 1
+        }
+      ]
+    }
+  ],
   "lasers": [
     {
       "id": "second-span-clock",

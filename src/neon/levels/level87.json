@@ -30,13 +30,13 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#..............................#",
+    "#.......................L......#",
     "#.......................L......#",
     "#...................K...L......#",
-    "#...............##HHHHH##......#",
+    "#...............##HHHHFF#......#",
     "#.........K....................#",
     "#.......#####..................#",
-    "#..P........................E..#",
+    "#..P......................S.E..#",
     "########NNNNNNNNNNNNNNNNN#######",
     "#..............................#",
     "#.......#######B#########......#"
@@ -56,6 +56,14 @@
       10
     ],
     [
+      22,
+      10
+    ],
+    [
+      24,
+      10
+    ],
+    [
       28,
       14
     ]
@@ -64,52 +72,87 @@
   "schemaVersion": 1,
   "noTombCells": [
     [
+      18,
+      10
+    ],
+    [
+      19,
+      10
+    ],
+    [
+      20,
+      10
+    ],
+    [
+      21,
+      10
+    ],
+    [
+      22,
+      10
+    ],
+    [
+      23,
+      10
+    ],
+    [
       24,
-      9
+      10
+    ],
+    [
+      25,
+      10
+    ],
+    [
+      26,
+      10
+    ],
+    [
+      27,
+      10
+    ],
+    [
+      28,
+      10
     ],
     [
       24,
-      10
+      14
     ],
     [
-      12,
-      12
+      25,
+      14
     ],
     [
-      16,
-      10
+      26,
+      14
     ],
     [
-      11,
-      12
+      27,
+      14
     ],
     [
-      17,
-      10
-    ],
-    [
-      10,
+      28,
       14
     ]
   ],
   "design": {
-    "structure": "true-high-ridge-false-low-line",
+    "structure": "real-ridge-break-away",
     "chapter": 18,
     "lesson": "develop",
     "spatialProfile": "return-spur",
-    "decision": "Use the genuine ridge, then choose an observed departure or a high jump before the low finish",
+    "decision": "Use the real shelf to get above the decoy floor. Choose when to jump through the gap by reading both the cracks and the beam.",
     "signature": {
-      "route": "true-high-ridge-false-low-line",
+      "route": "real-ridge-break-away",
       "primaryMechanic": "ghost-floor",
       "secondaryMechanics": [
-        "hidden-block",
-        "spring",
-        "keys",
-        "laser"
+        "triggered-crumble",
+        "laser",
+        "concealed-spike"
       ],
-      "trick": "The first key reveals the true ridge and also wakes the far departure clock",
-      "decision": "Use the genuine ridge, then choose an observed departure or a high jump before the low finish",
-      "retryChange": "If the low line drops away, steer the catch spring back toward the near step"
+      "trick": "The genuine ridge is exposed by the first key. The summit key cracks the takeoff underneath the laser approach.",
+      "decision": "Use the real shelf to get above the decoy floor. Choose when to jump through the gap by reading both the cracks and the beam.",
+      "retryChange": "If the far plates have fallen, take a longer jump from the true ridge before the low spike."
     }
   },
   "bindings": [
@@ -140,9 +183,28 @@
         [
           21,
           11
-        ],
+        ]
+      ],
+      "activation": "trigger"
+    },
+    {
+      "id": "ridge-key",
+      "type": "key",
+      "cell": [
+        20,
+        10
+      ]
+    },
+    {
+      "id": "ridge-edge",
+      "type": "crumble",
+      "cells": [
         [
           22,
+          11
+        ],
+        [
+          23,
           11
         ]
       ],
@@ -184,12 +246,33 @@
           "delayTicks": 1
         }
       ]
+    },
+    {
+      "id": "crack-ridge",
+      "condition": {
+        "event": "collectKey",
+        "key": "ridge-key"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "startCrumble",
+          "target": "ridge-edge",
+          "delayTicks": 7
+        }
+      ]
     }
   ],
   "lasers": [
     {
       "id": "ridge-descent",
       "cells": [
+        [
+          24,
+          8
+        ],
         [
           24,
           9
@@ -199,9 +282,9 @@
           10
         ]
       ],
-      "periodTicks": 160,
-      "safeTicks": 100,
-      "warningTicks": 30,
+      "periodTicks": 143,
+      "safeTicks": 78,
+      "warningTicks": 22,
       "phaseOffsetTicks": 0,
       "initiallyEnabled": false
     }

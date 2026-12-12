@@ -29,27 +29,35 @@
     "#..............................#",
     "#..............................#",
     "#..P...........................#",
-    "########NNNNNNNNNNN#####.......#",
+    "########NNNNNNNN...............#",
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#..............................#",
+    "#.......####...................#",
     "#...........K..................#",
-    "#........#######...............#",
+    "#...........#####..............#",
     "#..E...........................#",
     "########.......................#",
     "#..............................#",
-    "####################B###########"
+    "##################B#############"
   ],
   "zones": [],
   "route": [
     [
-      6,
-      6
+      8,
+      7
+    ],
+    [
+      10,
+      10
     ],
     [
       12,
       12
+    ],
+    [
+      7,
+      14
     ],
     [
       3,
@@ -60,26 +68,74 @@
   "schemaVersion": 1,
   "noTombCells": [
     [
-      3,
-      16
+      8,
+      12
+    ],
+    [
+      9,
+      12
+    ],
+    [
+      10,
+      12
+    ],
+    [
+      11,
+      12
+    ],
+    [
+      12,
+      12
+    ],
+    [
+      13,
+      12
+    ],
+    [
+      14,
+      12
+    ],
+    [
+      15,
+      12
+    ],
+    [
+      16,
+      12
+    ],
+    [
+      8,
+      9
+    ],
+    [
+      9,
+      9
+    ],
+    [
+      11,
+      9
+    ],
+    [
+      12,
+      9
     ]
   ],
   "design": {
-    "structure": "beneficial-fall-basin",
+    "structure": "layered-drop-fork",
     "chapter": 7,
     "lesson": "introduce",
     "spatialProfile": "offset-ledges",
-    "decision": "Read the key below, fall onto its balcony, then return left; recover missed landings via the spring",
+    "decision": "Brake onto the first shelf for a controlled second drop, or carry rightward speed to the lower balcony. Jump back across the stair gap.",
     "signature": {
-      "route": "beneficial-fall-basin",
+      "route": "layered-drop-fork",
       "primaryMechanic": "ghost-floor",
       "secondaryMechanics": [
         "keys",
         "spring"
       ],
-      "trick": "The false bridge drops the player toward the real objective rather than killing them",
-      "decision": "Read the key below, fall onto its balcony, then return left; recover missed landings via the spring",
-      "retryChange": "Stop pushing right during the fall and aim at the central balcony"
+      "trick": "The false lip drops to either a braking shelf or the offset key balcony. The basin spring recovers overshoots.",
+      "decision": "Brake onto the first shelf for a controlled second drop, or carry rightward speed to the lower balcony. Jump back across the stair gap.",
+      "retryChange": "Stop pushing right on the first drop, then step from the shelf edge toward the key."
     }
   },
   "bindings": [],

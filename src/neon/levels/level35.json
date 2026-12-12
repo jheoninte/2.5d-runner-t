@@ -33,10 +33,10 @@
     "#......................#########",
     "#..............................#",
     "#..............K...............#",
-    "#...........#####B#............#",
-    "#..............................#",
-    "#..............................#",
-    "#..P...r.......................#",
+    "#...........###>#B#............#",
+    "#....................r.........#",
+    "#.................######.......#",
+    "#..P...u.......................#",
     "######B####....................#",
     "#..............................#",
     "#..............................#"
@@ -56,29 +56,75 @@
       7
     ],
     [
+      21,
+      12
+    ],
+    [
+      16,
+      10
+    ],
+    [
       7,
       14
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
-  "noTombCells": [],
+  "noTombCells": [
+    [
+      17,
+      12
+    ],
+    [
+      18,
+      12
+    ],
+    [
+      19,
+      12
+    ],
+    [
+      20,
+      12
+    ],
+    [
+      21,
+      12
+    ],
+    [
+      22,
+      12
+    ],
+    [
+      23,
+      12
+    ],
+    [
+      6,
+      14
+    ],
+    [
+      17,
+      10
+    ]
+  ],
   "design": {
-    "structure": "spring-summit-homecoming",
+    "structure": "three-stop-spring-pursuit",
     "chapter": 7,
     "lesson": "master",
     "spatialProfile": "offset-ledges",
-    "decision": "Steer two spring arcs, then reverse the journey through broad landing balconies",
+    "decision": "Steer the launch across the belt to the summit, then release rightward movement and land on the intermediate catch shelf.",
     "signature": {
-      "route": "spring-summit-homecoming",
+      "route": "three-stop-spring-pursuit",
       "primaryMechanic": "spring",
       "secondaryMechanics": [
         "fleeing-exit",
+        "belt",
         "keys"
       ],
-      "trick": "The summit goal flees all the way back to the starting balcony",
-      "decision": "Steer two spring arcs, then reverse the journey through broad landing balconies",
-      "retryChange": "After the goal moves, drop left in stages instead of jumping farther right"
+      "trick": "The summit door retreats to a mid-height catch platform before it moves home. A short belt changes the second takeoff.",
+      "decision": "Steer the launch across the belt to the summit, then release rightward movement and land on the intermediate catch shelf.",
+      "retryChange": "Aim at the intermediate door before dropping toward the starting balcony."
     }
   },
   "bindings": [],

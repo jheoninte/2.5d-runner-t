@@ -38,7 +38,7 @@
     "#..............G...............#",
     "#..............G...............#",
     "#..P...E.......G.........^..K..#",
-    "######B#########################",
+    "######B###>>>>>#>>>>>>.#########",
     "#..............................#"
   ],
   "zones": [
@@ -86,24 +86,49 @@
   ],
   "tombs": 2,
   "schemaVersion": 1,
-  "noTombCells": [],
+  "noTombCells": [
+    [
+      19,
+      15
+    ],
+    [
+      20,
+      15
+    ],
+    [
+      21,
+      15
+    ],
+    [
+      22,
+      15
+    ],
+    [
+      23,
+      15
+    ],
+    [
+      24,
+      15
+    ]
+  ],
   "design": {
-    "structure": "spring-canopy-opens-low-home-corridor",
+    "structure": "canopy-reverses-ground-route",
     "chapter": 16,
     "lesson": "twist",
     "spatialProfile": "split-level",
-    "decision": "Use one assisted launch for both ceiling objectives, leave the field east, then return below its lower boundary",
+    "decision": "Land beyond the spike, take the key and judge the gap from the moving belt before crossing back under the canopy.",
     "signature": {
-      "route": "spring-canopy-opens-low-home-corridor",
-      "primaryMechanic": "gravity",
+      "route": "canopy-reverses-ground-route",
+      "primaryMechanic": "gravity-flip",
       "secondaryMechanics": [
-        "spring",
-        "keys",
-        "gates"
+        "selective-gate",
+        "reversing-conveyor",
+        "ground-gap"
       ],
-      "trick": "The far ground pickup opens the lower wall after a spring has carried the outward route into the canopy",
-      "decision": "Use one assisted launch for both ceiling objectives, leave the field east, then return below its lower boundary",
-      "retryChange": "The unlocked floor corridor replaces another ceiling journey; stay grounded on the homeward leg"
+      "trick": "The ground key opens the shortcut and reverses its belt. A narrow break interrupts the newly accelerated return.",
+      "decision": "Land beyond the spike, take the key and judge the gap from the moving belt before crossing back under the canopy.",
+      "retryChange": "Carry the jump over the spike and the gap, then land below the field to catch the reversed belt."
     }
   },
   "bindings": [
@@ -143,7 +168,76 @@
       "requiredKeys": [
         "ground-return"
       ]
+    },
+    {
+      "id": "ground-current",
+      "type": "belt",
+      "cells": [
+        [
+          10,
+          16
+        ],
+        [
+          11,
+          16
+        ],
+        [
+          12,
+          16
+        ],
+        [
+          13,
+          16
+        ],
+        [
+          14,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ],
+        [
+          18,
+          16
+        ],
+        [
+          19,
+          16
+        ],
+        [
+          20,
+          16
+        ],
+        [
+          21,
+          16
+        ]
+      ]
     }
   ],
-  "triggers": []
+  "triggers": [
+    {
+      "id": "return-current",
+      "condition": {
+        "event": "collectKey",
+        "key": "ground-return"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "setBeltDirection",
+          "target": "ground-current",
+          "delayTicks": 1,
+          "direction": -1
+        }
+      ]
+    }
+  ]
 }

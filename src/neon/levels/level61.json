@@ -35,17 +35,29 @@
     "#...............E...G..........#",
     "#............##HHH##G..........#",
     "#...................G..........#",
-    "#...................G.##FF##...#",
-    "#..K...........P....G.......K..#",
-    "################################",
-    "#..............................#",
-    "#..............................#"
+    "#.........####......G.#FFFF#...#",
+    "#..............P....G.......K..#",
+    "##............##################",
+    "#.K............................#",
+    "#######B##.....................#"
   ],
   "zones": [],
   "route": [
     [
-      3,
-      14
+      11,
+      12
+    ],
+    [
+      2,
+      16
+    ],
+    [
+      7,
+      16
+    ],
+    [
+      11,
+      12
     ],
     [
       28,
@@ -64,43 +76,78 @@
   "schemaVersion": 1,
   "noTombCells": [
     [
-      22,
-      12
+      2,
+      14
     ],
     [
-      19,
-      10
+      3,
+      14
+    ],
+    [
+      4,
+      14
+    ],
+    [
+      5,
+      14
+    ],
+    [
+      6,
+      14
+    ],
+    [
+      7,
+      14
+    ],
+    [
+      8,
+      14
+    ],
+    [
+      9,
+      14
+    ],
+    [
+      22,
+      12
     ],
     [
       23,
       12
     ],
     [
-      18,
-      10
+      24,
+      12
     ],
     [
-      15,
-      13
+      25,
+      12
+    ],
+    [
+      26,
+      12
+    ],
+    [
+      27,
+      12
     ]
   ],
   "design": {
-    "structure": "reactive-key-hub-return",
+    "structure": "low-key-and-hub-rebound",
     "chapter": 13,
     "lesson": "introduce",
     "spatialProfile": "split-level",
-    "decision": "Retrieve the left key, commit to the right branch, then climb the permanent corners of the reacting stair",
+    "decision": "Descend into the basin and steer the bounce back toward the divider. Plan the climb from the stable edge of the right stair.",
     "signature": {
-      "route": "reactive-key-hub-return",
-      "primaryMechanic": "keys",
+      "route": "low-key-and-hub-rebound",
+      "primaryMechanic": "spring",
       "secondaryMechanics": [
-        "triggered-crumble",
-        "hidden-block",
-        "gates"
+        "selective-gate",
+        "reactive-stair"
       ],
-      "trick": "The far pickup reveals the central finish while warning on the only raised return stair",
-      "decision": "Retrieve the left key, commit to the right branch, then climb the permanent corners of the reacting stair",
-      "retryChange": "Prepare the raised return before picking up the far key"
+      "trick": "The left key sits in a basin. A spring leads out of it to the hub; the right key reveals the finish deck and starts the stair collapse.",
+      "decision": "Descend into the basin and steer the bounce back toward the divider. Plan the climb from the stable edge of the right stair.",
+      "retryChange": "Use the spring to leave the basin and take off from the surviving edge of the return stair."
     }
   },
   "bindings": [
@@ -108,8 +155,8 @@
       "id": "left",
       "type": "key",
       "cell": [
-        3,
-        14
+        2,
+        16
       ]
     },
     {
@@ -190,11 +237,19 @@
       "type": "crumble",
       "cells": [
         [
+          23,
+          13
+        ],
+        [
           24,
           13
         ],
         [
           25,
+          13
+        ],
+        [
+          26,
           13
         ]
       ],

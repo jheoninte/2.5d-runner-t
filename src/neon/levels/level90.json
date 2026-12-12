@@ -27,16 +27,16 @@
     "#.................G............#",
     "#.................G............#",
     "#.................G............#",
-    "#..P..............G........K.a.#",
-    "########NNNNNNNNNNG#####>>>>####",
+    "#..P..............G......S.K.a.#",
+    "#######NNNNNNNNNNNG#####>>>>D###",
     "#.................G............#",
     "#.................G............#",
     "#.................G............#",
     "#..............#B#G............#",
-    "#..........K......G............#",
-    "#........#####....G............#",
-    "#.................G............#",
-    "#.E..b###.........G............#",
+    "#..L.......K......G............#",
+    "#..L.....###DF....G............#",
+    "#..L..............G............#",
+    "#.EL.b###.........G............#",
     "###FF###########################",
     "#..............................#",
     "#########......................#"
@@ -44,7 +44,7 @@
   "zones": [],
   "route": [
     [
-      7,
+      6,
       5
     ],
     [
@@ -54,6 +54,10 @@
     [
       16,
       9
+    ],
+    [
+      24,
+      5
     ],
     [
       27,
@@ -68,6 +72,10 @@
       14
     ],
     [
+      4,
+      14
+    ],
+    [
       2,
       14
     ]
@@ -76,82 +84,76 @@
   "schemaVersion": 1,
   "noTombCells": [
     [
-      13,
-      11
-    ],
-    [
-      15,
-      9
-    ],
-    [
-      12,
-      11
-    ],
-    [
-      16,
-      9
-    ],
-    [
-      9,
-      14
-    ],
-    [
-      10,
-      14
-    ],
-    [
-      11,
-      14
-    ],
-    [
-      12,
-      14
-    ],
-    [
-      13,
-      14
-    ],
-    [
       2,
-      16
+      14
+    ],
+    [
+      3,
+      14
+    ],
+    [
+      4,
+      14
     ],
     [
       5,
-      16
+      14
     ],
     [
       6,
-      16
+      14
     ],
     [
       7,
-      16
+      14
     ],
     [
-      8,
-      16
+      23,
+      5
+    ],
+    [
+      24,
+      5
+    ],
+    [
+      25,
+      5
+    ],
+    [
+      26,
+      5
+    ],
+    [
+      27,
+      5
+    ],
+    [
+      28,
+      5
+    ],
+    [
+      29,
+      5
     ]
   ],
   "design": {
-    "structure": "inside-the-lie-basin-launch-loop",
+    "structure": "mirage-portal-into-live-home-seam",
     "chapter": 18,
     "lesson": "master",
     "spatialProfile": "return-spur",
-    "decision": "Accept the useful fall, counter-steer after the summit pickup and brake into the last home crossing",
+    "decision": "Use the spring to reach the upper key without landing on the reactive spike. Check the home beam phase before taking the portal.",
     "signature": {
-      "route": "inside-the-lie-basin-launch-loop",
+      "route": "mirage-portal-into-live-home-seam",
       "primaryMechanic": "ghost-floor",
       "secondaryMechanics": [
-        "spring",
-        "keys",
+        "concealed-spike",
+        "phase-floor",
         "portal",
-        "gates",
-        "belt",
-        "crumble"
+        "key-activated-laser"
       ],
-      "trick": "The false upper line hides the key chamber; the far pickup resists the final portal and the home seam warns after arrival",
-      "decision": "Accept the useful fall, counter-steer after the summit pickup and brake into the last home crossing",
-      "retryChange": "Recover through the low permanent stair if the key chamber was missed"
+      "trick": "The apparent passage collapses into a spring chamber. A spike guards the upper key, which starts the beam beside the return portal.",
+      "decision": "Use the spring to reach the upper key without landing on the reactive spike. Check the home beam phase before taking the portal.",
+      "retryChange": "Brake when the portal drops you at home. Use the recoverable lower shelf if the upper seam breaks before the beam opens."
     }
   },
   "bindings": [
@@ -290,6 +292,12 @@
           "target": "upper-resistance",
           "direction": -1,
           "delayTicks": 1
+        },
+        {
+          "cmd": "setLaserEnabled",
+          "target": "home-clock",
+          "delayTicks": 1,
+          "enabled": true
         }
       ]
     },
@@ -311,9 +319,37 @@
         {
           "cmd": "startCrumble",
           "target": "home-mouth",
-          "delayTicks": 24
+          "delayTicks": 8
         }
       ]
+    }
+  ],
+  "lasers": [
+    {
+      "id": "home-clock",
+      "cells": [
+        [
+          3,
+          11
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          3,
+          13
+        ],
+        [
+          3,
+          14
+        ]
+      ],
+      "periodTicks": 112,
+      "safeTicks": 23,
+      "warningTicks": 12,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": false
     }
   ]
 }

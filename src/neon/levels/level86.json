@@ -32,12 +32,12 @@
     "########NNNNNNNNNNNNN######....#",
     "#..............................#",
     "#..............................#",
+    "#..............X...............#",
     "#..............................#",
-    "#..............................#",
-    "#...........K..................#",
-    "#.........#######..............#",
-    "#....K....................E....#",
-    "#################HHHHHH#########",
+    "#...........K......L...........#",
+    "#.........#####NN..L...........#",
+    "#....K.............L.S....E....#",
+    "#################HFFHHH#########",
     "#..............................#",
     "#..............................#"
   ],
@@ -56,8 +56,20 @@
       14
     ],
     [
+      14,
+      14
+    ],
+    [
+      16,
+      14
+    ],
+    [
       20,
       14
+    ],
+    [
+      22,
+      13
     ],
     [
       26,
@@ -68,26 +80,51 @@
   "schemaVersion": 1,
   "noTombCells": [
     [
-      12,
+      16,
+      14
+    ],
+    [
+      17,
+      14
+    ],
+    [
+      18,
+      14
+    ],
+    [
+      19,
+      14
+    ],
+    [
+      20,
+      14
+    ],
+    [
+      21,
+      14
+    ],
+    [
+      22,
       14
     ]
   ],
   "design": {
-    "structure": "false-horizon-helpful-key-drop",
+    "structure": "false-horizon-split-return",
     "chapter": 18,
     "lesson": "introduce",
     "spatialProfile": "return-spur",
-    "decision": "Aim the fall at the near balcony, collect the key behind the start, then follow the revealed lower route",
+    "decision": "Drop onto the inner balcony, collect the left key and read the beam from permanent stone before crossing the low bridge.",
     "signature": {
-      "route": "false-horizon-helpful-key-drop",
+      "route": "false-horizon-split-return",
       "primaryMechanic": "ghost-floor",
       "secondaryMechanics": [
-        "hidden-block",
-        "keys"
+        "revealed-bridge",
+        "laser",
+        "crumble"
       ],
-      "trick": "The false upper horizon drops toward the first key, which unfolds the real lower crossing",
-      "decision": "Aim the fall at the near balcony, collect the key behind the start, then follow the revealed lower route",
-      "retryChange": "Recover the missed balcony from its open side rather than chasing the false upper horizon"
+      "trick": "The top bridge is a decoy. The true balcony reveals the low road, and the left key wakes a laser beside two fragile plates.",
+      "decision": "Drop onto the inner balcony, collect the left key and read the beam from permanent stone before crossing the low bridge.",
+      "retryChange": "Preserve the cracked footholds until the beam opens, and jump again before the reactive spike."
     }
   },
   "bindings": [
@@ -108,14 +145,6 @@
           15
         ],
         [
-          18,
-          15
-        ],
-        [
-          19,
-          15
-        ],
-        [
           20,
           15
         ],
@@ -129,6 +158,14 @@
         ]
       ],
       "activation": "trigger"
+    },
+    {
+      "id": "left-cache",
+      "type": "key",
+      "cell": [
+        5,
+        14
+      ]
     }
   ],
   "triggers": [
@@ -148,6 +185,48 @@
           "delayTicks": 1
         }
       ]
+    },
+    {
+      "id": "wake-lower",
+      "condition": {
+        "event": "collectKey",
+        "key": "left-cache"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "setLaserEnabled",
+          "target": "horizon-guard",
+          "delayTicks": 1,
+          "enabled": true
+        }
+      ]
+    }
+  ],
+  "lasers": [
+    {
+      "id": "horizon-guard",
+      "cells": [
+        [
+          19,
+          12
+        ],
+        [
+          19,
+          13
+        ],
+        [
+          19,
+          14
+        ]
+      ],
+      "periodTicks": 150,
+      "safeTicks": 46,
+      "warningTicks": 18,
+      "phaseOffsetTicks": 87,
+      "initiallyEnabled": false
     }
   ]
 }

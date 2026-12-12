@@ -27,16 +27,16 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#..............................#",
+    "#.............X................#",
     "#..............................#",
     "#..............................#",
     "#..............................#",
     "#.....r.....u..................#",
-    "#...####...##<>>>>.............#",
+    "#...####.DD##<>>>>.............#",
     "#.......................R..K...#",
     "#....................##<<<<....#",
-    "#..............................#",
-    "#..............##>>............#",
+    "#........y.....................#",
+    "#......####....##>>............#",
     "#..P....##<<...................#",
     "######.........................#",
     "#..............................#"
@@ -44,8 +44,8 @@
   "zones": [],
   "route": [
     [
-      10,
-      14
+      8,
+      13
     ],
     [
       17,
@@ -70,11 +70,27 @@
     [
       12,
       9
+    ],
+    [
+      9,
+      13
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
   "noTombCells": [
+    [
+      8,
+      9
+    ],
+    [
+      9,
+      9
+    ],
+    [
+      10,
+      9
+    ],
     [
       11,
       9
@@ -88,70 +104,47 @@
       9
     ],
     [
-      5,
-      15
-    ],
-    [
-      8,
-      14
-    ],
-    [
-      4,
-      15
-    ],
-    [
-      9,
-      14
-    ],
-    [
-      11,
-      14
+      14,
+      9
     ],
     [
       15,
+      9
+    ],
+    [
+      7,
+      13
+    ],
+    [
+      8,
+      13
+    ],
+    [
+      9,
       13
     ],
     [
       10,
-      14
-    ],
-    [
-      16,
       13
-    ],
-    [
-      18,
-      13
-    ],
-    [
-      21,
-      11
-    ],
-    [
-      17,
-      13
-    ],
-    [
-      22,
-      11
     ]
   ],
   "design": {
-    "structure": "zigzag-chase-past-the-middle-stop",
+    "structure": "three-turn-door-and-overhead-bait",
     "chapter": 15,
     "lesson": "combine",
     "spatialProfile": "split-level",
-    "decision": "Resolve the far pickup, climb west past the eventual finish, then return one short ledge to the settled door",
+    "decision": "Bait the overhead weight before moving through the center, use the phased step, then brake into the low landing.",
     "signature": {
-      "route": "zigzag-chase-past-the-middle-stop",
+      "route": "three-turn-door-and-overhead-bait",
       "primaryMechanic": "fleeing-exit",
       "secondaryMechanics": [
-        "belt",
-        "keys"
+        "phase-step",
+        "falling-rock",
+        "conveyor"
       ],
-      "trick": "The far door first flees to the west summit and only then settles on the middle return balcony",
-      "decision": "Resolve the far pickup, climb west past the eventual finish, then return one short ledge to the settled door",
-      "retryChange": "Brake on the stone corners and follow the visible destination instead of waiting at the middle marker"
+      "trick": "The middle door stop sits beside a falling rock. The third move sends the exit below the chase platforms.",
+      "decision": "Bait the overhead weight before moving through the center, use the phased step, then brake into the low landing.",
+      "retryChange": "After the third move, drop back below the top route rather than continuing to the right."
     }
   },
   "bindings": [],

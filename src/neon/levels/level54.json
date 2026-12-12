@@ -37,9 +37,9 @@
     "#................L.............#",
     "#................L.............#",
     "#..E.P...........L..........K..#",
-    "#..####FFFFFF#######FFFFFF######",
-    "#..............................#",
-    "################################"
+    "#..####FFFFFF#######FFFFFFF#####",
+    "#........................^^....#",
+    "#########B######################"
   ],
   "zones": [],
   "route": [
@@ -48,11 +48,11 @@
       14
     ],
     [
-      15,
+      16,
       14
     ],
     [
-      18,
+      19,
       14
     ],
     [
@@ -68,11 +68,11 @@
       16
     ],
     [
-      2,
+      10,
       16
     ],
     [
-      4,
+      7,
       14
     ],
     [
@@ -84,62 +84,131 @@
   "schemaVersion": 1,
   "noTombCells": [
     [
-      17,
-      10
-    ],
-    [
-      17,
-      11
-    ],
-    [
-      17,
-      12
-    ],
-    [
-      17,
-      13
-    ],
-    [
-      17,
+      7,
       14
     ],
     [
-      3,
+      8,
+      14
+    ],
+    [
+      9,
+      14
+    ],
+    [
+      10,
+      14
+    ],
+    [
+      11,
+      14
+    ],
+    [
+      12,
+      14
+    ],
+    [
+      13,
+      14
+    ],
+    [
+      21,
+      14
+    ],
+    [
+      22,
+      14
+    ],
+    [
+      23,
+      14
+    ],
+    [
+      24,
+      14
+    ],
+    [
+      25,
+      14
+    ],
+    [
+      26,
+      14
+    ],
+    [
+      21,
       16
     ],
     [
-      5,
+      22,
       16
     ],
     [
-      17,
+      23,
       16
     ],
     [
-      28,
+      24,
+      16
+    ],
+    [
+      25,
+      16
+    ],
+    [
+      26,
       16
     ]
   ],
   "design": {
-    "structure": "permanent-observation-refuge",
+    "structure": "beam-refuge-and-protected-lower-bay",
     "chapter": 11,
     "lesson": "combine",
     "spatialProfile": "offset-ledges",
-    "decision": "Cross temporary floors without pausing, wait on stone, and use the lower return after the bridge falls",
+    "decision": "Pause on stone to read the beam outward. On return, choose the still-solid upper path or drop into the safe bay and spring back up.",
     "signature": {
-      "route": "permanent-observation-refuge",
-      "primaryMechanic": "crumble",
+      "route": "beam-refuge-and-protected-lower-bay",
+      "primaryMechanic": "low-detour",
       "secondaryMechanics": [
-        "laser",
-        "keys"
+        "timed-laser",
+        "crumbling-floor",
+        "spring"
       ],
-      "trick": "Only the middle permanent island is a sensible place to wait for the beam",
-      "decision": "Cross temporary floors without pausing, wait on stone, and use the lower return after the bridge falls",
-      "retryChange": "Stop before the beam on permanent floor rather than on the cracking approach"
+      "trick": "The far key cuts power to the beam. If the path has collapsed, marked spikes distinguish a bad drop from the safe bay.",
+      "decision": "Pause on stone to read the beam outward. On return, choose the still-solid upper path or drop into the safe bay and spring back up.",
+      "retryChange": "Move left of the spikes before dropping to the lower bypass."
     }
   },
-  "bindings": [],
-  "triggers": [],
+  "bindings": [
+    {
+      "id": "far-key",
+      "type": "key",
+      "cell": [
+        28,
+        14
+      ]
+    }
+  ],
+  "triggers": [
+    {
+      "id": "quieten-refuge",
+      "condition": {
+        "event": "collectKey",
+        "key": "far-key"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "setLaserEnabled",
+          "target": "refuge",
+          "delayTicks": 1,
+          "enabled": false
+        }
+      ]
+    }
+  ],
   "lasers": [
     {
       "id": "refuge",

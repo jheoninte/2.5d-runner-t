@@ -31,10 +31,10 @@
     "#......##################......#",
     "#.........K.....L...K..........#",
     "#...............L..............#",
-    "#...............L..............#",
-    "#...............L..............#",
-    "#..............#L..............#",
-    "#..............#L..............#",
+    "#..............................#",
+    "#..............................#",
+    "#..............................#",
+    "#..............#...............#",
     "#..............#...............#",
     "#..............#...............#",
     "#.P............#.........^..E..#",
@@ -80,47 +80,70 @@
   "schemaVersion": 1,
   "noTombCells": [
     [
-      16,
+      13,
+      7
+    ],
+    [
+      14,
+      7
+    ],
+    [
+      15,
       7
     ],
     [
       16,
-      8
+      7
     ],
     [
-      16,
-      9
+      17,
+      7
+    ],
+    [
+      18,
+      7
+    ],
+    [
+      19,
+      7
+    ],
+    [
+      14,
+      10
+    ],
+    [
+      15,
+      10
     ],
     [
       16,
       10
     ],
     [
-      16,
-      11
+      17,
+      10
     ],
     [
-      16,
-      12
+      18,
+      10
     ]
   ],
   "design": {
-    "structure": "gravity-vault-ceiling-observation-clock",
+    "structure": "inverted-vault-wait-or-duck",
     "chapter": 16,
     "lesson": "develop",
     "spatialProfile": "split-level",
-    "decision": "Settle on the near ceiling bank, read the column, then cross to the far ceiling key before choosing the descent",
+    "decision": "Wait on the ceiling for the green phase, or jump away from the ceiling and pass below the lit beam.",
     "signature": {
-      "route": "gravity-vault-ceiling-observation-clock",
-      "primaryMechanic": "gravity",
+      "route": "inverted-vault-wait-or-duck",
+      "primaryMechanic": "gravity-flip",
       "secondaryMechanics": [
-        "laser",
-        "keys",
-        "spikes"
+        "timed-laser",
+        "inverted-jump"
       ],
-      "trick": "A tall column divides the inverted vault, so a higher jump cannot replace observing its phase",
-      "decision": "Settle on the near ceiling bank, read the column, then cross to the far ceiling key before choosing the descent",
-      "retryChange": "Wait while attached to the permanent ceiling instead of committing to the column during the first upward flight"
+      "trick": "The vault beam covers the ceiling lane, with open space beneath it.",
+      "decision": "Wait on the ceiling for the green phase, or jump away from the ceiling and pass below the lit beam.",
+      "retryChange": "Use the safe underside before approaching the beam, and aim back up for the far key."
     }
   },
   "bindings": [],
@@ -136,22 +159,6 @@
         [
           16,
           8
-        ],
-        [
-          16,
-          9
-        ],
-        [
-          16,
-          10
-        ],
-        [
-          16,
-          11
-        ],
-        [
-          16,
-          12
         ]
       ],
       "periodTicks": 180,

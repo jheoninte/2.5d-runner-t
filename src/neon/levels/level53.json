@@ -29,10 +29,10 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#..............................#",
-    "#..............................#",
     "#..E...........................#",
     "#######..##FFFF##..............#",
+    "#..............................#",
+    "#..............................#",
     "#..............................#",
     "#.......................K......#",
     "#...................#B#####....#",
@@ -61,49 +61,94 @@
     ],
     [
       16,
-      9
+      7
     ],
     [
       3,
-      9
+      7
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
   "noTombCells": [
     [
-      17,
-      14
+      7,
+      7
+    ],
+    [
+      8,
+      7
+    ],
+    [
+      9,
+      7
+    ],
+    [
+      10,
+      7
+    ],
+    [
+      11,
+      7
+    ],
+    [
+      12,
+      7
+    ],
+    [
+      13,
+      7
+    ],
+    [
+      14,
+      7
+    ],
+    [
+      15,
+      7
+    ],
+    [
+      16,
+      7
     ],
     [
       20,
       12
     ],
     [
-      16,
-      14
+      21,
+      12
     ],
     [
-      21,
+      22,
+      12
+    ],
+    [
+      23,
+      12
+    ],
+    [
+      24,
       12
     ]
   ],
   "design": {
-    "structure": "next-step-spring-return",
+    "structure": "spring-launch-to-raised-home-span",
     "chapter": 11,
     "lesson": "twist",
     "spatialProfile": "offset-ledges",
-    "decision": "Choose the next landing before the current floor gives way, then steer the spring left",
+    "decision": "Use the spring near the high key to aim left for the upper lip. Reset there before crossing the fragile runway.",
     "signature": {
-      "route": "next-step-spring-return",
-      "primaryMechanic": "crumble",
+      "route": "spring-launch-to-raised-home-span",
+      "primaryMechanic": "spring",
       "secondaryMechanics": [
-        "spring",
+        "high-return",
+        "crumbling-span",
         "keys"
       ],
-      "trick": "The lower pickup commits the next landing; the return uses a higher temporary bridge",
-      "decision": "Choose the next landing before the current floor gives way, then steer the spring left",
-      "retryChange": "Land on the permanent bridge ends before deciding the next jump"
+      "trick": "The upper exit sits above the normal jump ceiling. Its first landing lip is stable, but the next span breaks underfoot.",
+      "decision": "Use the spring near the high key to aim left for the upper lip. Reset there before crossing the fragile runway.",
+      "retryChange": "Start the high return from the spring instead of trying to clear the vertical gap with an ordinary jump."
     }
   },
   "bindings": [],

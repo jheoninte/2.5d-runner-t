@@ -28,17 +28,17 @@
     "#.....L........................#",
     "#.....L........................#",
     "#.bP..L.K......................#",
-    "##########......L..............#",
+    "##########NNNN..L..............#",
     "#...............L..............#",
     "#...............L..............#",
-    "#...............L...K..........#",
+    "#...............L....K.........#",
     "#.........L#####FF####.........#",
     "#.........L....................#",
     "#.........L....................#",
     "#.........L....................#",
     "#..E...S..L.................a..#",
-    "#########################B######",
-    "#..............................#",
+    "#############....########B######",
+    "#............##B#..............#",
     "#..............................#"
   ],
   "zones": [],
@@ -52,7 +52,7 @@
       9
     ],
     [
-      20,
+      21,
       9
     ],
     [
@@ -60,15 +60,19 @@
       14
     ],
     [
+      17,
+      14
+    ],
+    [
+      15,
+      15
+    ],
+    [
       12,
       14
     ],
     [
       9,
-      14
-    ],
-    [
-      5,
       14
     ],
     [
@@ -80,76 +84,87 @@
   "schemaVersion": 1,
   "noTombCells": [
     [
-      6,
-      2
+      12,
+      14
     ],
     [
-      6,
-      3
+      13,
+      14
     ],
     [
-      6,
-      4
+      14,
+      14
     ],
     [
-      6,
-      5
-    ],
-    [
-      16,
-      6
+      15,
+      14
     ],
     [
       16,
-      7
+      14
+    ],
+    [
+      17,
+      14
+    ],
+    [
+      13,
+      15
+    ],
+    [
+      14,
+      15
+    ],
+    [
+      15,
+      15
     ],
     [
       16,
-      8
+      15
     ],
     [
       16,
       9
     ],
     [
-      10,
-      10
+      17,
+      9
     ],
     [
-      10,
-      11
+      18,
+      9
     ],
     [
-      10,
-      12
+      19,
+      9
     ],
     [
-      10,
-      13
+      20,
+      9
     ],
     [
-      10,
-      14
+      21,
+      9
     ]
   ],
   "design": {
-    "structure": "waterfall-danger-changes-floor",
+    "structure": "descending-beam-relay",
     "chapter": 10,
     "lesson": "develop",
     "spatialProfile": "wide-landings",
-    "decision": "Read the new floor after each descent; recover missed objectives through the portal or time the basin return",
+    "decision": "Read the false ledge on the way down. After the handoff, choose a running jump across the basin gap or the low spring route.",
     "signature": {
-      "route": "waterfall-danger-changes-floor",
-      "primaryMechanic": "laser",
+      "route": "descending-beam-relay",
+      "primaryMechanic": "laser-relay",
       "secondaryMechanics": [
-        "keys",
-        "portal",
-        "triggered-crumble",
-        "hidden-spike"
+        "ghost-drop",
+        "crumble",
+        "spring-catch"
       ],
-      "trick": "Collected terraces go quiet while a lower return clock wakes and the old middle seam opens",
-      "decision": "Read the new floor after each descent; recover missed objectives through the portal or time the basin return",
-      "retryChange": "Look down before leaving a cleared terrace, and jump the revealed home teeth after the lower crossing"
+      "trick": "The upper key quiets its beam. The second key shifts the danger to the basin, where a new drop interrupts the direct return.",
+      "decision": "Read the false ledge on the way down. After the handoff, choose a running jump across the basin gap or the low spring route.",
+      "retryChange": "Land short of the new beam, regain footing, and check the freshly lit warning before heading home."
     }
   },
   "bindings": [
@@ -165,7 +180,7 @@
       "id": "middle-key",
       "type": "key",
       "cell": [
-        20,
+        21,
         9
       ]
     },

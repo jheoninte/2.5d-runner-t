@@ -43,19 +43,6 @@ export class VaultPanels {
     tile.add(face);
   }
 
-  paintFoundation(ctx: CanvasRenderingContext2D, columns: number, tile: number, supported: (column: number) => boolean) {
-    const shade = ctx.createLinearGradient(0, 0, 0, tile);
-    shade.addColorStop(0, '#10213a3b');
-    shade.addColorStop(1, '#0a183077');
-    for (let col = 0; col < columns; col++) {
-      if (!supported(col)) continue;
-      const face = col % 7 === 2 ? 3 : (col + 1) % 3;
-      ctx.drawImage(this.texture.image, face * CELL, 0, CELL, CELL, col * tile, 0, tile, tile);
-      ctx.fillStyle = shade;
-      ctx.fillRect(col * tile, 0, tile, tile);
-    }
-  }
-
   dispose() {
     this.texture.dispose();
     this.faces.forEach(face => face.dispose());

@@ -33,23 +33,39 @@
     "#..............................#",
     "#..............................#",
     "#..E........................K..#",
-    "########..##HHHHHHH###..########",
+    "########.##..HHHHHH###..########",
     "#..............................#",
-    "#.....................####.....#",
+    "#..............................#",
     "#....P.....K...................#",
-    "##########FFF###################",
+    "#########FFFFFF#################",
     "#..............................#",
-    "#......#########...............#"
+    "#......###B#######.............#"
   ],
   "zones": [],
   "route": [
+    [
+      10,
+      14
+    ],
     [
       11,
       14
     ],
     [
-      23,
-      12
+      10,
+      16
+    ],
+    [
+      13,
+      10
+    ],
+    [
+      19,
+      10
+    ],
+    [
+      24,
+      10
     ],
     [
       28,
@@ -60,7 +76,11 @@
       10
     ],
     [
-      11,
+      13,
+      10
+    ],
+    [
+      10,
       10
     ],
     [
@@ -72,34 +92,87 @@
   "schemaVersion": 1,
   "noTombCells": [
     [
-      5,
-      13
+      9,
+      14
+    ],
+    [
+      10,
+      14
     ],
     [
       11,
-      13
+      14
+    ],
+    [
+      12,
+      14
+    ],
+    [
+      13,
+      14
+    ],
+    [
+      14,
+      14
+    ],
+    [
+      10,
+      10
+    ],
+    [
+      11,
+      10
+    ],
+    [
+      12,
+      10
+    ],
+    [
+      13,
+      10
+    ],
+    [
+      8,
+      16
+    ],
+    [
+      9,
+      16
+    ],
+    [
+      10,
+      16
     ],
     [
       11,
       16
+    ],
+    [
+      12,
+      16
+    ],
+    [
+      13,
+      16
     ]
   ],
   "design": {
-    "structure": "balcony-unfolded-homeway",
+    "structure": "collapse-chute-to-high-balcony",
     "chapter": 13,
     "lesson": "develop",
     "spatialProfile": "split-level",
-    "decision": "Remember the unfolded balcony while escaping the lower pickup, then return high from the far key",
+    "decision": "After the first pickup, follow the collapsing floor down. Steer the launch through the opening before moving onto the bridge.",
     "signature": {
-      "route": "balcony-unfolded-homeway",
-      "primaryMechanic": "keys",
+      "route": "collapse-chute-to-high-balcony",
+      "primaryMechanic": "spring",
       "secondaryMechanics": [
-        "triggered-crumble",
+        "crumble",
+        "two-key-return",
         "hidden-block"
       ],
-      "trick": "The near pickup shakes its floor and reveals the long high return before the far climb",
-      "decision": "Remember the unfolded balcony while escaping the lower pickup, then return high from the far key",
-      "retryChange": "Use the lower catch to regain the permanent approach if the first reaction is missed"
+      "trick": "The low key breaks open the floor over a launch pocket. The high key is reached through the gap above that spring.",
+      "decision": "After the first pickup, follow the collapsing floor down. Steer the launch through the opening before moving onto the bridge.",
+      "retryChange": "Aim straight up through the open shaft, then turn in the air to reach the upper balcony."
     }
   },
   "bindings": [
@@ -116,6 +189,10 @@
       "type": "crumble",
       "cells": [
         [
+          9,
+          15
+        ],
+        [
           10,
           15
         ],
@@ -126,6 +203,14 @@
         [
           12,
           15
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          14,
+          15
         ]
       ],
       "activation": "trigger"
@@ -134,10 +219,6 @@
       "id": "homeway",
       "type": "hiddenBlock",
       "cells": [
-        [
-          12,
-          11
-        ],
         [
           13,
           11

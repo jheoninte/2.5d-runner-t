@@ -1,5 +1,9 @@
 # Stage 01 — the buried observatory
 
+## Flat portal effects and mobile cavern lower edge — 2026-12-12
+
+Cyan and amber portals use flat animated ovals with bright irregular edges and one or two fixed light marks. A soft spill anchors each entrance and small sparks drift inside and around it. A flat ripple and short light streak contract at departure and expand at arrival. Cooldown dims the aperture while the silhouette and pair marks remain visible. On landscape phones, recessed cavern scenery continues beneath the board and fades into shadow. Foundation plates extend beneath solid bottom cells, keeping open drops readable.
+
 ## Full campaign:51–150 — 2026-12-10
 
 Concept-derived tags: vanishing clock stones; inverted metal walk faces; distant crown horizons. Carry the approved ivory/red protagonist, violet danger, mint exit and gold key roles through the complete campaign. Ten chapter compositions vary the ruin silhouettes and cool rim palette within the same world. Keep celestial views sparse:20of the100new rooms. Minerals require real source support and avoid key/portal/laser approaches.

@@ -8,6 +8,22 @@ import { readFileSync } from 'node:fs';
 import { replaySolution } from './solver';
 import { LEVELS } from '../src/neon/levels';
 import { Level, World } from '../src/core/sim';
+import { SFX_KIT, SFX_TUNING } from '../src/neon/sfx-kit';
+
+test('rock cues fit the one-shot budget and separate the air sweep from the impact', () => {
+  for (const name of ['fall', 'rockShatter'] as const) {
+    const cue = SFX_KIT[name];
+    assert.equal(cue.role, 'se');
+    assert.ok(cue.voices.length <= SFX_TUNING.maxSteps);
+    for (const voice of cue.voices) {
+      assert.ok(voice.duration * SFX_TUNING.bodyTimeRatio > SFX_TUNING.attack);
+      assert.ok(voice.delay + voice.duration <= SFX_TUNING.maxSeSeconds);
+    }
+  }
+  assert.ok(SFX_KIT.fall.voices.some(voice => voice.kind === 'noise' && voice.endHz < voice.hz));
+  assert.ok(SFX_KIT.rockShatter.voices.some(voice => voice.kind === 'noise' && voice.delay > 0.1));
+  assert.ok(SFX_KIT.rockShatter.priority > SFX_KIT.fall.priority);
+});
 
 const neutral={left:false,right:false,jumpDown:false,jumpHeld:false};
 test('restored Neon campaign has 150 valid source stages and shares the verified first-stage rules',()=>{

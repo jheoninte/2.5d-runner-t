@@ -23,21 +23,21 @@
   },
   "rows": [
     "################################",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..bP..........................#",
+    "#....................#.........#",
+    "#....................#.........#",
+    "#....................#.........#",
+    "#....................#.........#",
+    "#..bP................#.........#",
     "#########............L.........#",
     "#....................L.........#",
     "#....................L.........#",
     "#.................K..L.........#",
-    "#.........##DDDDDDD##L#........#",
-    "#....................L.........#",
-    "#....................L.........#",
-    "#..E.................L....K....#",
-    "###########..........L##DDDD#..#",
-    "#....................L.......a.#",
+    "#.........##DDD#DDD##L#........#",
+    "#...................GL.........#",
+    "#...................GL.........#",
+    "#..E................GL....K....#",
+    "###########.........GL##DFFF#..#",
+    "#...................GL....a....#",
     "################################",
     "#..............................#"
   ],
@@ -64,7 +64,7 @@
       13
     ],
     [
-      29,
+      26,
       15
     ],
     [
@@ -84,75 +84,199 @@
   "schemaVersion": 1,
   "noTombCells": [
     [
-      21,
-      6
+      12,
+      9
     ],
     [
-      21,
-      7
+      13,
+      9
     ],
     [
-      21,
-      8
+      14,
+      9
+    ],
+    [
+      15,
+      9
+    ],
+    [
+      16,
+      9
+    ],
+    [
+      17,
+      9
+    ],
+    [
+      18,
+      9
+    ],
+    [
+      19,
+      9
+    ],
+    [
+      20,
+      9
     ],
     [
       21,
       9
     ],
     [
-      21,
-      10
-    ],
-    [
-      21,
-      11
-    ],
-    [
-      21,
-      12
-    ],
-    [
-      21,
+      23,
       13
     ],
     [
-      21,
-      14
+      24,
+      13
     ],
     [
-      21,
+      25,
+      13
+    ],
+    [
+      26,
+      13
+    ],
+    [
+      27,
+      13
+    ],
+    [
+      28,
+      13
+    ],
+    [
+      29,
+      13
+    ],
+    [
+      24,
       15
     ],
     [
-      3,
+      25,
       15
     ],
     [
       26,
       15
+    ],
+    [
+      27,
+      15
+    ],
+    [
+      28,
+      15
     ]
   ],
   "design": {
-    "structure": "timed-waterfall-recovery-loop",
+    "structure": "waterfall-clock-to-drop-relay",
     "chapter": 12,
     "lesson": "master",
     "spatialProfile": "return-spur",
-    "decision": "Collect the middle key, read the beam from stone, then choose the lower pickup and return loop",
+    "decision": "Stand on the stone between the high phases, read the laser, then aim the timed drop under the far key.",
     "signature": {
-      "route": "timed-waterfall-recovery-loop",
-      "primaryMechanic": "blinking-floor",
+      "route": "waterfall-clock-to-drop-relay",
+      "primaryMechanic": "timed-laser",
       "secondaryMechanics": [
-        "laser",
-        "portal",
-        "keys"
+        "periodic-floor",
+        "selective-gate",
+        "key-triggered-drop",
+        "portal"
       ],
-      "trick": "A descending route combines two floor phases with one tall beam and a recovery loop",
-      "decision": "Collect the middle key, read the beam from stone, then choose the lower pickup and return loop",
-      "retryChange": "Use the lower portal to recover a missed upper objective; never wait on the blinking strip"
+      "trick": "The high key unlocks the lower approach. The far key opens the landing above the return portal.",
+      "decision": "Stand on the stone between the high phases, read the laser, then aim the timed drop under the far key.",
+      "retryChange": "Use the low portal under the collapsing tiles rather than retracing the upper clocks."
     }
   },
-  "bindings": [],
-  "triggers": [],
+  "bindings": [
+    {
+      "id": "upper-key",
+      "type": "key",
+      "cell": [
+        18,
+        9
+      ]
+    },
+    {
+      "id": "far-key",
+      "type": "key",
+      "cell": [
+        26,
+        13
+      ]
+    },
+    {
+      "id": "waterfall-lower-gate",
+      "type": "gate",
+      "cells": [
+        [
+          20,
+          11
+        ],
+        [
+          20,
+          12
+        ],
+        [
+          20,
+          13
+        ],
+        [
+          20,
+          14
+        ],
+        [
+          20,
+          15
+        ]
+      ],
+      "requiredKeys": [
+        "upper-key"
+      ]
+    },
+    {
+      "id": "far-drop",
+      "type": "crumble",
+      "cells": [
+        [
+          25,
+          14
+        ],
+        [
+          26,
+          14
+        ],
+        [
+          27,
+          14
+        ]
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "open-return-drop",
+      "condition": {
+        "event": "collectKey",
+        "key": "far-key"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "startCrumble",
+          "target": "far-drop",
+          "delayTicks": 14
+        }
+      ]
+    }
+  ],
   "lasers": [
     {
       "id": "waterfall",

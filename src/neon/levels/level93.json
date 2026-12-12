@@ -29,15 +29,15 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#.........................K....#",
-    "#.....................##>>>#####",
+    "#.........................K.S..#",
+    "#.....................##>FF#####",
     "#.......................L......#",
     "#.......................L......#",
     "#............K..........L......#",
-    "#..........######B#.....L......#",
+    "#..........######B#.....L....E.#",
+    "#.......................L....###",
     "#.......................L......#",
-    "#.......................L......#",
-    "#..P....................L....E.#",
+    "#..P....................L^^....#",
     "######B###..........############",
     "#..............................#"
   ],
@@ -60,16 +60,20 @@
       7
     ],
     [
-      21,
-      10
+      26,
+      9
     ],
     [
-      21,
-      15
+      27,
+      14
+    ],
+    [
+      28,
+      14
     ],
     [
       29,
-      15
+      12
     ]
   ],
   "tombs": 1,
@@ -77,54 +81,132 @@
   "noTombCells": [
     [
       24,
-      9
+      7
     ],
     [
-      24,
-      10
+      25,
+      7
     ],
     [
-      24,
-      11
+      26,
+      7
     ],
     [
-      24,
-      12
+      27,
+      7
     ],
     [
-      24,
-      13
+      28,
+      7
     ],
     [
-      24,
-      14
+      29,
+      7
     ],
     [
       24,
       15
+    ],
+    [
+      25,
+      15
+    ],
+    [
+      26,
+      15
+    ],
+    [
+      27,
+      15
+    ],
+    [
+      28,
+      15
+    ],
+    [
+      29,
+      15
+    ],
+    [
+      30,
+      15
+    ],
+    [
+      28,
+      12
+    ],
+    [
+      29,
+      12
+    ],
+    [
+      30,
+      12
     ]
   ],
   "design": {
-    "structure": "summit-current-dive-under-beam",
+    "structure": "furnace-key-opens-an-offset-drop",
     "chapter": 19,
     "lesson": "twist",
     "spatialProfile": "return-spur",
-    "decision": "Link two flights, brake against the summit current and read the beam before the low return",
+    "decision": "Drop through the seam and steer onto the right bank before rebounding onto the raised exit shelf.",
     "signature": {
-      "route": "summit-current-dive-under-beam",
+      "route": "furnace-key-opens-an-offset-drop",
       "primaryMechanic": "spring",
       "secondaryMechanics": [
-        "belt",
-        "laser",
-        "keys"
+        "triggered-crumble",
+        "concealed-spike",
+        "timed-laser"
       ],
-      "trick": "The lower divider is harmless on the high ascent but blocks the final ground return",
-      "decision": "Link two flights, brake against the summit current and read the beam before the low return",
-      "retryChange": "Use the high bank to choose when to descend rather than dropping into an active divider"
+      "trick": "The summit key cracks a shaft in the belt. Going straight down leads to spikes, and holding right runs toward a reactive tooth.",
+      "decision": "Drop through the seam and steer onto the right bank before rebounding onto the raised exit shelf.",
+      "retryChange": "If you are late to the seam, descend from the left and use the lower beam opening to reach the opposite bank."
     }
   },
-  "bindings": [],
-  "triggers": [],
+  "bindings": [
+    {
+      "id": "furnace-key",
+      "type": "key",
+      "cell": [
+        26,
+        7
+      ]
+    },
+    {
+      "id": "dive-seam",
+      "type": "crumble",
+      "cells": [
+        [
+          25,
+          8
+        ],
+        [
+          26,
+          8
+        ]
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "key-opens-dive",
+      "condition": {
+        "event": "collectKey",
+        "key": "furnace-key"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "startCrumble",
+          "target": "dive-seam",
+          "delayTicks": 11
+        }
+      ]
+    }
+  ],
   "lasers": [
     {
       "id": "descent-divider",

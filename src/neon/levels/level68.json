@@ -35,9 +35,9 @@
     "#..............................#",
     "#............K.................#",
     "#..........#####B#.............#",
-    "#LLLLLLLLLLLLLLLLLLLLLLLLLLLLLL#",
+    "#LLLLLLLLLLLLLLLL..LLLLLLLLLLLL#",
     "#..............................#",
-    "#..P.................E.........#",
+    "#..P..............##.E.........#",
     "######B###........##############",
     "#..............................#"
   ],
@@ -56,11 +56,15 @@
       7
     ],
     [
-      30,
-      9
+      20,
+      10
     ],
     [
-      26,
+      17,
+      13
+    ],
+    [
+      19,
       14
     ],
     [
@@ -71,66 +75,6 @@
   "tombs": 2,
   "schemaVersion": 1,
   "noTombCells": [
-    [
-      1,
-      13
-    ],
-    [
-      2,
-      13
-    ],
-    [
-      3,
-      13
-    ],
-    [
-      4,
-      13
-    ],
-    [
-      5,
-      13
-    ],
-    [
-      6,
-      13
-    ],
-    [
-      7,
-      13
-    ],
-    [
-      8,
-      13
-    ],
-    [
-      9,
-      13
-    ],
-    [
-      10,
-      13
-    ],
-    [
-      11,
-      13
-    ],
-    [
-      12,
-      13
-    ],
-    [
-      13,
-      13
-    ],
-    [
-      14,
-      13
-    ],
-    [
-      15,
-      13
-    ],
     [
       16,
       13
@@ -152,149 +96,50 @@
       13
     ],
     [
-      21,
-      13
-    ],
-    [
-      22,
-      13
-    ],
-    [
-      23,
-      13
-    ],
-    [
-      24,
-      13
-    ],
-    [
-      25,
-      13
-    ],
-    [
-      26,
-      13
-    ],
-    [
-      27,
-      13
-    ],
-    [
-      28,
-      13
-    ],
-    [
-      29,
-      13
-    ],
-    [
-      30,
-      13
-    ],
-    [
-      1,
-      15
-    ],
-    [
-      2,
-      15
-    ],
-    [
-      4,
-      15
-    ],
-    [
-      5,
-      15
-    ],
-    [
-      6,
-      15
-    ],
-    [
-      7,
-      15
-    ],
-    [
-      8,
-      15
-    ],
-    [
-      9,
-      15
+      17,
+      14
     ],
     [
       18,
-      15
+      14
     ],
     [
       19,
-      15
+      14
     ],
     [
       20,
-      15
+      14
     ],
     [
-      22,
-      15
-    ],
-    [
-      23,
-      15
-    ],
-    [
-      24,
-      15
-    ],
-    [
-      25,
-      15
-    ],
-    [
-      26,
-      15
-    ],
-    [
-      27,
-      15
-    ],
-    [
-      28,
-      15
-    ],
-    [
-      29,
-      15
-    ],
-    [
-      30,
-      15
+      21,
+      14
     ]
   ],
   "design": {
-    "structure": "curtain-ascent-and-dive",
+    "structure": "split-light-curtain-dive",
     "chapter": 14,
     "lesson": "twist",
     "spatialProfile": "split-level",
-    "decision": "Launch through a clear curtain, collect both high objectives, then predict the descent interval",
+    "decision": "Launch through the left curtain. On return, time the right half or angle through the opening instead of falling at full speed.",
     "signature": {
-      "route": "curtain-ascent-and-dive",
-      "primaryMechanic": "spring",
+      "route": "split-light-curtain-dive",
+      "primaryMechanic": "timed-laser",
       "secondaryMechanics": [
-        "laser",
-        "keys"
+        "two-phase-curtains",
+        "spring",
+        "controlled-drop"
       ],
-      "trick": "The same horizontal curtain is crossed upward and later downward after the summit pickup",
-      "decision": "Launch through a clear curtain, collect both high objectives, then predict the descent interval",
-      "retryChange": "Watch the curtain from the high plateau before stepping off toward the lower exit"
+      "trick": "The two curtains pulse out of phase. The break between them lines up with the lower catch ledge.",
+      "decision": "Launch through the left curtain. On return, time the right half or angle through the opening instead of falling at full speed.",
+      "retryChange": "Return to the inner edge of the high key platform before choosing the descent."
     }
   },
   "bindings": [],
   "triggers": [],
   "lasers": [
     {
-      "id": "curtain",
+      "id": "outbound-curtain",
       "cells": [
         [
           1,
@@ -359,15 +204,17 @@
         [
           16,
           13
-        ],
-        [
-          17,
-          13
-        ],
-        [
-          18,
-          13
-        ],
+        ]
+      ],
+      "periodTicks": 180,
+      "safeTicks": 120,
+      "warningTicks": 30,
+      "phaseOffsetTicks": 0,
+      "initiallyEnabled": true
+    },
+    {
+      "id": "return-curtain",
+      "cells": [
         [
           19,
           13
@@ -420,7 +267,7 @@
       "periodTicks": 180,
       "safeTicks": 120,
       "warningTicks": 30,
-      "phaseOffsetTicks": 0,
+      "phaseOffsetTicks": 90,
       "initiallyEnabled": true
     }
   ]

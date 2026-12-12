@@ -31,13 +31,13 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#..............................#",
     "#...........................E..#",
     "#..........................#####",
-    "#...................K..........#",
-    "#.............##DDDDDDDD##.....#",
+    "#......................DDDD#####",
+    "#.....................K........#",
+    "#.............##DDDDD##........#",
     "#....K.....P...................#",
-    "####DDDDDDD##..................#",
+    "####DDD##DD##..................#",
     "#..............................#",
     "##############.................#"
   ],
@@ -60,74 +60,139 @@
       12
     ],
     [
-      25,
+      22,
       12
     ],
     [
-      28,
+      24,
       10
+    ],
+    [
+      28,
+      9
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
   "noTombCells": [
     [
-      12,
+      4,
       14
     ],
     [
-      14,
-      12
-    ],
-    [
-      11,
+      5,
       14
     ],
     [
-      15,
-      12
+      6,
+      14
     ],
     [
-      25,
-      12
+      7,
+      14
     ],
     [
-      27,
+      8,
+      14
+    ],
+    [
+      9,
+      14
+    ],
+    [
+      10,
+      14
+    ],
+    [
+      16,
+      10
+    ],
+    [
+      17,
+      10
+    ],
+    [
+      18,
+      10
+    ],
+    [
+      19,
+      10
+    ],
+    [
+      20,
+      10
+    ],
+    [
+      21,
+      10
+    ],
+    [
+      22,
+      10
+    ],
+    [
+      23,
       10
     ],
     [
       24,
-      12
-    ],
-    [
-      28,
       10
     ],
     [
-      5,
-      16
+      25,
+      10
     ],
     [
-      11,
-      16
+      26,
+      10
+    ],
+    [
+      17,
+      12
+    ],
+    [
+      18,
+      12
+    ],
+    [
+      19,
+      12
+    ],
+    [
+      20,
+      12
+    ],
+    [
+      21,
+      12
+    ],
+    [
+      22,
+      12
+    ],
+    [
+      23,
+      12
     ]
   ],
   "design": {
-    "structure": "patient-staircase-key-detour",
+    "structure": "split-clock-risers",
     "chapter": 12,
     "lesson": "combine",
     "spatialProfile": "return-spur",
-    "decision": "Resolve the near detour before climbing and brake on permanent stair corners",
+    "decision": "Detour left first, then climb to the permanent key bank. Wait there for the higher step to align.",
     "signature": {
-      "route": "patient-staircase-key-detour",
-      "primaryMechanic": "blinking-floor",
+      "route": "split-clock-risers",
+      "primaryMechanic": "periodic-floor",
       "secondaryMechanics": [
-        "keys",
-        "vertical-route"
+        "lower-detour",
+        "offset-staircase",
+        "keys"
       ],
-      "trick": "The first key is behind the start; the higher bridge needs a new departure from permanent pads",
-      "decision": "Resolve the near detour before climbing and brake on permanent stair corners",
-      "retryChange": "Wait at the two-cell observation pads before committing to the next blinking span"
+      "trick": "The low key has its own cadence. The climb alternates a stable key bank and an offset step that phases on its own clock.",
+      "decision": "Detour left first, then climb to the permanent key bank. Wait there for the higher step to align.",
+      "retryChange": "Hold position on stone between the two height changes instead of taking the whole staircase in one jump."
     }
   },
   "bindings": [],

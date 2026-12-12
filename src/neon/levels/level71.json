@@ -36,10 +36,10 @@
     "#..................##>>>##.....#",
     "#..............K...............#",
     "#...........##>>##..........r..#",
-    "#..P.u....................##>>##",
-    "##############>>>>>>>>>##......#",
+    "#..P.u....................F>>>##",
+    "##############>>>DDD>>>##......#",
     "#..............................#",
-    "#..............................#"
+    "#..............##B##...........#"
   ],
   "zones": [],
   "route": [
@@ -56,7 +56,15 @@
       13
     ],
     [
-      21,
+      24,
+      14
+    ],
+    [
+      20,
+      14
+    ],
+    [
+      16,
       14
     ],
     [
@@ -72,42 +80,67 @@
   "schemaVersion": 1,
   "noTombCells": [
     [
+      16,
+      14
+    ],
+    [
       17,
-      12
+      14
+    ],
+    [
+      18,
+      14
     ],
     [
       19,
-      10
-    ],
-    [
-      16,
-      12
+      14
     ],
     [
       20,
-      10
+      14
     ],
     [
-      15,
-      14
+      24,
+      13
+    ],
+    [
+      25,
+      13
+    ],
+    [
+      26,
+      13
+    ],
+    [
+      27,
+      13
+    ],
+    [
+      28,
+      13
+    ],
+    [
+      29,
+      13
     ]
   ],
   "design": {
-    "structure": "ridge-chase-two-turns",
+    "structure": "ridge-drop-and-phase-return",
     "chapter": 15,
     "lesson": "introduce",
     "spatialProfile": "split-level",
-    "decision": "Chase up to the ridge, brake and turn on the far bank, then read the lower return route instead of reclimbing",
+    "decision": "Land inward as the far belt reverses, then time the jump across the low seam on the way to the final door.",
     "signature": {
-      "route": "ridge-chase-two-turns",
+      "route": "ridge-drop-and-phase-return",
       "primaryMechanic": "fleeing-exit",
       "secondaryMechanics": [
-        "belt",
-        "keys"
+        "reversing-conveyor",
+        "phase-gap",
+        "crumble"
       ],
-      "trick": "The goal first escapes toward the far bank, then returns home as the floor arrows turn left",
-      "decision": "Chase up to the ridge, brake and turn on the far bank, then read the lower return route instead of reclimbing",
-      "retryChange": "Follow the second destination and its changed arrows; permanent pads protect the uphill jumps"
+      "trick": "The far door lands on a reversing belt. The takeoff at its inner edge crumbles and the low return has a pulsing seam.",
+      "decision": "Land inward as the far belt reverses, then time the jump across the low seam on the way to the final door.",
+      "retryChange": "Leave the far brittle edge before it drops and use the last solid tread as a takeoff point."
     }
   },
   "bindings": [
@@ -154,18 +187,6 @@
           15
         ],
         [
-          17,
-          15
-        ],
-        [
-          18,
-          15
-        ],
-        [
-          19,
-          15
-        ],
-        [
           20,
           15
         ],
@@ -184,6 +205,10 @@
       "type": "belt",
       "cells": [
         [
+          27,
+          14
+        ],
+        [
           28,
           14
         ],
@@ -192,6 +217,17 @@
           14
         ]
       ]
+    },
+    {
+      "id": "far-edge",
+      "type": "crumble",
+      "cells": [
+        [
+          26,
+          14
+        ]
+      ],
+      "activation": "trigger"
     }
   ],
   "triggers": [
@@ -245,6 +281,11 @@
           "target": "far-flow",
           "direction": -1,
           "delayTicks": 1
+        },
+        {
+          "cmd": "startCrumble",
+          "target": "far-edge",
+          "delayTicks": 24
         }
       ]
     }

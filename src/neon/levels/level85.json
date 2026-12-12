@@ -31,13 +31,13 @@
     "#########......................#",
     "#..............................#",
     "#..............................#",
-    "#.................K............#",
-    "#.........#############........#",
+    "#.................K.....X......#",
+    "#.........##########NN#........#",
     "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..E.....................^..K..#",
-    "################################",
+    "#...........................K..#",
+    "#..........................###.#",
+    "#..E..............S......^.....#",
+    "#####################D.#########",
     "#..............................#",
     "#..............................#"
   ],
@@ -61,22 +61,34 @@
     ],
     [
       23,
-      11
-    ],
-    [
-      28,
-      14
+      10
     ],
     [
       24,
-      14
+      13
+    ],
+    [
+      28,
+      12
+    ],
+    [
+      24,
+      13
+    ],
+    [
+      22,
+      13
     ],
     [
       20,
       14
     ],
     [
-      8,
+      16,
+      14
+    ],
+    [
+      9,
       14
     ],
     [
@@ -86,23 +98,73 @@
   ],
   "tombs": 2,
   "schemaVersion": 1,
-  "noTombCells": [],
+  "noTombCells": [
+    [
+      18,
+      14
+    ],
+    [
+      19,
+      14
+    ],
+    [
+      20,
+      14
+    ],
+    [
+      21,
+      14
+    ],
+    [
+      22,
+      14
+    ],
+    [
+      23,
+      14
+    ],
+    [
+      24,
+      14
+    ],
+    [
+      23,
+      12
+    ],
+    [
+      24,
+      12
+    ],
+    [
+      25,
+      12
+    ],
+    [
+      26,
+      12
+    ],
+    [
+      27,
+      12
+    ]
+  ],
   "design": {
-    "structure": "crossed-fall-then-mirror-home",
+    "structure": "mirror-drop-and-rock-bait",
     "chapter": 17,
     "lesson": "master",
     "spatialProfile": "offset-ledges",
-    "decision": "Separate the fall correction, visible spike jump and return-border input change",
+    "decision": "Aim the drop before entering the mirror border, then hop to the key shelf and return beneath the false rim.",
     "signature": {
-      "route": "crossed-fall-then-mirror-home",
-      "primaryMechanic": "input-invert",
+      "route": "mirror-drop-and-rock-bait",
+      "primaryMechanic": "reverse-controls",
       "secondaryMechanics": [
-        "keys",
-        "spikes"
+        "ghost-floor",
+        "falling-rock",
+        "offset-keys"
       ],
-      "trick": "Descending out of the field changes steering before the far pickup; the lower return enters it again",
-      "decision": "Separate the fall correction, visible spike jump and return-border input change",
-      "retryChange": "Land on the permanent outer bank before preparing the return jump"
+      "trick": "The far end of the middle shelf looks solid but drops early. A suspended rock marks the descent and the far key sits above the spike.",
+      "decision": "Aim the drop before entering the mirror border, then hop to the key shelf and return beneath the false rim.",
+      "retryChange": "If the rock covers the direct descent, land short and let it fall before crossing."
     }
   },
   "bindings": [],

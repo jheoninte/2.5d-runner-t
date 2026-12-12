@@ -31,11 +31,11 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#.............uK.....R......Kr.#",
-    "#............<<<<...>>>...######",
+    "#..............K.....R......Kr.#",
+    "#............<<<<...>>>...FF####",
     "#..............................#",
-    "#..............................#",
-    "#......>BB.....................#",
+    "#.............u.....####.......#",
+    "#......>BB..#####..............#",
     "#..............................#",
     "#..P...........................#",
     "####BB##.......................#",
@@ -60,35 +60,83 @@
       9
     ],
     [
+      25,
+      10
+    ],
+    [
+      21,
+      11
+    ],
+    [
       14,
-      9
+      12
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
   "noTombCells": [
     [
-      7,
-      15
+      24,
+      9
+    ],
+    [
+      25,
+      9
+    ],
+    [
+      26,
+      9
+    ],
+    [
+      27,
+      9
+    ],
+    [
+      28,
+      9
+    ],
+    [
+      29,
+      9
+    ],
+    [
+      12,
+      12
+    ],
+    [
+      13,
+      12
+    ],
+    [
+      14,
+      12
+    ],
+    [
+      15,
+      12
+    ],
+    [
+      16,
+      12
     ]
   ],
   "design": {
-    "structure": "spring-summit-door-double-back",
+    "structure": "summit-chase-with-underside-landing",
     "chapter": 15,
     "lesson": "twist",
     "spatialProfile": "split-level",
-    "decision": "Land for the first key, follow the far stop, then brake and cross back to the middle door",
+    "decision": "Use the spring to chase the first hop, then angle the drop from the brittle rim toward the low home platform.",
     "signature": {
-      "route": "spring-summit-door-double-back",
+      "route": "summit-chase-with-underside-landing",
       "primaryMechanic": "fleeing-exit",
       "secondaryMechanics": [
         "spring",
-        "belt",
-        "keys"
+        "crumble",
+        "controlled-drop"
       ],
-      "trick": "The summit door escapes east before returning across the high ledges as their arrows turn west",
-      "decision": "Land for the first key, follow the far stop, then brake and cross back to the middle door",
-      "retryChange": "Use the far stone bank to release the spring-flight input before the westward return"
+      "trick": "The summit key breaks the left rim of the right summit. The last door is below the original approach.",
+      "decision": "Use the spring to chase the first hop, then angle the drop from the brittle rim toward the low home platform.",
+      "retryChange": "Once the door moves down, aim for the lower catch shelf instead of retracing the summit."
     }
   },
   "bindings": [
@@ -133,6 +181,21 @@
           10
         ]
       ]
+    },
+    {
+      "id": "leaving-rim",
+      "type": "crumble",
+      "cells": [
+        [
+          26,
+          10
+        ],
+        [
+          27,
+          10
+        ]
+      ],
+      "activation": "trigger"
     }
   ],
   "triggers": [
@@ -151,6 +214,11 @@
           "target": "home-current",
           "direction": -1,
           "delayTicks": 1
+        },
+        {
+          "cmd": "startCrumble",
+          "target": "leaving-rim",
+          "delayTicks": 18
         }
       ]
     }

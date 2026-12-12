@@ -23,6 +23,7 @@ const GLITCH_KINDS=new Set<number>([KIND.GHOST,KIND.TRAP,KIND.CRUMBLE,KIND.QDROP
 
 export class StageView {
   root=new T.Group();
+  readonly lowerCavern = new T.Group();
   robot=new Robot();
   private rescueCue?:T.Group;
   private rescueLife?:T.Mesh;
@@ -50,12 +51,11 @@ export class StageView {
   readonly rockShatter:RockShatter;
   private readonly vaultPanels?: VaultPanels;
 
-  paintFoundation(ctx: CanvasRenderingContext2D, tile: number): void {
-    this.vaultPanels?.paintFoundation(ctx, COLS, tile, col => this.world.lv.kind[(ROWS - 1) * COLS + col] === KIND.SOLID);
-  }
-
   constructor(private world:World,private detailed=false,vaultFinish=false) {
     if (vaultFinish) this.vaultPanels = new VaultPanels();
+    this.lowerCavern.name = 'lower-cavern';
+    this.lowerCavern.visible = false;
+    if (this.vaultPanels) this.buildLowerCavern(this.vaultPanels);
     this.portals=new PortalField(world);this.root.add(this.portals.root);
     this.phasePlatforms=new PhasePlatforms(world);this.root.add(this.phasePlatforms.root);
     this.devices=new StageDevices(world);this.root.add(this.devices.root);
@@ -196,6 +196,41 @@ export class StageView {
       this.flyingSpikes.push({projectile,lane,afterglow});
     }
   }
+
+  private buildLowerCavern(panels: VaultPanels): void {
+    this.root.add(this.lowerCavern);
+    for (let col = 0; col < COLS; col++) {
+      if (this.world.lv.kind[(ROWS - 1) * COLS + col] !== KIND.SOLID) continue;
+      const pier = new T.Group();
+      pier.position.set(col + .5, -.5, 0);
+      this.lowerCavern.add(pier);
+      box(pier, [.99, 1.01, 1.8], [0, 0, -.9], m.steel, .035).castShadow = false;
+      if (col === 0 || col === COLS - 1) {
+        box(pier, [.87, .78, .055], [0, -.035, .022], m.dark, .06).castShadow = false;
+      } else {
+        panels.add(pier, col, ROWS, false);
+      }
+    }
+    // Projected span y = 1.6 to -1.4 after the camera's depth shear.
+    const shade = new T.Mesh(new T.PlaneGeometry(COLS + 4, 3), new T.ShaderMaterial({
+      transparent: true, depthWrite: false, toneMapped: false,
+      vertexShader: `
+        varying float vHeight;
+        void main() {
+          vHeight = uv.y;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
+        }`,
+      fragmentShader: `
+        varying float vHeight;
+        void main() {
+          float shade = smoothstep(0., 1., 1. - vHeight) * .79;
+          gl_FragColor = vec4(.0015, .003, .009, shade);
+        }`,
+    }));
+    shade.position.set(COLS / 2, -.8, 3);
+    shade.renderOrder = 12;
+    this.lowerCavern.add(shade);
+  }
   private buildDoor(parent:T.Group,detail:boolean){
     box(parent,[1.12,1.12,.42],[0,.56,-.2],m.dark,.18);
     box(parent,[.82,.96,.07],[0,.49,.04],m.brass,.14);
@@ -297,7 +332,7 @@ export class StageView {
     this.rockShatter.update(dt,effects);
     this.devices.update(world,effects);this.phasePlatforms.update(world);
     this.keys.forEach((key,i)=>{key.visible=!(world.keyMask&(1<<i));key.rotation.y=effects.ambientMotion&&!reduced?time*ART.devices.keySpin:.3;key.position.y=ROWS-world.lv.keys[i].row-.5+(effects.ambientMotion&&!reduced?Math.sin(time*2+i)*ART.devices.keyBob:0);});
-    this.portals.update(world,effects);
+    this.portals.update(world,effects,time);
     this.lasers.forEach((l,i)=>l.update(world,i,effects.enhancedEffects));
   }
   disposeEffects(){this.vaultPanels?.dispose();this.rockShatter.dispose();this.flyingSpikes.forEach(art=>art.afterglow.dispose());}

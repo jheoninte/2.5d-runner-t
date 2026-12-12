@@ -28,20 +28,28 @@
     "#...............#..............#",
     "#...............#..............#",
     "#..P............#......b.......#",
-    "#########.......#...#######NN..#",
+    "#########.......#...####NNNN...#",
     "#...............#..............#",
     "#...............#..............#",
     "#...............#..............#",
+    "#...............#.........######",
+    "#...............#...........K..#",
     "#...............#..............#",
     "#...............#..............#",
-    "#...............#..............#",
-    "#...............#..............#",
-    "#..E...2.....a..#...1.......K..#",
+    "#..E...2.....a..#...1..........#",
     "###############.#.##############",
     "#...............#..............#",
     "#...............#..............#"
   ],
-  "zones": [],
+  "zones": [
+    {
+      "type": "g",
+      "c0": 26,
+      "c1": 30,
+      "r0": 11,
+      "r1": 14
+    }
+  ],
   "route": [
     [
       12,
@@ -52,7 +60,15 @@
       5
     ],
     [
+      24,
+      13
+    ],
+    [
       28,
+      11
+    ],
+    [
+      24,
       14
     ],
     [
@@ -70,23 +86,77 @@
   ],
   "tombs": 2,
   "schemaVersion": 1,
-  "noTombCells": [],
+  "noTombCells": [
+    [
+      24,
+      11
+    ],
+    [
+      25,
+      11
+    ],
+    [
+      26,
+      11
+    ],
+    [
+      27,
+      11
+    ],
+    [
+      28,
+      11
+    ],
+    [
+      29,
+      11
+    ],
+    [
+      30,
+      11
+    ],
+    [
+      23,
+      14
+    ],
+    [
+      24,
+      14
+    ],
+    [
+      25,
+      14
+    ],
+    [
+      26,
+      14
+    ],
+    [
+      27,
+      14
+    ],
+    [
+      28,
+      14
+    ]
+  ],
   "design": {
-    "structure": "two-pair-downward-shortcut",
+    "structure": "two-pair-inverted-key-shortcut",
     "chapter": 8,
     "lesson": "twist",
     "spatialProfile": "offset-ledges",
-    "decision": "Follow the objective downward, then use the lower portal pair to return home",
+    "decision": "Drop near the inner edge of the false extension, enter the gravity well from below, then exit left to the lower portal pair.",
     "signature": {
-      "route": "two-pair-downward-shortcut",
-      "primaryMechanic": "portal",
+      "route": "two-pair-inverted-key-shortcut",
+      "primaryMechanic": "gravity-flip",
       "secondaryMechanics": [
+        "two-portal-pairs",
         "ghost-floor",
         "keys"
       ],
-      "trick": "The apparent upper extension drops onto the key and a different portal pair closes the loop",
-      "decision": "Follow the objective downward, then use the lower portal pair to return home",
-      "retryChange": "Do not try to climb back to the high arrival; read the lower return portal"
+      "trick": "The false ledge reaches the lower room. A marked gravity well reaches a key on the underside of the upper shelf.",
+      "decision": "Drop near the inner edge of the false extension, enter the gravity well from below, then exit left to the lower portal pair.",
+      "retryChange": "Return toward the floor pair once the ceiling key is collected. The high arrival is separate from the final return."
     }
   },
   "bindings": [],

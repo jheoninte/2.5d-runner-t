@@ -30,10 +30,10 @@
     "#...........2...#..............#",
     "#.........#####.#..............#",
     "#..E.....L......#........L.....#",
-    "####FF##.L......#........L.....#",
-    "#........L...a..#........L.K.1.#",
+    "####FFF#.L......#........L.....#",
+    "#........L...a..#........L...1.#",
     "#........L#####.#........L######",
-    "#........L......#........L.....#",
+    "#........L......#........L..K..#",
     "#........L......#........L.....#",
     "#........L......#........L.....#",
     "#..P.K...L......#...b....L.....#",
@@ -41,7 +41,15 @@
     "#...............#..............#",
     "#...............#..............#"
   ],
-  "zones": [],
+  "zones": [
+    {
+      "type": "g",
+      "c0": 26,
+      "c1": 30,
+      "r0": 11,
+      "r1": 14
+    }
+  ],
   "route": [
     [
       5,
@@ -64,7 +72,15 @@
       14
     ],
     [
-      22,
+      24,
+      14
+    ],
+    [
+      28,
+      11
+    ],
+    [
+      23,
       14
     ],
     [
@@ -92,63 +108,39 @@
   "schemaVersion": 1,
   "noTombCells": [
     [
-      9,
-      7
-    ],
-    [
-      25,
-      7
-    ],
-    [
-      9,
-      8
-    ],
-    [
-      25,
-      8
-    ],
-    [
-      9,
-      9
-    ],
-    [
-      25,
-      9
-    ],
-    [
-      9,
-      10
-    ],
-    [
-      25,
-      10
-    ],
-    [
-      9,
-      11
-    ],
-    [
       25,
       11
     ],
     [
-      9,
-      12
+      26,
+      11
     ],
     [
-      25,
-      12
+      27,
+      11
     ],
     [
-      9,
-      13
+      28,
+      11
     ],
     [
-      25,
-      13
+      29,
+      11
     ],
     [
-      9,
+      30,
+      11
+    ],
+    [
+      22,
+      14
+    ],
+    [
+      23,
+      14
+    ],
+    [
+      24,
       14
     ],
     [
@@ -156,28 +148,51 @@
       14
     ],
     [
-      13,
-      8
+      26,
+      14
+    ],
+    [
+      27,
+      14
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      5,
+      7
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      7,
+      7
+    ],
+    [
+      8,
+      7
     ]
   ],
   "design": {
-    "structure": "two-room-spring-flight-crown",
+    "structure": "loop-with-inverted-far-vault",
     "chapter": 14,
     "lesson": "master",
     "spatialProfile": "split-level",
-    "decision": "Read each launch window separately, then choose a deep final landing or jump between permanent home islands",
+    "decision": "Cross at floor height, take the inverted key, return to the spring and use the next safe window for the high launch.",
     "signature": {
-      "route": "two-room-spring-flight-crown",
-      "primaryMechanic": "spring",
+      "route": "loop-with-inverted-far-vault",
+      "primaryMechanic": "gravity-flip",
       "secondaryMechanics": [
-        "laser",
-        "portal",
-        "keys",
-        "triggered-crumble"
+        "two-portal-pairs",
+        "timed-spring",
+        "crumble"
       ],
-      "trick": "The far room has a faster clock; the final arrival warns before a small home-bridge gap opens",
-      "decision": "Read each launch window separately, then choose a deep final landing or jump between permanent home islands",
-      "retryChange": "Wait off the spring for a fresh far-room window and aim at the permanent final landing pads"
+      "trick": "The remote key hangs below the portal deck. The gravity pocket gets the key; the spring on the other side of the timed beam reaches the portal above.",
+      "decision": "Cross at floor height, take the inverted key, return to the spring and use the next safe window for the high launch.",
+      "retryChange": "Set up the spring jump outside the gravity pocket. The home portal still calls for a deliberate landing over the cracking tiles."
     }
   },
   "bindings": [
@@ -191,6 +206,10 @@
         ],
         [
           5,
+          8
+        ],
+        [
+          6,
           8
         ]
       ],

@@ -28,14 +28,14 @@
     "#..............................#",
     "#..............................#",
     "#......##################......#",
-    "#.........K....................#",
+    "#.........K...###..............#",
     "#..............................#",
     "#..............................#",
     "#..............................#",
     "#..............................#",
     "#..............#...............#",
     "#..............#...............#",
-    "#..............#...............#",
+    "#..............#........##.....#",
     "#..............#...............#",
     "#.P............#...........KE..#",
     "################################",
@@ -60,12 +60,20 @@
       6
     ],
     [
+      13,
+      6
+    ],
+    [
+      16,
+      7
+    ],
+    [
       20,
       6
     ],
     [
       24,
-      13
+      12
     ],
     [
       27,
@@ -78,23 +86,68 @@
   ],
   "tombs": 2,
   "schemaVersion": 1,
-  "noTombCells": [],
+  "noTombCells": [
+    [
+      12,
+      6
+    ],
+    [
+      13,
+      6
+    ],
+    [
+      14,
+      6
+    ],
+    [
+      15,
+      6
+    ],
+    [
+      16,
+      6
+    ],
+    [
+      17,
+      6
+    ],
+    [
+      18,
+      6
+    ],
+    [
+      23,
+      12
+    ],
+    [
+      24,
+      12
+    ],
+    [
+      25,
+      12
+    ],
+    [
+      26,
+      12
+    ]
+  ],
   "design": {
-    "structure": "gravity-arch-grounded-second-objective",
+    "structure": "ceiling-step-and-control-exit",
     "chapter": 16,
     "lesson": "introduce",
     "spatialProfile": "split-level",
-    "decision": "Collect the near ceiling key, cross the arch and release east into the grounded final pickup",
+    "decision": "Jump away from the ceiling to clear the lowered lip, then steer onto the right catch shelf as gravity returns.",
     "signature": {
-      "route": "gravity-arch-grounded-second-objective",
-      "primaryMechanic": "gravity",
+      "route": "ceiling-step-and-control-exit",
+      "primaryMechanic": "gravity-flip",
       "secondaryMechanics": [
-        "keys",
-        "descent"
+        "inverted-jump",
+        "grounded-key"
       ],
-      "trick": "The first objective is on the ceiling but the second waits after leaving the field",
-      "decision": "Collect the near ceiling key, cross the arch and release east into the grounded final pickup",
-      "retryChange": "Treat leaving the field as the start of a landing rather than searching the far ceiling for another key"
+      "trick": "A lowered ceiling lip blocks a straight inverted walk. Beyond the arch, a catch shelf marks the return to normal gravity.",
+      "decision": "Jump away from the ceiling to clear the lowered lip, then steer onto the right catch shelf as gravity returns.",
+      "retryChange": "Stop before the ceiling step and jump downward before resuming the rightward crossing."
     }
   },
   "bindings": [],

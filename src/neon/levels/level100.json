@@ -27,16 +27,16 @@
     "#.......L.......#..............#",
     "#.......L.......#..............#",
     "#.......L.......#..............#",
-    "#..r....L...2...#..............#",
-    "####FF##..#####.#..............#",
+    "#..r....L....2..#..............#",
+    "####FF##.#D####.#..............#",
     "#........L......#........L.....#",
     "#........L......#........L.....#",
-    "#........L..Ka..#........L.KR.1#",
-    "#........L#####.#........L######",
+    "#........L..Ka..#........L^KR.1#",
+    "#........L#####.#........LD#####",
     "#........L......#........L.....#",
     "#........L......#........L.....#",
     "#........L......#........L.....#",
-    "#..P.K...L......#...b....L.....#",
+    "#..P.KS..L......#...b....L.....#",
     "#######B#######.#.#####B########",
     "#...............#..............#",
     "#...............#..............#"
@@ -48,7 +48,7 @@
       14
     ],
     [
-      6,
+      7,
       14
     ],
     [
@@ -80,11 +80,11 @@
       9
     ],
     [
-      12,
+      13,
       5
     ],
     [
-      10,
+      11,
       5
     ],
     [
@@ -100,20 +100,72 @@
   "schemaVersion": 1,
   "noTombCells": [
     [
-      8,
-      1
+      5,
+      14
+    ],
+    [
+      6,
+      14
+    ],
+    [
+      7,
+      14
     ],
     [
       8,
-      2
+      14
     ],
     [
-      8,
-      3
+      9,
+      14
     ],
     [
-      8,
-      4
+      10,
+      14
+    ],
+    [
+      25,
+      9
+    ],
+    [
+      26,
+      9
+    ],
+    [
+      27,
+      9
+    ],
+    [
+      28,
+      9
+    ],
+    [
+      29,
+      9
+    ],
+    [
+      30,
+      9
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      6,
+      5
+    ],
+    [
+      7,
+      5
     ],
     [
       8,
@@ -121,98 +173,47 @@
     ],
     [
       9,
-      7
+      5
     ],
     [
-      25,
-      7
+      10,
+      5
     ],
     [
-      9,
-      8
-    ],
-    [
-      25,
-      8
-    ],
-    [
-      9,
-      9
-    ],
-    [
-      25,
-      9
-    ],
-    [
-      9,
-      10
-    ],
-    [
-      25,
-      10
-    ],
-    [
-      9,
-      11
-    ],
-    [
-      25,
-      11
-    ],
-    [
-      9,
-      12
-    ],
-    [
-      25,
-      12
-    ],
-    [
-      9,
-      13
-    ],
-    [
-      25,
-      13
-    ],
-    [
-      9,
-      14
-    ],
-    [
-      25,
-      14
+      11,
+      5
     ],
     [
       12,
-      8
+      5
     ],
     [
       13,
-      8
+      5
+    ],
+    [
+      14,
+      5
     ]
   ],
   "design": {
-    "structure": "hundredth-trick-three-key-fleeing-loop",
+    "structure": "hundredth-trick-launch-commit-and-brake",
     "chapter": 20,
     "lesson": "master",
     "spatialProfile": "return-spur",
-    "decision": "Read both launch clocks, stop on the permanent final arrival bank and combine the last beam crossing with the reacted home seam",
+    "decision": "Jump into the first spring, land beyond the far tooth, then brake on the stone bank after the final portal to time the home beam and jump across the broken seam.",
     "signature": {
-      "route": "hundredth-trick-three-key-fleeing-loop",
-      "primaryMechanic": "combined-route",
+      "route": "hundredth-trick-launch-commit-and-brake",
+      "primaryMechanic": "spring",
       "secondaryMechanics": [
-        "spring",
         "portal",
-        "laser",
-        "fleeing-exit",
-        "crumble",
-        "keys",
-        "switched-clock"
+        "offset-lasers",
+        "concealed-spike",
+        "collapse"
       ],
-      "trick": "The final far key wakes a tall home clock before the return portal reaches the already-cracked finish bridge",
-      "decision": "Read both launch clocks, stop on the permanent final arrival bank and combine the last beam crossing with the reacted home seam",
-      "retryChange": "Pause on room banks and aim beyond the final cracked middle rather than rushing the last portal"
+      "trick": "A reactive tooth guards the near spring. The far key wakes a different clock in the arrival chamber and two home plates collapse.",
+      "decision": "Jump into the first spring, land beyond the far tooth, then brake on the stone bank after the final portal to time the home beam and jump across the broken seam.",
+      "retryChange": "Start the final jump from the last permanent lip. If the phase ledge is absent, use the upper side of the approach jump."
     }
   },
   "bindings": [
@@ -320,8 +321,8 @@
         ]
       ],
       "periodTicks": 180,
-      "safeTicks": 108,
-      "warningTicks": 30,
+      "safeTicks": 101,
+      "warningTicks": 26,
       "phaseOffsetTicks": 90,
       "initiallyEnabled": true
     },
@@ -362,8 +363,8 @@
         ]
       ],
       "periodTicks": 150,
-      "safeTicks": 88,
-      "warningTicks": 30,
+      "safeTicks": 84,
+      "warningTicks": 26,
       "phaseOffsetTicks": 60,
       "initiallyEnabled": true
     },
@@ -391,9 +392,9 @@
           5
         ]
       ],
-      "periodTicks": 160,
-      "safeTicks": 82,
-      "warningTicks": 30,
+      "periodTicks": 150,
+      "safeTicks": 60,
+      "warningTicks": 23,
       "phaseOffsetTicks": 0,
       "initiallyEnabled": false
     }

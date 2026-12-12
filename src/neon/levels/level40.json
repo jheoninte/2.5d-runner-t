@@ -27,16 +27,16 @@
     "#...............#..............#",
     "#...............#..............#",
     "#...............#..............#",
+    "#......G........#..............#",
+    "#......G........#..............#",
+    "#......G........#......b...RK..#",
+    "#......G........#...##########.#",
+    "#...r..G...2....#..............#",
+    "#######HHHH######..............#",
     "#...............#..............#",
+    "#...............#..........###.#",
     "#...............#..............#",
-    "#...............#......b...R...#",
-    "#...............#...##########.#",
-    "#...r......2....#..............#",
-    "#######HH######.#..............#",
-    "#...............#..............#",
-    "#...............#..............#",
-    "#...............#..............#",
-    "#..P.........a..#...1.......K..#",
+    "#..P.........a..#...1.....G.K..#",
     "###############.#.##############",
     "#...............#..............#",
     "#...............#..............#"
@@ -52,8 +52,12 @@
       7
     ],
     [
-      25,
+      28,
       7
+    ],
+    [
+      29,
+      11
     ],
     [
       28,
@@ -74,27 +78,109 @@
   ],
   "tombs": 2,
   "schemaVersion": 1,
-  "noTombCells": [],
+  "noTombCells": [
+    [
+      6,
+      9
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      8,
+      9
+    ],
+    [
+      9,
+      9
+    ],
+    [
+      10,
+      9
+    ],
+    [
+      11,
+      9
+    ],
+    [
+      12,
+      9
+    ],
+    [
+      13,
+      9
+    ],
+    [
+      14,
+      9
+    ],
+    [
+      24,
+      14
+    ],
+    [
+      25,
+      14
+    ],
+    [
+      26,
+      14
+    ],
+    [
+      27,
+      14
+    ],
+    [
+      28,
+      14
+    ],
+    [
+      29,
+      14
+    ],
+    [
+      30,
+      14
+    ],
+    [
+      28,
+      11
+    ],
+    [
+      29,
+      11
+    ]
+  ],
   "design": {
-    "structure": "portal-crown-home-loop",
+    "structure": "crown-key-two-pair-return",
     "chapter": 8,
     "lesson": "master",
     "spatialProfile": "offset-ledges",
-    "decision": "Approach the high goal, descend for the key, and choose the second portal pair to reach its final destination",
+    "decision": "After the summit goal flees, collect the upper key before descending. Fetch the lower key and choose the marked return pair.",
     "signature": {
-      "route": "portal-crown-home-loop",
-      "primaryMechanic": "portal",
+      "route": "crown-key-two-pair-return",
+      "primaryMechanic": "portal-routing",
       "secondaryMechanics": [
         "fleeing-exit",
-        "keys",
-        "hidden-block"
+        "selective-gates",
+        "hidden-block",
+        "two-keys"
       ],
-      "trick": "The goal flees across the divider and the lower key reveals the final home bridge",
-      "decision": "Approach the high goal, descend for the key, and choose the second portal pair to reach its final destination",
-      "retryChange": "Complete the lower key loop instead of chasing the goal back through the outward portal"
+      "trick": "The upper key opens the divider on the lower level. The lower key unfolds the far home span where the second portal pair returns.",
+      "decision": "After the summit goal flees, collect the upper key before descending. Fetch the lower key and choose the marked return pair.",
+      "retryChange": "Read the pair marks and descend along the side perch. Look for both locks on the way home."
     }
   },
   "bindings": [
+    {
+      "id": "upper-key",
+      "type": "key",
+      "cell": [
+        28,
+        7
+      ]
+    },
     {
       "id": "crown-key",
       "type": "key",
@@ -114,9 +200,60 @@
         [
           8,
           10
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          10
         ]
       ],
       "activation": "trigger"
+    },
+    {
+      "id": "right-divider",
+      "type": "gate",
+      "cells": [
+        [
+          26,
+          14
+        ]
+      ],
+      "requiredKeys": [
+        "upper-key"
+      ]
+    },
+    {
+      "id": "home-lock",
+      "type": "gate",
+      "cells": [
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          9
+        ]
+      ],
+      "requiredKeys": [
+        "upper-key",
+        "crown-key"
+      ]
     }
   ],
   "triggers": [

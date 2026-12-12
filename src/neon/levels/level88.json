@@ -35,11 +35,11 @@
     "#..........................K...#",
     "#....................###########",
     "#..............................#",
-    "#######################FFF######",
-    "#..............................#",
-    "#.....E........................#",
-    "################################",
-    "#..............................#"
+    "#######################FFFN#####",
+    "#.............L................#",
+    "#.....E.......L..........^^^...#",
+    "###################t.###########",
+    "#...................^..........#"
   ],
   "zones": [],
   "route": [
@@ -53,11 +53,31 @@
     ],
     [
       20,
+      11
+    ],
+    [
+      20,
       12
     ],
     [
-      24,
-      13
+      23,
+      12
+    ],
+    [
+      23,
+      14
+    ],
+    [
+      22,
+      15
+    ],
+    [
+      18,
+      15
+    ],
+    [
+      14,
+      15
     ],
     [
       6,
@@ -67,74 +87,6 @@
   "tombs": 2,
   "schemaVersion": 1,
   "noTombCells": [
-    [
-      27,
-      12
-    ],
-    [
-      1,
-      15
-    ],
-    [
-      2,
-      15
-    ],
-    [
-      3,
-      15
-    ],
-    [
-      4,
-      15
-    ],
-    [
-      5,
-      15
-    ],
-    [
-      7,
-      15
-    ],
-    [
-      8,
-      15
-    ],
-    [
-      9,
-      15
-    ],
-    [
-      10,
-      15
-    ],
-    [
-      11,
-      15
-    ],
-    [
-      12,
-      15
-    ],
-    [
-      13,
-      15
-    ],
-    [
-      14,
-      15
-    ],
-    [
-      15,
-      15
-    ],
-    [
-      16,
-      15
-    ],
-    [
-      17,
-      15
-    ],
     [
       18,
       15
@@ -174,36 +126,25 @@
     [
       27,
       15
-    ],
-    [
-      28,
-      15
-    ],
-    [
-      29,
-      15
-    ],
-    [
-      30,
-      15
     ]
   ],
   "design": {
-    "structure": "missing-passage-opens-downward",
+    "structure": "missing-passage-offset-drop",
     "chapter": 18,
     "lesson": "twist",
     "spatialProfile": "return-spur",
-    "decision": "Leave the upper balcony, turn into the newly opened floor passage, then follow the lower finish corridor",
+    "decision": "Drop through the left side of the opened seal, cross the failing seam and use the permanent bank to time the beam.",
     "signature": {
-      "route": "missing-passage-opens-downward",
+      "route": "missing-passage-offset-drop",
       "primaryMechanic": "triggered-crumble",
       "secondaryMechanics": [
-        "keys",
-        "hidden-route"
+        "ghost-floor",
+        "timed-laser",
+        "concealed-drop"
       ],
-      "trick": "The final key opens the sealed lower passage instead of destroying the route ahead",
-      "decision": "Leave the upper balcony, turn into the newly opened floor passage, then follow the lower finish corridor",
-      "retryChange": "Look below the key reaction instead of trying to retrace every upper jump"
+      "trick": "The upper seal opens, but its right edge drops toward spikes. A second seam vanishes near the low beam.",
+      "decision": "Drop through the left side of the opened seal, cross the failing seam and use the permanent bank to time the beam.",
+      "retryChange": "Brake before the drop so the chamber wall does not guide you into the spikes."
     }
   },
   "bindings": [
@@ -250,8 +191,34 @@
           "cmd": "startCrumble",
           "target": "seal",
           "delayTicks": 12
+        },
+        {
+          "cmd": "setLaserEnabled",
+          "target": "passage-clock",
+          "delayTicks": 32,
+          "enabled": true
         }
       ]
+    }
+  ],
+  "lasers": [
+    {
+      "id": "passage-clock",
+      "cells": [
+        [
+          14,
+          14
+        ],
+        [
+          14,
+          15
+        ]
+      ],
+      "periodTicks": 135,
+      "safeTicks": 37,
+      "warningTicks": 17,
+      "phaseOffsetTicks": 83,
+      "initiallyEnabled": false
     }
   ]
 }

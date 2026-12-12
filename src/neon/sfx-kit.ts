@@ -1,12 +1,12 @@
 /** Neon Trickster one-shots. Music transport and simulation never depend on this kit. */
 export type SfxName = 'jump' | 'land' | 'die' | 'win' | 'pop' | 'crumble' | 'crumbleBreak'
-  | 'reveal' | 'teleport' | 'flip' | 'click' | 'fall' | 'thud' | 'spring' | 'key' | 'laserWarn' | 'laserFire';
+  | 'reveal' | 'teleport' | 'flip' | 'click' | 'fall' | 'rockShatter' | 'thud' | 'spring' | 'key' | 'laserWarn' | 'laserFire';
 type Voice = {kind: 'tone' | 'noise'; wave: OscillatorType; hz: number; endHz: number; duration: number; gain: number; delay: number};
 type Program = {role: 'se' | 'jingle'; pitch: 'tonal' | 'gesture' | 'noise'; priority: number; cooldown: number; duck: number; voices: readonly Voice[]};
 const tone = (wave: OscillatorType, hz: number, endHz: number, duration: number, gain: number, delay = 0): Voice =>
   ({kind: 'tone', wave, hz, endHz, duration, gain, delay});
-const noise = (hz: number, duration: number, gain: number, delay = 0): Voice =>
-  ({kind: 'noise', wave: 'sine', hz, endHz: hz, duration, gain, delay});
+const noise = (hz: number, duration: number, gain: number, delay = 0, endHz = hz): Voice =>
+  ({kind: 'noise', wave: 'sine', hz, endHz, duration, gain, delay});
 
 export const SFX_TUNING = Object.freeze({
   enabled: true, variation: true, musicDucking: true,
@@ -56,10 +56,14 @@ export const SFX_KIT: Readonly<Record<SfxName, Program>> = {
   // UI: quiet, immediate confirmation; no melodic tail or music duck.
   click: {role:'se',pitch:'tonal',priority:2,cooldown:.03,duck:1,
     voices:[tone('triangle',659.255,659.255,.045,.18)]},
-  // Falling block: a low descending motor cue, not a death sound.
-  fall: {role:'se',pitch:'gesture',priority:2,cooldown:.1,duck:1,
-    voices:[tone('sawtooth',160,80,.23,.12),noise(450,.13,.14)]},
-  // Block impact: low body and debris; stronger than an ordinary foot landing.
+  // Rock falling: a downward rush of air with a low, hollow sweep.
+  fall: {role:'se',pitch:'gesture',priority:3,cooldown:.075,duck:1,
+    voices:[noise(2100,.25,.53,0,310),tone('triangle',310,88,.23,.24,.018),noise(720,.16,.18,.06,235)]},
+  // Stone shatter: a heavy hit and sharp crack, then two lighter chips skitter away.
+  rockShatter: {role:'se',pitch:'gesture',priority:4,cooldown:.075,duck:.78,
+    voices:[tone('triangle',149,50,.22,.58),noise(580,.18,.48,0,310),noise(2850,.071,.43),
+      noise(1730,.085,.30,.047,950),noise(2420,.062,.19,.119,1280),noise(1260,.074,.11,.183,620)]},
+  // Floor-trap impact: the original low knock behind the false finish.
   thud: {role:'se',pitch:'gesture',priority:4,cooldown:.08,duck:.82,
     voices:[tone('triangle',95,38,.17,.4),noise(430,.13,.32),noise(1600,.04,.1)]},
   // Key: three fixed C/E/G glass notes; tonal rewards never receive random detuning.
@@ -121,6 +125,10 @@ export class SfxPlayer {
       }else{
         const buffer=this.ctx.createBufferSource();buffer.buffer=this.noise;
         const filter=this.ctx.createBiquadFilter();filter.type='bandpass';filter.frequency.value=voice.hz*pitch;filter.Q.value=.7;
+        if(voice.endHz!==voice.hz){
+          filter.frequency.setValueAtTime(voice.hz*pitch,start);
+          filter.frequency.exponentialRampToValueAtTime(voice.endHz*pitch,end);
+        }
         source=buffer;source.connect(filter);filter.connect(envelope);group.nodes.push(filter);
       }
       envelope.gain.setValueAtTime(SFX_TUNING.floor,start);

@@ -194,3 +194,11 @@ Grouped end hardware and mandatory static safe/warning/live cues report existing
 Extend accepted art through150. Existing pose/cloth consume local gravity, periodic floor/status hardware consumes source time/solidity, ceiling devices show the actual contact face, inverted arrival uses the existing dissolve. Mandatory cues survive effects-off/reduced. No new shake/flash/hit-stop/audio/timescale, rules or solver key. Existing optional motion/VFX settings retained. See docs/STAGES_51_150_COVERAGE.md for validation and limitations.
 
 Ceiling-contact follow-up: existing jump/land particles retain the emitting surface gravity sign in their bounded slots, preventing an inverted landing burst from spraying into the ceiling. No new count, rate, flash or sound. Actual phone-size source76jump/touch verifies live inverted slots; build passes.
+
+## 2026-12-12 — Title PLAY glow
+
+The title uses a saturated coral-pink face and a warm rim. A cached additive halo follows the button outline and pulses over 3.6 seconds between 0.54 and 0.90 opacity. The existing scenery-motion and reduced-motion controls hold the halo at 0.72. Tune the pulse in `TitleScene.ts` and the coral finish in `ui-skin.ts`. The owner's revised image sets the robot scale and the boots are anchored to the backdrop's left ledge.
+
+## 2026-12-12 — Flat portal effects
+
+PortalField renders a 2D aperture, spill, event ripple and a bounded point layer at each source endpoint. The ripple lasts 0.60 s. High quality draws 42 particles and balanced draws 22. The existing enhanced-effects and reduced-motion settings leave a static iris and pair marks. Scenery motion controls the ambient animation and the local light-accents setting limits peak strength. The source teleport event drives contrasting departure and arrival effects while the inherited cooldown continues to dim the iris. Mobile lower scenery is rendered into the same Three.js texture, with support art under solid cells and a depth gradient. The desktop frame and tile projection retain their existing crop.

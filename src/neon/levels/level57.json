@@ -35,25 +35,33 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#..............................#",
+    "#............######............#",
     "#.EGP.......................K..#",
-    "######DDDDDDD######DDDDDDD######",
-    "#..............................#",
-    "#..........##########..........#"
+    "######DDDDD........DDD#DDD######",
+    "#.............K................#",
+    "#..........B#########..........#"
   ],
   "zones": [],
   "route": [
     [
-      5,
+      6,
       14
     ],
     [
-      9,
-      14
+      11,
+      15
+    ],
+    [
+      14,
+      16
+    ],
+    [
+      11,
+      16
     ],
     [
       15,
-      14
+      12
     ],
     [
       22,
@@ -69,7 +77,7 @@
     ],
     [
       16,
-      14
+      12
     ],
     [
       9,
@@ -82,23 +90,93 @@
   ],
   "tombs": 2,
   "schemaVersion": 1,
-  "noTombCells": [],
+  "noTombCells": [
+    [
+      10,
+      14
+    ],
+    [
+      11,
+      14
+    ],
+    [
+      12,
+      14
+    ],
+    [
+      13,
+      14
+    ],
+    [
+      11,
+      16
+    ],
+    [
+      12,
+      16
+    ],
+    [
+      13,
+      16
+    ],
+    [
+      14,
+      16
+    ],
+    [
+      15,
+      16
+    ],
+    [
+      16,
+      16
+    ],
+    [
+      19,
+      14
+    ],
+    [
+      20,
+      14
+    ],
+    [
+      21,
+      14
+    ],
+    [
+      22,
+      14
+    ],
+    [
+      23,
+      14
+    ],
+    [
+      24,
+      14
+    ],
+    [
+      25,
+      14
+    ]
+  ],
   "design": {
-    "structure": "two-phase-stepping-refuge",
+    "structure": "clock-bridge-key-under-the-island",
     "chapter": 12,
     "lesson": "develop",
     "spatialProfile": "return-spur",
-    "decision": "Treat the center as a fresh observation point, not a continuation of the first crossing",
+    "decision": "Brake into the left opening, take the key below the hub and aim the spring onto its upper ledge. Use the stone in the east span to wait if needed.",
     "signature": {
-      "route": "two-phase-stepping-refuge",
-      "primaryMechanic": "blinking-floor",
+      "route": "clock-bridge-key-under-the-island",
+      "primaryMechanic": "periodic-floor",
       "secondaryMechanics": [
-        "keys",
-        "permanent-refuge"
+        "deliberate-drop",
+        "spring",
+        "two-keys"
       ],
-      "trick": "The two bridge groups have different phases around a permanent center",
-      "decision": "Treat the center as a fresh observation point, not a continuation of the first crossing",
-      "retryChange": "Wait in the center instead of following the first bridge phase blindly"
+      "trick": "The center island hides a lower key shelf. The spring climbs back through the drop after the key is collected.",
+      "decision": "Brake into the left opening, take the key below the hub and aim the spring onto its upper ledge. Use the stone in the east span to wait if needed.",
+      "retryChange": "Aiming past the first opening reaches the far key but misses the objective below the hub."
     }
   },
   "bindings": [],

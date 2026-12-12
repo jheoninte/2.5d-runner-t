@@ -32,16 +32,24 @@
     "########.............G.........#",
     "#....................G.........#",
     "#.............E......G....K....#",
-    "#...........#####.###G.#######.#",
+    "#...........#########G.#####D#.#",
     "#....................G.........#",
     "#....................G.........#",
     "#....................G.........#",
     "#...............K....G.........#",
-    "#########B#####FF###############",
+    "#########B####FFFF##############",
     "#..............................#",
     "#..............................#"
   ],
-  "zones": [],
+  "zones": [
+    {
+      "type": "c",
+      "c0": 16,
+      "c1": 20,
+      "r0": 5,
+      "r1": 9
+    }
+  ],
   "route": [
     [
       8,
@@ -68,30 +76,79 @@
       9
     ],
     [
+      19,
+      9
+    ],
+    [
       14,
       9
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
-  "noTombCells": [],
+  "noTombCells": [
+    [
+      14,
+      14
+    ],
+    [
+      15,
+      14
+    ],
+    [
+      16,
+      14
+    ],
+    [
+      17,
+      14
+    ],
+    [
+      15,
+      9
+    ],
+    [
+      16,
+      9
+    ],
+    [
+      17,
+      9
+    ],
+    [
+      18,
+      9
+    ],
+    [
+      19,
+      9
+    ],
+    [
+      20,
+      9
+    ],
+    [
+      21,
+      9
+    ]
+  ],
   "design": {
-    "structure": "horseshoe-basin-unlock",
+    "structure": "horseshoe-with-reversed-bridge",
     "chapter": 13,
     "lesson": "twist",
     "spatialProfile": "split-level",
-    "decision": "Descend for the basin key, turn back to launch, then traverse the opened high horseshoe",
+    "decision": "Spring out of the basin, change direction inputs as you enter the marked upper field, and switch back after leaving it.",
     "signature": {
-      "route": "horseshoe-basin-unlock",
-      "primaryMechanic": "keys",
+      "route": "horseshoe-with-reversed-bridge",
+      "primaryMechanic": "reverse-controls",
       "secondaryMechanics": [
+        "basin-key",
         "spring",
-        "gates",
-        "triggered-crumble"
+        "selective-gate"
       ],
-      "trick": "The low key opens the upper horseshoe; the spring is the way out rather than the next forward step",
-      "decision": "Descend for the basin key, turn back to launch, then traverse the opened high horseshoe",
-      "retryChange": "Leave the shaking basin tiles and launch from the permanent left approach"
+      "trick": "The basin key opens a high divider, but the approach to the divider is inside a reversed-control field.",
+      "decision": "Spring out of the basin, change direction inputs as you enter the marked upper field, and switch back after leaving it.",
+      "retryChange": "Pause on the stone by the field boundary instead of holding the same direction through it."
     }
   },
   "bindings": [
@@ -173,11 +230,19 @@
       "type": "crumble",
       "cells": [
         [
+          14,
+          15
+        ],
+        [
           15,
           15
         ],
         [
           16,
+          15
+        ],
+        [
+          17,
           15
         ]
       ],

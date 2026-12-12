@@ -34,10 +34,10 @@
     "#.......b......................#",
     "#.....#####...............K..a.#",
     "#.......................########",
-    "#..............................#",
-    "#.................####.........#",
+    "#.....................##.......#",
+    "#................#####.........#",
     "#.EG.P.........................#",
-    "################################",
+    "###########qqqqqqqqqqq##########",
     "#..............................#",
     "#..............................#"
   ],
@@ -46,6 +46,10 @@
     [
       19,
       12
+    ],
+    [
+      22,
+      11
     ],
     [
       26,
@@ -66,25 +70,176 @@
   ],
   "tombs": 2,
   "schemaVersion": 1,
-  "noTombCells": [],
+  "noTombCells": [
+    [
+      10,
+      14
+    ],
+    [
+      11,
+      14
+    ],
+    [
+      12,
+      14
+    ],
+    [
+      13,
+      14
+    ],
+    [
+      14,
+      14
+    ],
+    [
+      15,
+      14
+    ],
+    [
+      16,
+      14
+    ],
+    [
+      17,
+      14
+    ],
+    [
+      18,
+      14
+    ],
+    [
+      19,
+      14
+    ],
+    [
+      20,
+      14
+    ],
+    [
+      21,
+      14
+    ],
+    [
+      22,
+      14
+    ],
+    [
+      20,
+      11
+    ],
+    [
+      21,
+      11
+    ],
+    [
+      22,
+      11
+    ],
+    [
+      23,
+      11
+    ],
+    [
+      24,
+      11
+    ]
+  ],
   "design": {
-    "structure": "key-balcony-portal-shortcut",
+    "structure": "outbound-bridge-portal-home",
     "chapter": 9,
     "lesson": "combine",
     "spatialProfile": "wide-landings",
-    "decision": "Climb to the key before using the far portal to return above the entrance",
+    "decision": "Cross the intact bridge, climb to the key, then take the portal instead of retracing the floor.",
     "signature": {
-      "route": "key-balcony-portal-shortcut",
-      "primaryMechanic": "keys",
+      "route": "outbound-bridge-portal-home",
+      "primaryMechanic": "one-way-bridge",
       "secondaryMechanics": [
-        "portal",
-        "vertical-route"
+        "key-trigger",
+        "portal"
       ],
-      "trick": "The portal beyond the key folds the long outward climb into a short home drop",
-      "decision": "Climb to the key before using the far portal to return above the entrance",
-      "retryChange": "Land on the key balcony before committing to the return portal"
+      "trick": "The balcony key drops the long outbound bridge. The high portal lands on the home side.",
+      "decision": "Cross the intact bridge, climb to the key, then take the portal instead of retracing the floor.",
+      "retryChange": "The return portal is on the same balcony as the key. Use its pair mark to plan the route home."
     }
   },
-  "bindings": [],
-  "triggers": []
+  "bindings": [
+    {
+      "id": "balcony-key",
+      "type": "key",
+      "cell": [
+        26,
+        10
+      ]
+    },
+    {
+      "id": "outbound-deck",
+      "type": "tripwire",
+      "cells": [
+        [
+          11,
+          15
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          18,
+          15
+        ],
+        [
+          19,
+          15
+        ],
+        [
+          20,
+          15
+        ],
+        [
+          21,
+          15
+        ]
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "close-outbound-deck",
+      "condition": {
+        "event": "collectKey",
+        "key": "balcony-key"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "tripFloor",
+          "target": "outbound-deck",
+          "delayTicks": 1
+        }
+      ]
+    }
+  ]
 }

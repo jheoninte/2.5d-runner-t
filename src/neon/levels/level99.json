@@ -27,15 +27,15 @@
     "#...............#..............#",
     "#...............#..............#",
     "#...............#..............#",
-    "#...............#..............#",
-    "#..E.2.....K....#..............#",
-    "######FFFF#####.#..............#",
-    "#...............#..............#",
-    "#...............#..............#",
+    "#............K..#..............#",
+    "#..E.2......#####..............#",
+    "######FFFFD####.#..............#",
     "#...............#..............#",
     "#...............#..............#",
-    "#.........K.Ga..#........K.G.1.#",
-    "#.......#######.#.......########",
+    "#...............#..............#",
+    "#...............#..............#",
+    "#.........K.Ga..#........KSG.1f#",
+    "#.......#######.#.......####t###",
     "#....P..........#..b...........#",
     "###############.#.##############",
     "#...............#..............#",
@@ -64,12 +64,16 @@
       6
     ],
     [
-      11,
-      6
+      13,
+      5
     ],
     [
       10,
       6
+    ],
+    [
+      7,
+      5
     ],
     [
       3,
@@ -80,47 +84,92 @@
   "schemaVersion": 1,
   "noTombCells": [
     [
-      10,
-      14
-    ],
-    [
-      12,
-      14
-    ],
-    [
-      13,
-      14
-    ],
-    [
       25,
-      14
+      12
+    ],
+    [
+      26,
+      12
     ],
     [
       27,
-      14
+      12
+    ],
+    [
+      28,
+      12
     ],
     [
       29,
-      14
+      12
+    ],
+    [
+      30,
+      12
+    ],
+    [
+      4,
+      6
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      6,
+      6
+    ],
+    [
+      7,
+      6
+    ],
+    [
+      8,
+      6
+    ],
+    [
+      9,
+      6
+    ],
+    [
+      10,
+      6
+    ],
+    [
+      11,
+      6
+    ],
+    [
+      12,
+      6
+    ],
+    [
+      13,
+      6
+    ],
+    [
+      14,
+      6
     ]
   ],
   "design": {
-    "structure": "three-key-roof-gap-return-or-portal-recovery",
+    "structure": "folded-space-two-portal-approaches",
     "chapter": 20,
     "lesson": "combine",
     "spatialProfile": "return-spur",
-    "decision": "Turn on the eastern stone bank and jump the warned roof seam; a missed jump can recover through the lower portal circuit",
+    "decision": "Brake into the portal instead of running to the last door. Take the raised roof key, then cross home as the warned seam breaks.",
     "signature": {
-      "route": "three-key-roof-gap-return-or-portal-recovery",
+      "route": "folded-space-two-portal-approaches",
       "primaryMechanic": "portal",
       "secondaryMechanics": [
-        "keys",
-        "gates",
-        "crumble"
+        "concealed-spike",
+        "trap-floor",
+        "false-exit",
+        "triggered-crumble"
       ],
-      "trick": "The third key cracks the roof between the player and the now-visible high home exit",
-      "decision": "Turn on the eastern stone bank and jump the warned roof seam; a missed jump can recover through the lower portal circuit",
-      "retryChange": "A lower fall is recoverable through the two-room portal circuit even after the entire roof seam is gone"
+      "trick": "A tooth and a trap plate precede the eastern portal. The tempting door past the portal is false. The roof key is above the return bridge.",
+      "decision": "Brake into the portal instead of running to the last door. Take the raised roof key, then cross home as the warned seam breaks.",
+      "retryChange": "Jump early from the roof platform if the bridge has already dropped. Missing it returns you to the lower circuit."
     }
   },
   "bindings": [
@@ -144,8 +193,8 @@
       "id": "roof",
       "type": "key",
       "cell": [
-        11,
-        6
+        13,
+        5
       ]
     },
     {

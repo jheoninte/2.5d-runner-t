@@ -36,7 +36,7 @@
     "#...............#.....L........#",
     "#...............#.....L........#",
     "#...............#.....L........#",
-    "#.EG.P.......a..#...b.L.....K..#",
+    "#.EG.P.......a..#...b.L...S.K..#",
     "###############.#.##############",
     "#...............#..............#",
     "#...............#..............#"
@@ -64,11 +64,15 @@
       14
     ],
     [
+      25,
+      13
+    ],
+    [
       28,
       14
     ],
     [
-      21,
+      24,
       14
     ],
     [
@@ -88,14 +92,6 @@
   "schemaVersion": 1,
   "noTombCells": [
     [
-      23,
-      14
-    ],
-    [
-      24,
-      14
-    ],
-    [
       20,
       14
     ],
@@ -105,46 +101,46 @@
     ],
     [
       22,
-      9
+      14
     ],
     [
-      22,
-      10
+      23,
+      14
     ],
     [
-      22,
-      11
+      24,
+      14
     ],
     [
-      22,
-      12
+      25,
+      14
     ],
     [
-      22,
-      13
+      26,
+      14
     ],
     [
-      22,
+      27,
       14
     ]
   ],
   "design": {
-    "structure": "portal-mirror-key-wakes-return-clock",
+    "structure": "mirror-portal-armed-return",
     "chapter": 17,
     "lesson": "combine",
     "spatialProfile": "offset-ledges",
-    "decision": "Learn the room direction outward, stop on the far stone bank after the pickup, then time the return before resetting controls at home",
+    "decision": "Jump the reactive spike, brake outside the live beam and cross during the short quiet phase while controls are reversed.",
     "signature": {
-      "route": "portal-mirror-key-wakes-return-clock",
-      "primaryMechanic": "input-invert",
+      "route": "mirror-portal-armed-return",
+      "primaryMechanic": "reverse-controls",
       "secondaryMechanics": [
         "portal",
-        "keys",
-        "laser"
+        "key-activated-laser",
+        "concealed-spike"
       ],
-      "trick": "The arrival corridor is open outward, but the far key wakes a return column inside reversed controls",
-      "decision": "Learn the room direction outward, stop on the far stone bank after the pickup, then time the return before resetting controls at home",
-      "retryChange": "Brake before the visible column instead of replaying the outward walk in reverse"
+      "trick": "The relay looks open on the outward trip. The return key arms the beam in its live phase and a reactive spike guards the approach.",
+      "decision": "Jump the reactive spike, brake outside the live beam and cross during the short quiet phase while controls are reversed.",
+      "retryChange": "Wait at the right bank and begin moving as the beam resets, then brake into the portal mouth."
     }
   },
   "bindings": [
@@ -206,9 +202,9 @@
           14
         ]
       ],
-      "periodTicks": 150,
-      "safeTicks": 36,
-      "warningTicks": 30,
+      "periodTicks": 136,
+      "safeTicks": 34,
+      "warningTicks": 16,
       "phaseOffsetTicks": 0,
       "initiallyEnabled": false
     }

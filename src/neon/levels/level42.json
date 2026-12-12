@@ -34,26 +34,38 @@
     "#..............................#",
     "#.......................K......#",
     "#.....................######...#",
-    "#..............................#",
-    "#................####..........#",
-    "#....K......................E..#",
-    "################################",
-    "#..............................#",
-    "#..............................#"
+    "#....K...........####..........#",
+    "#...####.......................#",
+    "#...........................E..#",
+    "#########.............##########",
+    "#..........###B#...............#",
+    "#........^^......^^............#"
   ],
   "zones": [],
   "route": [
     [
       9,
-      9
+      8
     ],
     [
       5,
+      12
+    ],
+    [
+      7,
       14
     ],
     [
+      12,
+      15
+    ],
+    [
+      14,
+      15
+    ],
+    [
       18,
-      12
+      11
     ],
     [
       24,
@@ -68,37 +80,106 @@
   "schemaVersion": 1,
   "noTombCells": [
     [
-      20,
-      12
+      9,
+      15
     ],
     [
-      22,
-      10
+      10,
+      15
     ],
     [
-      19,
-      12
+      11,
+      15
     ],
     [
-      23,
-      10
+      12,
+      15
+    ],
+    [
+      13,
+      15
+    ],
+    [
+      14,
+      15
+    ],
+    [
+      15,
+      15
+    ],
+    [
+      16,
+      15
+    ],
+    [
+      17,
+      15
+    ],
+    [
+      18,
+      15
+    ],
+    [
+      8,
+      14
+    ],
+    [
+      9,
+      14
+    ],
+    [
+      10,
+      14
+    ],
+    [
+      11,
+      14
+    ],
+    [
+      12,
+      14
+    ],
+    [
+      13,
+      14
+    ],
+    [
+      14,
+      14
+    ],
+    [
+      15,
+      14
+    ],
+    [
+      16,
+      14
+    ],
+    [
+      17,
+      14
+    ],
+    [
+      18,
+      14
     ]
   ],
   "design": {
-    "structure": "ravine-under-spawn-detour",
+    "structure": "ravine-catch-and-launch",
     "chapter": 9,
     "lesson": "develop",
     "spatialProfile": "wide-landings",
-    "decision": "Steer back under the starting ledge during the descent before climbing the far bank",
+    "decision": "Brake into the left key alcove, drop to the catch platform, then steer the spring launch to the raised east steps.",
     "signature": {
-      "route": "ravine-under-spawn-detour",
-      "primaryMechanic": "keys",
+      "route": "ravine-catch-and-launch",
+      "primaryMechanic": "spring",
       "secondaryMechanics": [
-        "vertical-route"
+        "drop",
+        "two-keys"
       ],
-      "trick": "The first key waits below the starting balcony rather than ahead",
-      "decision": "Steer back under the starting ledge during the descent before climbing the far bank",
-      "retryChange": "Use the broad basin floor to retrieve the missed near key before the far climb"
+      "trick": "The left key is on a ledge below the spawn. A short catch platform in the ravine creates a second takeoff.",
+      "decision": "Brake into the left key alcove, drop to the catch platform, then steer the spring launch to the raised east steps.",
+      "retryChange": "Aim for the middle platform first. Its right-side spring reaches the east key balcony."
     }
   },
   "bindings": [],

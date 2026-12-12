@@ -23,14 +23,14 @@
   },
   "rows": [
     "################################",
+    "#........r.....................#",
+    "#......#HH#....................#",
     "#..............................#",
     "#..............................#",
-    "#.....r........................#",
-    "#...#HH##......................#",
     "#.............R................#",
-    "#..........##>>##..............#",
+    "#..........B#>>##..............#",
     "#..............................#",
-    "#...............##<<##.........#",
+    "#...............##<DD#.........#",
     "#.........................K....#",
     "#.......................##>>>..#",
     "#..............................#",
@@ -64,59 +64,23 @@
       5
     ],
     [
-      6,
-      3
+      11,
+      5
+    ],
+    [
+      9,
+      1
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
   "noTombCells": [
     [
-      8,
-      13
-    ],
-    [
-      9,
-      13
-    ],
-    [
-      12,
-      13
-    ],
-    [
-      13,
-      13
-    ],
-    [
-      16,
-      11
-    ],
-    [
-      17,
-      11
+      18,
+      7
     ],
     [
       19,
-      11
-    ],
-    [
-      20,
-      11
-    ],
-    [
-      24,
-      9
-    ],
-    [
-      25,
-      9
-    ],
-    [
-      16,
-      7
-    ],
-    [
-      17,
       7
     ],
     [
@@ -126,117 +90,61 @@
     [
       21,
       7
-    ],
-    [
-      11,
-      5
-    ],
-    [
-      12,
-      5
-    ],
-    [
-      15,
-      5
-    ],
-    [
-      16,
-      5
-    ],
-    [
-      5,
-      15
-    ],
-    [
-      8,
-      13
-    ],
-    [
-      4,
-      15
-    ],
-    [
-      9,
-      13
-    ],
-    [
-      13,
-      13
-    ],
-    [
-      16,
-      11
-    ],
-    [
-      12,
-      13
-    ],
-    [
-      17,
-      11
-    ],
-    [
-      21,
-      11
-    ],
-    [
-      24,
-      9
-    ],
-    [
-      20,
-      11
-    ],
-    [
-      25,
-      9
-    ],
-    [
-      21,
-      7
-    ],
-    [
-      20,
-      7
-    ],
-    [
-      11,
-      5
-    ],
-    [
-      8,
-      3
-    ],
-    [
-      12,
-      5
     ],
     [
       7,
-      3
+      1
     ],
     [
-      6,
-      2
+      8,
+      1
+    ],
+    [
+      9,
+      1
+    ],
+    [
+      10,
+      1
+    ],
+    [
+      10,
+      5
+    ],
+    [
+      11,
+      5
+    ],
+    [
+      12,
+      5
+    ],
+    [
+      13,
+      5
+    ],
+    [
+      14,
+      5
     ]
   ],
   "design": {
-    "structure": "double-back-revealed-roof-finish",
+    "structure": "last-turn-spring-roof",
     "chapter": 15,
     "lesson": "master",
     "spatialProfile": "split-level",
-    "decision": "Separate each direction change on a permanent corner, then use the far key to read and reach the high return landing",
+    "decision": "On the return, use the pulsing foothold and get to the spring before the roof jump.",
     "signature": {
-      "route": "double-back-revealed-roof-finish",
-      "primaryMechanic": "fleeing-exit",
+      "route": "last-turn-spring-roof",
+      "primaryMechanic": "spring",
       "secondaryMechanics": [
-        "belt",
-        "hidden-block",
-        "keys"
+        "phase-foothold",
+        "fleeing-exit",
+        "revealed-landing"
       ],
-      "trick": "The far pickup reveals the middle of the high home landing before the final door flees there",
-      "decision": "Separate each direction change on a permanent corner, then use the far key to read and reach the high return landing",
-      "retryChange": "Brake on a permanent two-cell corner between currents, read the revealed roof, then choose the next jump"
+      "trick": "The high key reveals the roof. When the door retreats there, the final height change requires the leftmost spring.",
+      "decision": "On the return, use the pulsing foothold and get to the spring before the roof jump.",
+      "retryChange": "Let the central belt carry you to the spring, then aim left while rising toward the roof."
     }
   },
   "bindings": [
@@ -253,12 +161,12 @@
       "type": "hiddenBlock",
       "cells": [
         [
-          5,
-          4
+          8,
+          2
         ],
         [
-          6,
-          4
+          9,
+          2
         ]
       ],
       "activation": "trigger"

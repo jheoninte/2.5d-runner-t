@@ -37,9 +37,9 @@
     "#..............................#",
     "#..............................#",
     "#.EGP......................K...#",
-    "########..############..########",
+    "########NN######qqq###NN########",
     "#..............................#",
-    "#.......#################......#"
+    "#.......####^^#########^#......#"
   ],
   "zones": [
     {
@@ -56,11 +56,15 @@
       14
     ],
     [
-      12,
+      10,
       14
     ],
     [
-      20,
+      18,
+      14
+    ],
+    [
+      24,
       14
     ],
     [
@@ -68,11 +72,19 @@
       14
     ],
     [
-      20,
+      24,
       14
     ],
     [
-      12,
+      19,
+      14
+    ],
+    [
+      15,
+      14
+    ],
+    [
+      10,
       14
     ],
     [
@@ -86,26 +98,125 @@
   ],
   "tombs": 2,
   "schemaVersion": 1,
-  "noTombCells": [],
+  "noTombCells": [
+    [
+      7,
+      14
+    ],
+    [
+      8,
+      14
+    ],
+    [
+      9,
+      14
+    ],
+    [
+      10,
+      14
+    ],
+    [
+      11,
+      14
+    ],
+    [
+      16,
+      14
+    ],
+    [
+      17,
+      14
+    ],
+    [
+      18,
+      14
+    ],
+    [
+      19,
+      14
+    ],
+    [
+      21,
+      14
+    ],
+    [
+      22,
+      14
+    ],
+    [
+      23,
+      14
+    ],
+    [
+      24,
+      14
+    ]
+  ],
   "design": {
-    "structure": "mirror-gap-border-landings",
+    "structure": "mirror-stones-losing-the-middle",
     "chapter": 17,
     "lesson": "develop",
     "spatialProfile": "offset-ledges",
-    "decision": "Change physical steering in the air while keeping a wide permanent landing in view",
+    "decision": "Land on the solid banks outside each field border. On the return, add a jump inside the field after the center drops.",
     "signature": {
-      "route": "mirror-gap-border-landings",
-      "primaryMechanic": "input-invert",
+      "route": "mirror-stones-losing-the-middle",
+      "primaryMechanic": "reverse-controls",
       "secondaryMechanics": [
-        "gaps",
-        "keys",
-        "recovery-floor"
+        "ghost-floor",
+        "tripwire-floor",
+        "inset-spikes"
       ],
-      "trick": "The field borders occur at the long central landing, not at the start of the jump",
-      "decision": "Change physical steering in the air while keeping a wide permanent landing in view",
-      "retryChange": "Use the lower catch and permanent banks if a border landing is missed"
+      "trick": "False stone hides two drops. The far key also pulls two central return plates into the pit.",
+      "decision": "Land on the solid banks outside each field border. On the return, add a jump inside the field after the center drops.",
+      "retryChange": "Use the same stone banks on both laps and change the middle crossing after taking the key."
     }
   },
-  "bindings": [],
-  "triggers": []
+  "bindings": [
+    {
+      "id": "far-stone",
+      "type": "key",
+      "cell": [
+        27,
+        14
+      ]
+    },
+    {
+      "id": "middle-plates",
+      "type": "tripwire",
+      "cells": [
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          18,
+          15
+        ]
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "break-middle",
+      "condition": {
+        "event": "collectKey",
+        "key": "far-stone"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "tripFloor",
+          "target": "middle-plates",
+          "delayTicks": 8
+        }
+      ]
+    }
+  ]
 }

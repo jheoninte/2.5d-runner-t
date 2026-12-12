@@ -26,15 +26,15 @@
     "#..................L...........#",
     "#..................L...........#",
     "#..................L...........#",
-    "#................#####>>#......#",
+    "#................#FF##>>#......#",
     "#....................L.........#",
     "#........######......L.........#",
-    "#....E...............L....K....#",
-    "########..L..........L######B###",
+    "#....E...............L....K.S..#",
+    "########..L..........L###D##B###",
     "#.........L..........L.........#",
     "#.........L..........L.........#",
     "#.........L..K.......L.........#",
-    "#.........L######B#............#",
+    "#.........L#####FB#............#",
     "#.........L....................#",
     "#.........L....................#",
     "#..P......L....................#",
@@ -72,7 +72,7 @@
       3
     ],
     [
-      18,
+      17,
       3
     ],
     [
@@ -88,100 +88,189 @@
   "schemaVersion": 1,
   "noTombCells": [
     [
-      19,
-      1
+      16,
+      3
     ],
     [
-      19,
-      2
+      17,
+      3
+    ],
+    [
+      18,
+      3
     ],
     [
       19,
       3
     ],
     [
-      21,
-      5
+      20,
+      3
     ],
     [
       21,
-      6
+      3
     ],
     [
-      21,
+      22,
+      3
+    ],
+    [
+      23,
+      3
+    ],
+    [
+      24,
+      3
+    ],
+    [
+      24,
       7
     ],
     [
-      10,
-      8
+      25,
+      7
     ],
     [
-      21,
-      8
+      26,
+      7
     ],
     [
-      10,
-      9
+      27,
+      7
     ],
     [
-      21,
-      9
+      28,
+      7
     ],
     [
-      10,
-      10
+      29,
+      7
     ],
     [
-      21,
-      10
-    ],
-    [
-      10,
+      13,
       11
     ],
     [
-      21,
+      14,
       11
     ],
     [
-      10,
-      12
+      15,
+      11
     ],
     [
-      10,
-      13
+      16,
+      11
     ],
     [
-      10,
-      14
+      17,
+      11
     ],
     [
-      10,
-      15
+      18,
+      11
     ]
   ],
   "design": {
-    "structure": "crown-three-flight-observation-loop",
+    "structure": "crown-switches-its-takeoffs",
     "chapter": 19,
     "lesson": "introduce",
     "spatialProfile": "return-spur",
-    "decision": "Separate launch timing, airborne reversal and the final observation bank before descending home",
+    "decision": "Keep the second spring reachable as its outer lip falls. At the crown, jump the missing floor through the beam opening.",
     "signature": {
-      "route": "crown-three-flight-observation-loop",
-      "primaryMechanic": "combined-route",
+      "route": "crown-switches-its-takeoffs",
+      "primaryMechanic": "spring",
       "secondaryMechanics": [
-        "spring",
-        "laser",
-        "belt",
-        "keys"
+        "offset-lasers",
+        "concealed-spike",
+        "triggered-crumble"
       ],
-      "trick": "Three launches end in a high return where an opposing current and a fresh beam window guard home",
-      "decision": "Separate launch timing, airborne reversal and the final observation bank before descending home",
-      "retryChange": "Brake on each permanent bank and treat the high return as a new timing decision"
+      "trick": "The first key cracks a mid-flight landing. The summit key prepares a second collapse next to the crown beam.",
+      "decision": "Keep the second spring reachable as its outer lip falls. At the crown, jump the missing floor through the beam opening.",
+      "retryChange": "Wait on the broad stone above the summit instead of pulling left across the cracked lip."
     }
   },
-  "bindings": [],
-  "triggers": [],
+  "bindings": [
+    {
+      "id": "launch-key",
+      "type": "key",
+      "cell": [
+        13,
+        11
+      ]
+    },
+    {
+      "id": "crown-key",
+      "type": "key",
+      "cell": [
+        26,
+        7
+      ]
+    },
+    {
+      "id": "middle-lip",
+      "type": "crumble",
+      "cells": [
+        [
+          16,
+          12
+        ]
+      ],
+      "activation": "trigger"
+    },
+    {
+      "id": "crown-lip",
+      "type": "crumble",
+      "cells": [
+        [
+          18,
+          4
+        ],
+        [
+          19,
+          4
+        ]
+      ],
+      "activation": "trigger"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "middle-launch-cracks",
+      "condition": {
+        "event": "collectKey",
+        "key": "launch-key"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "startCrumble",
+          "target": "middle-lip",
+          "delayTicks": 27
+        }
+      ]
+    },
+    {
+      "id": "crown-route-cracks",
+      "condition": {
+        "event": "collectKey",
+        "key": "crown-key"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "startCrumble",
+          "target": "crown-lip",
+          "delayTicks": 44
+        }
+      ]
+    }
+  ],
   "lasers": [
     {
       "id": "first-flight",
@@ -219,10 +308,10 @@
           15
         ]
       ],
-      "periodTicks": 180,
-      "safeTicks": 120,
-      "warningTicks": 30,
-      "phaseOffsetTicks": 90,
+      "periodTicks": 162,
+      "safeTicks": 96,
+      "warningTicks": 22,
+      "phaseOffsetTicks": 119,
       "initiallyEnabled": true
     },
     {
@@ -279,10 +368,10 @@
           3
         ]
       ],
-      "periodTicks": 180,
-      "safeTicks": 120,
-      "warningTicks": 30,
-      "phaseOffsetTicks": 0,
+      "periodTicks": 155,
+      "safeTicks": 74,
+      "warningTicks": 20,
+      "phaseOffsetTicks": 13,
       "initiallyEnabled": true
     }
   ]

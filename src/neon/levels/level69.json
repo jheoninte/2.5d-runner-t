@@ -27,8 +27,8 @@
     "#................L.............#",
     "#................L.............#",
     "#................L.............#",
-    "#................L.............#",
-    "#........r....#######..........#",
+    "#................L.u...........#",
+    "#........r....DD#####..........#",
     "#.....######.............K..R..#",
     "#.......................########",
     "#..............................#",
@@ -78,61 +78,89 @@
     [
       9,
       6
-    ]
-  ],
-  "tombs": 2,
-  "schemaVersion": 1,
-  "noTombCells": [
-    [
-      17,
-      2
     ],
     [
-      17,
-      3
-    ],
-    [
-      17,
-      4
-    ],
-    [
-      17,
+      15,
       5
-    ],
-    [
-      24,
-      7
-    ],
-    [
-      20,
-      5
-    ],
-    [
-      25,
-      7
     ],
     [
       19,
       5
     ]
   ],
+  "tombs": 2,
+  "schemaVersion": 1,
+  "noTombCells": [
+    [
+      13,
+      5
+    ],
+    [
+      14,
+      5
+    ],
+    [
+      15,
+      5
+    ],
+    [
+      16,
+      5
+    ],
+    [
+      17,
+      5
+    ],
+    [
+      18,
+      5
+    ],
+    [
+      19,
+      5
+    ],
+    [
+      10,
+      6
+    ],
+    [
+      11,
+      6
+    ],
+    [
+      12,
+      6
+    ],
+    [
+      13,
+      6
+    ],
+    [
+      14,
+      6
+    ],
+    [
+      15,
+      6
+    ]
+  ],
   "design": {
-    "structure": "neon-u-turn-fleeing-summit",
+    "structure": "fleeing-door-double-light-crossing",
     "chapter": 14,
     "lesson": "combine",
     "spatialProfile": "split-level",
-    "decision": "Link two launches, turn toward the moved goal, and observe from the permanent right end of the return bridge",
+    "decision": "Chase the first move left, then reverse course and recheck the beam on the way back.",
     "signature": {
-      "route": "neon-u-turn-fleeing-summit",
-      "primaryMechanic": "spring",
+      "route": "fleeing-door-double-light-crossing",
+      "primaryMechanic": "fleeing-exit",
       "secondaryMechanics": [
-        "laser",
-        "keys",
-        "fleeing-exit"
+        "spring",
+        "timed-laser",
+        "phase-ledge"
       ],
-      "trick": "The summit door flees left, but the higher return bridge has its own timed column",
-      "decision": "Link two launches, turn toward the moved goal, and observe from the permanent right end of the return bridge",
-      "retryChange": "Brake on the summit before committing to the upward-left return jump"
+      "trick": "The summit exit moves to the left ledge, then returns behind the beam. A pulsing foothold separates the two crossings.",
+      "decision": "Chase the first move left, then reverse course and recheck the beam on the way back.",
+      "retryChange": "Land on permanent stone before the second crossing instead of jumping back on the first rhythm."
     }
   },
   "bindings": [],

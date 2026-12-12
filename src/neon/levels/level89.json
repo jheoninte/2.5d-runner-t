@@ -27,12 +27,12 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
+    "#...................X..........#",
     "#..............................#",
-    "#..............................#",
-    "#.....E.......K................#",
-    "#...#####HHHHHH#####...........#",
+    "#....SE.......K................#",
+    "#...#####FFHHHH#D###...........#",
     "#........................K.....#",
-    "#......................####N...#",
+    "#......................#N##N...#",
     "#..............................#",
     "#...............#####..........#",
     "#..............................#",
@@ -56,11 +56,15 @@
       9
     ],
     [
-      18,
+      19,
       7
     ],
     [
       14,
+      7
+    ],
+    [
+      11,
       7
     ],
     [
@@ -72,78 +76,75 @@
   "schemaVersion": 1,
   "noTombCells": [
     [
-      5,
-      15
-    ],
-    [
       8,
-      13
-    ],
-    [
-      4,
-      15
+      7
     ],
     [
       9,
-      13
+      7
     ],
     [
-      12,
-      13
-    ],
-    [
-      16,
-      11
+      10,
+      7
     ],
     [
       11,
-      13
+      7
+    ],
+    [
+      12,
+      7
+    ],
+    [
+      13,
+      7
+    ],
+    [
+      14,
+      7
+    ],
+    [
+      15,
+      7
+    ],
+    [
+      16,
+      7
     ],
     [
       17,
-      11
-    ],
-    [
-      20,
-      11
-    ],
-    [
-      23,
-      9
-    ],
-    [
-      19,
-      11
-    ],
-    [
-      24,
-      9
-    ],
-    [
-      19,
       7
     ],
     [
       18,
       7
+    ],
+    [
+      19,
+      7
+    ],
+    [
+      20,
+      7
     ]
   ],
   "design": {
-    "structure": "returning-mirage-unfolded-switchback",
+    "structure": "summit-timer-on-revealed-return",
     "chapter": 18,
     "lesson": "combine",
     "spatialProfile": "return-spur",
-    "decision": "Turn toward the newly unfolded bridge and collect the return key instead of walking beyond the summit",
+    "decision": "Turn back from the summit, use the stable stones under the rock and take off again before the cracked end disappears.",
     "signature": {
-      "route": "returning-mirage-unfolded-switchback",
-      "primaryMechanic": "hidden-route",
+      "route": "summit-timer-on-revealed-return",
+      "primaryMechanic": "hidden-bridge",
       "secondaryMechanics": [
-        "ghost-floor",
-        "keys"
+        "triggered-crumble",
+        "falling-rock",
+        "phase-floor"
       ],
-      "trick": "The far pickup reveals a continuous high return while the tempting far edge remains false",
-      "decision": "Turn toward the newly unfolded bridge and collect the return key instead of walking beyond the summit",
-      "retryChange": "Use the permanent left takeoff on the summit; the false end is a cue to turn"
+      "trick": "The summit key reveals the return bridge but schedules the home end to collapse. A falling rock watches the first landing.",
+      "decision": "Turn back from the summit, use the stable stones under the rock and take off again before the cracked end disappears.",
+      "retryChange": "If the bridge end is gone, jump from the last revealed slab instead of dropping below the exit."
     }
   },
   "bindings": [
@@ -160,14 +161,6 @@
       "type": "hiddenBlock",
       "cells": [
         [
-          9,
-          8
-        ],
-        [
-          10,
-          8
-        ],
-        [
           11,
           8
         ],
@@ -181,6 +174,21 @@
         ],
         [
           14,
+          8
+        ]
+      ],
+      "activation": "trigger"
+    },
+    {
+      "id": "bridge-end",
+      "type": "crumble",
+      "cells": [
+        [
+          9,
+          8
+        ],
+        [
+          10,
           8
         ]
       ],
@@ -202,6 +210,11 @@
           "cmd": "reveal",
           "target": "return-bridge",
           "delayTicks": 1
+        },
+        {
+          "cmd": "startCrumble",
+          "target": "bridge-end",
+          "delayTicks": 68
         }
       ]
     }

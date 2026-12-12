@@ -27,16 +27,16 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#..............................#",
+    "#.......................X......#",
     "#..............................#",
     "#.....E.......K......L.........#",
-    "#...###########>>>##.L.........#",
-    "#....................L....K....#",
-    "#....................L.##<<<##.#",
+    "#...###########>>F##.L.........#",
+    "#....................L....KS...#",
+    "#....................L.t#<<<##.#",
     "#....................L.........#",
-    "#...............#>>##..........#",
+    "#...............D>>##..........#",
     "#..............................#",
-    "#.......#>>##..................#",
+    "#.......#N>##..................#",
     "#..P...........................#",
     "######.........................#",
     "#..............................#"
@@ -50,6 +50,10 @@
     [
       18,
       11
+    ],
+    [
+      25,
+      9
     ],
     [
       26,
@@ -72,39 +76,19 @@
   "schemaVersion": 1,
   "noTombCells": [
     [
-      21,
-      7
-    ],
-    [
-      21,
-      8
-    ],
-    [
-      21,
-      9
-    ],
-    [
-      21,
-      10
-    ],
-    [
-      21,
-      11
-    ],
-    [
-      5,
-      15
-    ],
-    [
       8,
       13
     ],
     [
-      4,
-      15
+      9,
+      13
     ],
     [
-      9,
+      10,
+      13
+    ],
+    [
+      11,
       13
     ],
     [
@@ -113,57 +97,79 @@
     ],
     [
       16,
-      11
-    ],
-    [
-      11,
-      13
+      7
     ],
     [
       17,
-      11
+      7
+    ],
+    [
+      18,
+      7
+    ],
+    [
+      19,
+      7
     ],
     [
       20,
-      11
+      7
+    ],
+    [
+      21,
+      7
+    ],
+    [
+      22,
+      7
+    ],
+    [
+      23,
+      7
     ],
     [
       23,
       9
     ],
     [
-      19,
-      11
-    ],
-    [
       24,
       9
     ],
     [
-      19,
-      7
+      25,
+      9
     ],
     [
-      18,
-      7
+      26,
+      9
+    ],
+    [
+      27,
+      9
+    ],
+    [
+      28,
+      9
     ]
   ],
   "design": {
-    "structure": "belt-zigzag-high-return",
+    "structure": "zigzag-bait-and-vanishing-summit-lip",
     "chapter": 19,
     "lesson": "develop",
     "spatialProfile": "return-spur",
-    "decision": "Brake on the last terrace, cross its beam and turn onto the upper return",
+    "decision": "Land beyond the first false tread, pass under the rock after it falls and return through the beam from the intact stone.",
     "signature": {
-      "route": "belt-zigzag-high-return",
-      "primaryMechanic": "belt",
+      "route": "zigzag-bait-and-vanishing-summit-lip",
+      "primaryMechanic": "conveyor",
       "secondaryMechanics": [
-        "laser",
-        "keys"
+        "ghost-floor",
+        "falling-rock",
+        "phase-floor",
+        "crumble"
       ],
-      "trick": "The outward climb accelerates then resists; the summit reverses the high home current",
-      "decision": "Brake on the last terrace, cross its beam and turn onto the upper return",
-      "retryChange": "Use the permanent terrace corners before each jump and read the upper arrows after the pickup"
+      "trick": "A false first tread catches short jumps. A falling rock and a fragile edge narrow the summit turn.",
+      "decision": "Land beyond the first false tread, pass under the rock after it falls and return through the beam from the intact stone.",
+      "retryChange": "Brake before the summit edge drops. Counter-steer into the beam opening when the home conveyor reverses."
     }
   },
   "bindings": [
@@ -186,12 +192,19 @@
         [
           16,
           8
-        ],
+        ]
+      ]
+    },
+    {
+      "id": "return-lip",
+      "type": "crumble",
+      "cells": [
         [
           17,
           8
         ]
-      ]
+      ],
+      "activation": "trigger"
     }
   ],
   "triggers": [
@@ -210,6 +223,11 @@
           "target": "return-current",
           "delayTicks": 1,
           "direction": -1
+        },
+        {
+          "cmd": "startCrumble",
+          "target": "return-lip",
+          "delayTicks": 12
         }
       ]
     }

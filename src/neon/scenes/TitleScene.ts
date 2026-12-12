@@ -11,6 +11,12 @@ import { trackScreen } from '../analytics';
 import { TITLE_LOOPS } from '../titleArt';
 import { save } from '../save';
 
+const HERO_PLACEMENT = {
+  ledgeX: 303, ledgeY: 638, scaleOnBackdrop: 0.385,
+  soleX: 341, soleY: 661, capeY: 250, beaconX: 225, beaconY: 100.5,
+} as const;
+const PLAY = { width: 296, height: 82, glow: 0.72, swing: 0.18, period: 3.6 } as const;
+
 export class TitleScene extends Phaser.Scene {
   private animate?: (seconds: number) => void;
   private seconds = 0;
@@ -37,8 +43,10 @@ export class TitleScene extends Phaser.Scene {
       .setAlpha(0.14).setName('title-logo-halo');
     const logo = this.add.image(0, 0, 'neon-title-logo').setName('title-logo');
     let shine: Phaser.FX.Shine | undefined;
+    let playGlow: Phaser.GameObjects.Image | undefined;
     const refreshMotion = () => {
       this.motion = !save.reduceMotion && save.sceneryMotion !== false && !reducedMotion.matches;
+      if (!this.motion) playGlow?.setAlpha(PLAY.glow);
       if (this.motion) shine ??= logo.preFX?.addShine(0.27, 0.085, 2.6);
       else if (shine) {
         logo.preFX?.remove(shine);
@@ -55,7 +63,6 @@ export class TitleScene extends Phaser.Scene {
       this.events.off('scenery-motion-changed', refreshMotion);
     });
 
-    const loading = text(this, 0, 0, t('loading'), 23, '#c7faff', '#091b38').setName('loading-label');
     const copyright = text(this, 0, 0, 'Interest LLC. & COMINO Inc. All Rights Reserved.', 20, '#d7e5fa', '#061124', false)
       .setName('title-copyright').setResolution(3).setShadow(0, 1.5, '#061124', 4, true, true);
     let playButton: Phaser.GameObjects.Container | undefined;
@@ -83,41 +90,43 @@ export class TitleScene extends Phaser.Scene {
       backdrop.setPosition(pageX, pageY).setScale(cover);
       water.setPosition(pageX + 453 * cover, pageY + 837 * cover).setDisplaySize(710 * cover, 104 * cover);
 
-      const ledgeX = Math.max(safeLeft + 191, pageX + 305 * cover);
-      const ledgeY = pageY + 637 * cover;
-      const actorScale = Phaser.Math.Clamp((ledgeY - safeTop - 18) / 1230, 0.1, 0.34);
-      const robotX = ledgeX - 682 * actorScale, robotY = ledgeY - 1321 * actorScale;
-      hero.setPosition(robotX, robotY).setScale(actorScale * 2);
-      cape.setPosition(robotX, robotY + 500 * actorScale).setScale(actorScale * 2);
-      shadow.setPosition(ledgeX, ledgeY + 4).setDisplaySize(264 * actorScale, 45 * actorScale);
-      beacon.setPosition(robotX + 450 * actorScale, robotY + 201 * actorScale).setDisplaySize(226 * actorScale, 226 * actorScale);
+      const ledgeX = pageX + HERO_PLACEMENT.ledgeX * cover;
+      const ledgeY = pageY + HERO_PLACEMENT.ledgeY * cover;
+      const actorScale = HERO_PLACEMENT.scaleOnBackdrop * cover;
+      const robotX = ledgeX - HERO_PLACEMENT.soleX * actorScale;
+      const robotY = ledgeY - HERO_PLACEMENT.soleY * actorScale;
+      hero.setPosition(robotX, robotY).setScale(actorScale);
+      cape.setPosition(robotX, robotY + HERO_PLACEMENT.capeY * actorScale).setScale(actorScale);
+      shadow.setPosition(ledgeX, ledgeY + 1).setDisplaySize(132 * actorScale, 22.5 * actorScale);
+      beacon.setPosition(robotX + HERO_PLACEMENT.beaconX * actorScale, robotY + HERO_PLACEMENT.beaconY * actorScale)
+        .setDisplaySize(113 * actorScale, 113 * actorScale);
 
       const uiHeight = Math.min(760, safeHeight);
       const uiTop = safeTop + (safeHeight - uiHeight) / 2;
-      const rightX = safeLeft + safeWidth * 0.615;
-      const logoW = Math.min(680, safeWidth * 0.55);
-      logo.setPosition(rightX, uiTop + uiHeight * 0.298).setDisplaySize(logoW, logoW * logo.height / logo.width);
+      const centerX = safeLeft + safeWidth / 2;
+      const logoW = Math.min(650, safeWidth * 0.53);
+      logo.setPosition(centerX, uiTop + uiHeight * 0.283).setDisplaySize(logoW, logoW * logo.height / logo.width);
       logoHalo.setPosition(logo.x, logo.y).setDisplaySize(logoW * 0.95, logoW * 0.55);
       const playY = uiTop + uiHeight * 0.598;
-      if (loading.active) loading.setPosition(rightX, playY);
       copyright.setPosition(safeLeft + safeWidth / 2, safeTop + safeHeight - 19)
         .setScale(Math.max(1, 11 / (20 * fit)));
       arrangeControls = () => {
-        playButton?.setPosition(rightX, playY).setScale(Math.max(1, 44 / (70 * fit)));
+        const playScale = Math.max(1, 44 / (PLAY.height * fit));
+        playButton?.setPosition(centerX, playY).setScale(playScale);
         const iconScale = Math.max(1, 44 / (64 * fit));
         const spacing = 43 * iconScale;
-        const toolsY = playY + 40 * Math.max(1, 44 / (70 * fit)) + 43 * iconScale;
-        settings?.setPosition(rightX - spacing, toolsY).setScale(iconScale);
-        records?.setPosition(rightX + spacing, toolsY).setScale(iconScale);
+        const toolsY = playY + (PLAY.height / 2 + 5) * playScale + spacing;
+        settings?.setPosition(centerX - spacing, toolsY).setScale(iconScale);
+        records?.setPosition(centerX + spacing, toolsY).setScale(iconScale);
       };
       arrangeControls();
     });
 
     void startup.ready.then(() => {
       if (!this.scene.isActive()) return;
-      loading.destroy();
       const { control, halo } = this.playControl(play);
       playButton = control;
+      playGlow = halo;
       settings = iconButton(this, 0, 0, drawSettingsIcon, () => showSettings(this, () => {}, () => this.scene.restart()))
         .setName('title-settings').setData('accessible-label', t('settings'));
       records = iconButton(this, 0, 0, g => {
@@ -126,6 +135,8 @@ export class TitleScene extends Phaser.Scene {
       }, () => showRecords(this)).setName('title-records')
         .setData('accessible-label', lang === 'ko' ? '플레이 기록' : lang === 'ja' ? 'プレイ記録' : 'Records');
       arrangeControls();
+      startup.dismissLoadingScreen();
+      if (this.motion) this.cameras.main.fadeIn(240, 0, 0, 0);
       this.input.keyboard?.on('keydown-ENTER', play);
       this.input.keyboard?.on('keydown-SPACE', play);
 
@@ -135,12 +146,10 @@ export class TitleScene extends Phaser.Scene {
         cape.setFrame(Math.floor(seconds * capeLoop.fps) % capeLoop.frames);
         water.setFrame(Math.floor(seconds * waterLoop.fps) % waterLoop.frames);
         beacon.setAlpha(0.18 + 0.085 * Math.sin(seconds * 1.65));
-        halo.setAlpha(0.18 + 0.075 * Math.sin(seconds * 1.9));
+        halo.setAlpha(PLAY.glow + PLAY.swing * Math.sin(seconds * Math.PI * 2 / PLAY.period));
         logoHalo.setAlpha(0.14 + 0.04 * Math.sin(seconds * 1.1));
       };
     });
-
-    if (this.motion) this.cameras.main.fadeIn(240, 5, 8, 27);
   }
 
   update(_time: number, delta: number): void {
@@ -150,18 +159,19 @@ export class TitleScene extends Phaser.Scene {
   }
 
   private playControl(activate: () => void): { control: Phaser.GameObjects.Container; halo: Phaser.GameObjects.Image } {
-    const control = this.add.container(0, 0).setSize(232, 70).setName('title-play')
+    const control = this.add.container(0, 0).setSize(PLAY.width, PLAY.height).setName('title-play')
       .setData('accessible-label', t('play')).setInteractive({ useHandCursor: true });
-    const halo = this.add.image(0, 0, 'glow').setTint(0x41d8ff).setBlendMode(Phaser.BlendModes.ADD)
-      .setDisplaySize(312, 113).setAlpha(0.18).setName('title-play-glow');
+    const halo = this.add.image(0, 0, '__DEFAULT').setBlendMode(Phaser.BlendModes.ADD)
+      .setAlpha(PLAY.glow).setName('title-play-glow');
+    paintUiPanel(halo, PLAY.width, PLAY.height, 'coral', 'glow');
     const panel = this.add.image(0, 0, '__DEFAULT');
     const glyph = this.add.graphics();
-    const label = text(this, 0, 0, t('play'), 26, '#effbff', undefined, true, 'emphasis');
-    label.setScale(Math.min(1, 132 / label.width));
+    const label = text(this, 0, 0, t('play'), 30, '#fff8f1', '#620d36', true, 'emphasis');
+    label.setScale(Math.min(1, 177 / label.width));
     label.x = 14;
     glyph.setPosition(-label.displayWidth / 2 - 9, 0);
-    glyph.fillStyle(0xf2ffff).fillTriangle(-7, -11, -7, 11, 11, 0);
-    const paint = (state: 'rest' | 'hover' | 'pressed') => paintUiPanel(panel, 232, 70, 'focus', state);
+    glyph.fillStyle(0xfff8f1).fillTriangle(-7, -11, -7, 11, 11, 0);
+    const paint = (state: 'rest' | 'hover' | 'pressed') => paintUiPanel(panel, PLAY.width, PLAY.height, 'coral', state);
     paint('rest');
     control.add([halo, panel, glyph, label]);
     control.on('pointerover', () => paint('hover'));

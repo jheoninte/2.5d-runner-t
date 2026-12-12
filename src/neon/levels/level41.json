@@ -33,22 +33,26 @@
     "#..........G...........G.......#",
     "#..........G...........G.......#",
     "#..........GK..........G.......#",
-    "#..........G####.......G.......#",
-    "#..........G...........G.......#",
-    "#..........G.....####..G.......#",
-    "#....P..K..G...........G....E..#",
-    "################################",
+    "#.......K..G####.......G.......#",
+    "#.....#####G...........G.......#",
+    "#.###......G.....####..G.......#",
+    "#....P.....G...........G....E..#",
+    "################tt##############",
     "#..............................#",
     "#..............................#"
   ],
   "zones": [],
   "route": [
     [
-      8,
-      14
+      4,
+      12
     ],
     [
-      14,
+      8,
+      11
+    ],
+    [
+      12,
       14
     ],
     [
@@ -68,38 +72,62 @@
   "schemaVersion": 1,
   "noTombCells": [
     [
-      17,
-      12
+      5,
+      11
+    ],
+    [
+      6,
+      11
+    ],
+    [
+      7,
+      11
+    ],
+    [
+      8,
+      11
+    ],
+    [
+      9,
+      11
+    ],
+    [
+      10,
+      11
     ],
     [
       15,
-      10
+      14
+    ],
+    [
+      16,
+      14
+    ],
+    [
+      17,
+      14
     ],
     [
       18,
-      12
-    ],
-    [
-      14,
-      10
+      14
     ]
   ],
   "design": {
-    "structure": "sequential-key-turnback",
+    "structure": "climb-and-double-key-gate",
     "chapter": 9,
     "lesson": "introduce",
     "spatialProfile": "wide-landings",
-    "decision": "Pass the first divider, turn back up the side stairs, then open the final divider",
+    "decision": "Ascend the first balcony, then turn back on the platform after the first gate. Cross the slow hatches with a jump.",
     "signature": {
-      "route": "sequential-key-turnback",
-      "primaryMechanic": "keys",
+      "route": "climb-and-double-key-gate",
+      "primaryMechanic": "selective-gates",
       "secondaryMechanics": [
-        "gates",
-        "vertical-route"
+        "elevated-key",
+        "trap-floor"
       ],
-      "trick": "The second key is above and behind the route opened by the first",
-      "decision": "Pass the first divider, turn back up the side stairs, then open the final divider",
-      "retryChange": "Turn left from the middle stair instead of pushing into the second gate"
+      "trick": "Both locks are in view. The keys require two climbs from opposite sides of the gates.",
+      "decision": "Ascend the first balcony, then turn back on the platform after the first gate. Cross the slow hatches with a jump.",
+      "retryChange": "Collect the near balcony key before following the lower corridor to the second lock."
     }
   },
   "bindings": [
@@ -108,7 +136,7 @@
       "type": "key",
       "cell": [
         8,
-        14
+        11
       ]
     },
     {

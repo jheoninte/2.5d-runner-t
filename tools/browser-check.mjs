@@ -99,11 +99,11 @@ try{
       const zone=s.children.getByName('touch-jump');
       const toX=x=>r.left+(x-hud.scrollX)*scale, toY=y=>r.top+(y-hud.scrollY)*scale;
       return {world:[world.x,world.y,world.width,world.height], canvas:[hud.width,hud.height], css:[r.left,r.top,r.width,r.height],
-        foundation:s.children.getByName('neon-mobile-foundation')?.visible,
+        extendedWorld:s.children.getByName('neon-2.5d-world')?.displayHeight,
         menu:toX(s.children.getByName('hud-menu').x), jumpRight:toX(zone.x+zone.width),
         jumpBottom:toY(zone.y+zone.height), targetHeight:zone.height*scale};
     });
-    assert.deepEqual(geometry.world,[0,0,...geometry.canvas]);assert.equal(geometry.canvas[0],1280);assert.equal(geometry.foundation,true);
+    assert.deepEqual(geometry.world,[0,0,...geometry.canvas]);assert.equal(geometry.canvas[0],1280);assert.equal(geometry.extendedWorld,760);
     assert.ok(geometry.css.every((value,i)=>Math.abs(value-[0,0,width,height][i])<=1),JSON.stringify(geometry));
     assert.ok(geometry.menu>left&&geometry.jumpRight<=width-right&&geometry.jumpBottom<=height-bottom&&geometry.targetHeight>=44,JSON.stringify(geometry));
     await touch.screenshot({path:`${out}/neon-mobile-${width}x${height}.png`});

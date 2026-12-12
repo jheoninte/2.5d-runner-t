@@ -33,7 +33,7 @@
     "#..............................#",
     "#..............................#",
     "#..E........................K..#",
-    "########..####HHHH####..########",
+    "########DN##FFHHHH####DN########",
     "#..............................#",
     "#.....................####.....#",
     "#...P......K...................#",
@@ -64,11 +64,23 @@
       10
     ],
     [
-      20,
+      23,
       10
     ],
     [
-      11,
+      18,
+      10
+    ],
+    [
+      13,
+      10
+    ],
+    [
+      10,
+      10
+    ],
+    [
+      7,
       10
     ],
     [
@@ -80,30 +92,95 @@
   "schemaVersion": 1,
   "noTombCells": [
     [
-      4,
-      13
+      7,
+      10
+    ],
+    [
+      8,
+      10
+    ],
+    [
+      9,
+      10
+    ],
+    [
+      10,
+      10
     ],
     [
       11,
-      13
+      10
+    ],
+    [
+      12,
+      10
+    ],
+    [
+      13,
+      10
+    ],
+    [
+      14,
+      10
+    ],
+    [
+      15,
+      10
+    ],
+    [
+      16,
+      10
+    ],
+    [
+      17,
+      10
+    ],
+    [
+      18,
+      10
+    ],
+    [
+      19,
+      10
+    ],
+    [
+      20,
+      10
+    ],
+    [
+      21,
+      10
+    ],
+    [
+      22,
+      10
+    ],
+    [
+      23,
+      10
+    ],
+    [
+      24,
+      10
     ]
   ],
   "design": {
-    "structure": "inverted-unfolded-home-balcony",
+    "structure": "return-bridge-crack-between-phased-edges",
     "chapter": 17,
     "lesson": "twist",
     "spatialProfile": "offset-ledges",
-    "decision": "Remember the high bridge and change steering when returning through its field",
+    "decision": "Return along the upper bridge and jump the fresh gap inside the mirror field before correcting on the home edge.",
     "signature": {
-      "route": "inverted-unfolded-home-balcony",
-      "primaryMechanic": "input-invert",
+      "route": "return-bridge-crack-between-phased-edges",
+      "primaryMechanic": "reverse-controls",
       "secondaryMechanics": [
-        "keys",
-        "hidden-block"
+        "revealed-bridge",
+        "triggered-crumble",
+        "phase-floor"
       ],
-      "trick": "The outward lower route is normal but the unfolded high return reverses the same input",
-      "decision": "Remember the high bridge and change steering when returning through its field",
-      "retryChange": "Read the upper boundary instead of carrying the outward controls through the return"
+      "trick": "The near key exposes the bridge. The far key schedules the homeward lip to fall, between two pulsing takeoff edges.",
+      "decision": "Return along the upper bridge and jump the fresh gap inside the mirror field before correcting on the home edge.",
+      "retryChange": "Use permanent stone to wait for a phase. Take off farther back when the cracked bridge is already down."
     }
   },
   "bindings": [
@@ -137,6 +214,29 @@
         ]
       ],
       "activation": "trigger"
+    },
+    {
+      "id": "far-roof",
+      "type": "key",
+      "cell": [
+        28,
+        10
+      ]
+    },
+    {
+      "id": "home-lip",
+      "type": "crumble",
+      "cells": [
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          11
+        ]
+      ],
+      "activation": "trigger"
     }
   ],
   "triggers": [
@@ -154,6 +254,23 @@
           "cmd": "reveal",
           "target": "homeway",
           "delayTicks": 1
+        }
+      ]
+    },
+    {
+      "id": "lose-home-lip",
+      "condition": {
+        "event": "collectKey",
+        "key": "far-roof"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "startCrumble",
+          "target": "home-lip",
+          "delayTicks": 42
         }
       ]
     }

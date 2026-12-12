@@ -23,21 +23,21 @@
   },
   "rows": [
     "################################",
-    "#...............#..............#",
-    "#...............#..............#",
-    "#........L......#..............#",
-    "#........L......#..............#",
-    "#........L......#..............#",
-    "#........L......#..............#",
-    "#........L......#..............#",
-    "#........L......#..............#",
-    "#........L......#..............#",
-    "#.....K..L......#.......L......#",
-    "#...####.L......#.......L......#",
+    "#...............#.......#......#",
+    "#...............#.......#......#",
+    "#........L......#.......#......#",
+    "#........L......#.......#......#",
+    "#........L......#.......#......#",
+    "#....2...L......#.......#......#",
+    "#...####.L......#.......#......#",
+    "#........L......#.......#......#",
+    "#........L......#.......#......#",
+    "#.....K..L......#.......L...1..#",
+    "#...####.L......#.......L..###.#",
     "#........L......#.......L......#",
     "####.....L......#.......L......#",
-    "#.EG.P...L...a..#...bS..L...K..#",
-    "#####FF########.#.##############",
+    "#.EG.P...L...a..#...b...L...SK.#",
+    "#####FF########.#.###qqqqqqq##B#",
     "#...............#..............#",
     "#...............#..............#"
   ],
@@ -68,28 +68,20 @@
       14
     ],
     [
+      29,
+      14
+    ],
+    [
+      30,
+      14
+    ],
+    [
       28,
-      14
+      10
     ],
     [
-      23,
-      14
-    ],
-    [
-      13,
-      14
-    ],
-    [
-      10,
-      14
-    ],
-    [
-      7,
-      14
-    ],
-    [
-      4,
-      14
+      5,
+      6
     ],
     [
       2,
@@ -104,67 +96,11 @@
       14
     ],
     [
-      9,
-      3
+      22,
+      14
     ],
     [
-      9,
-      4
-    ],
-    [
-      9,
-      5
-    ],
-    [
-      9,
-      6
-    ],
-    [
-      9,
-      7
-    ],
-    [
-      9,
-      8
-    ],
-    [
-      9,
-      9
-    ],
-    [
-      9,
-      10
-    ],
-    [
-      24,
-      10
-    ],
-    [
-      9,
-      11
-    ],
-    [
-      24,
-      11
-    ],
-    [
-      9,
-      12
-    ],
-    [
-      24,
-      12
-    ],
-    [
-      9,
-      13
-    ],
-    [
-      24,
-      13
-    ],
-    [
-      9,
+      23,
       14
     ],
     [
@@ -172,49 +108,88 @@
       14
     ],
     [
-      3,
-      12
+      25,
+      14
+    ],
+    [
+      26,
+      14
+    ],
+    [
+      27,
+      14
+    ],
+    [
+      28,
+      14
+    ],
+    [
+      29,
+      14
+    ],
+    [
+      30,
+      14
+    ],
+    [
+      27,
+      10
+    ],
+    [
+      28,
+      10
+    ],
+    [
+      29,
+      10
+    ],
+    [
+      30,
+      10
     ],
     [
       4,
-      10
-    ],
-    [
-      2,
-      12
+      14
     ],
     [
       5,
-      10
+      14
+    ],
+    [
+      6,
+      14
+    ],
+    [
+      7,
+      14
+    ],
+    [
+      8,
+      14
     ],
     [
       9,
-      2
-    ],
-    [
-      5,
-      13
+      14
     ]
   ],
   "design": {
-    "structure": "two-rooms-two-return-surprises",
+    "structure": "crown-portal-pair-handoff",
     "chapter": 10,
     "lesson": "master",
     "spatialProfile": "wide-landings",
-    "decision": "Read the two-cell bank after the far beam, jump toward the portal, then inspect the changed home floor",
+    "decision": "Collect the home key first, cross the two chambers, then read the second set of portal marks and steer the high return launch.",
     "signature": {
-      "route": "two-rooms-two-return-surprises",
-      "primaryMechanic": "laser",
+      "route": "crown-portal-pair-handoff",
+      "primaryMechanic": "two-portal-pairs",
       "secondaryMechanics": [
-        "keys",
-        "portal",
-        "vertical-route",
-        "hidden-spike",
-        "triggered-crumble"
+        "laser",
+        "trapdoor",
+        "spring",
+        "two-keys"
       ],
-      "trick": "The far objective wakes portal-approach teeth and opens a different seam in the home room",
-      "decision": "Read the two-cell bank after the far beam, jump toward the portal, then inspect the changed home floor",
-      "retryChange": "Each arrival needs a fresh look; the earlier safe route changed when the far key was taken"
+      "trick": "The lower relay takes you out. The far key takes away its approach, and a spring reaches the elevated pair that takes you home.",
+      "decision": "Collect the home key first, cross the two chambers, then read the second set of portal marks and steer the high return launch.",
+      "retryChange": "Turn towards the high port after the far key rather than trying to jump the collapsing lane back to the entrance."
     }
   },
   "bindings": [
@@ -222,7 +197,7 @@
       "id": "far-objective",
       "type": "key",
       "cell": [
-        28,
+        29,
         14
       ]
     },
@@ -244,9 +219,46 @@
     {
       "id": "portal-teeth",
       "type": "hiddenSpike",
-      "cell": [
-        21,
-        14
+      "cells": [
+        [
+          28,
+          14
+        ]
+      ],
+      "activation": "trigger"
+    },
+    {
+      "id": "outward-lane",
+      "type": "tripwire",
+      "cells": [
+        [
+          21,
+          15
+        ],
+        [
+          22,
+          15
+        ],
+        [
+          23,
+          15
+        ],
+        [
+          24,
+          15
+        ],
+        [
+          25,
+          15
+        ],
+        [
+          26,
+          15
+        ],
+        [
+          27,
+          15
+        ]
       ],
       "activation": "trigger"
     }
@@ -271,6 +283,11 @@
           "cmd": "reveal",
           "target": "portal-teeth",
           "delayTicks": 18
+        },
+        {
+          "cmd": "tripFloor",
+          "target": "outward-lane",
+          "delayTicks": 1
         }
       ]
     }

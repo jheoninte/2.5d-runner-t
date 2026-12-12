@@ -5,7 +5,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { W, H, TILE, EV, type World } from '../core/sim';
+import { W, H, ROWS, COLS, TILE, EV, type World } from '../core/sim';
 import { StageView } from './stage';
 import { materials as m, disposeUnique } from './materials';
 import { NeonCavern } from './neon-cavern';
@@ -22,7 +22,7 @@ import { platform } from '../neon/platform';
 export class NeonStageArt {
   readonly renderer:T.WebGLRenderer;
   readonly scene=new T.Scene();
-  readonly camera=new T.OrthographicCamera(-16,16,9,-9,.1,100);
+  readonly camera=new T.OrthographicCamera(-COLS/2,COLS/2,ROWS/2,-ROWS/2-1,.1,100);
   readonly stage:StageView;
   readonly feedback:NeonFeedback;
   readonly exitRadiance:ExitRadiance;
@@ -66,17 +66,11 @@ export class NeonStageArt {
   };
   private deviceEvent=(code:number,data:number,w:World)=>{if(w!==this.world)return;if(code===EV.SPRING)this.stage.devices.event(code,data,w);this.stage.portals.event(code,data,w);};
   private key='neon-world-2.5d';
-  private foundation?: Phaser.GameObjects.Image;
-
-  showFoundation(visible: boolean): void {
-    if (visible && !this.foundation) {
-      const key = 'neon-mobile-foundation';
-      const texture = this.host.textures.createCanvas(key, W, TILE)!;
-      this.stage.paintFoundation(texture.context, TILE);
-      texture.refresh();
-      this.foundation = this.host.add.image(W / 2, H + TILE / 2, key).setDepth(20.2).setName(key);
-    }
-    this.foundation?.setVisible(visible);
+  showLowerCavern(visible: boolean): void {
+    const height = visible ? H + TILE : H;
+    this.stage.lowerCavern.visible = visible;
+    this.image.setFrame(visible ? '__BASE' : 'board')
+      .setPosition(W / 2, height / 2).setDisplaySize(W, height);
   }
   constructor(private host:Phaser.Scene,private world:World,_reduced:boolean,index=0){
     this.profile=stageArtProfile(index,world.lv);this.cavern=new NeonCavern(this.profile);
@@ -85,7 +79,8 @@ export class NeonStageArt {
     const compact = window.matchMedia('(max-width: 960px), (max-height: 540px) and (pointer: coarse)').matches;
     this.compact = compact;
     const resolution = compact ? .85 : 1;
-    const width = Math.round(W * resolution), height = Math.round(H * resolution);
+    const width = Math.round(W * resolution), boardHeight = Math.round(H * resolution);
+    const height = boardHeight + Math.round(TILE * resolution);
     this.renderer=new T.WebGLRenderer({canvas:this.canvas,antialias:!compact,alpha:false,preserveDrawingBuffer:false});
     this.renderer.setSize(width,height,false);
     this.renderer.setClearColor(0x080e29);
@@ -122,7 +117,7 @@ export class NeonStageArt {
     this.camera.position.set(16,9,42);this.camera.lookAt(16,9,0);this.camera.updateMatrixWorld();
     // Depth shear reveals real side/top surfaces, preserving the exact original z=0 tile grid.
     const p=this.camera.projectionMatrix.elements;
-    p[8]=.22/16;p[9]=.3/9;p[12]=42*.22/16;p[13]=42*.3/9;
+    p[8]=.22*p[0];p[9]=.3*p[5];p[12]+=42*p[8];p[13]+=42*p[9];
     this.camera.projectionMatrixInverse.copy(this.camera.projectionMatrix).invert();
     this.composer=new EffectComposer(this.renderer);this.composer.setSize(width,height);
     this.composer.addPass(new RenderPass(this.scene,this.camera));
@@ -134,7 +129,8 @@ export class NeonStageArt {
     this.render();
     this.texture=host.textures.create(this.key,this.canvas)!;
     this.texture.add('__BASE',0,0,0,width,height);
-    this.image=host.add.image(W/2,H/2,this.key).setDisplaySize(W,H).setDepth(19).setName('neon-2.5d-world');
+    this.texture.add('board',0,0,0,width,boardHeight);
+    this.image=host.add.image(W/2,H/2,this.key,'board').setDisplaySize(W,H).setDepth(19).setName('neon-2.5d-world');
     if(import.meta.env.DEV)this.image.setData('art',this);
     host.events.on(Phaser.Scenes.Events.PRE_RENDER,this.draw);host.events.on('sim-feedback',this.deviceEvent);
   }
@@ -175,10 +171,6 @@ export class NeonStageArt {
     this.host.events.off('sim-feedback',this.deviceEvent);
     this.host.events.off(Phaser.Scenes.Events.PRE_RENDER,this.draw);this.feedback.destroy();this.exitRadiance.destroy();
     this.stage.disposeEffects();
-    if (this.foundation) {
-      this.foundation.destroy();
-      this.host.textures.remove('neon-mobile-foundation');
-    }
     this.image.destroy();this.host.textures.remove(this.key);
     this.bloom.dispose();this.output.dispose();this.composer.dispose();this.environment.dispose();
     disposeUnique(this.scene);this.renderer.dispose();this.renderer.forceContextLoss();this.canvas.remove();

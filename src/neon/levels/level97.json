@@ -25,8 +25,8 @@
     "################################",
     "#..............................#",
     "#..............................#",
-    "#....................###########",
-    "#....................E.s..L.K..#",
+    "#....................######D####",
+    "#....................E.s#.L.Ks.#",
     "#.........................L....#",
     "#.........................L....#",
     "#.........................L....#",
@@ -34,7 +34,7 @@
     "#..............................#",
     "#..............................#",
     "#............K.................#",
-    "#..........######B#............#",
+    "#..........######BD............#",
     "#..............................#",
     "#..............................#",
     "#..P...........................#",
@@ -64,7 +64,11 @@
       11
     ],
     [
-      24,
+      23,
+      5
+    ],
+    [
+      25,
       4
     ],
     [
@@ -74,6 +78,10 @@
     [
       25,
       4
+    ],
+    [
+      24,
+      5
     ],
     [
       21,
@@ -84,80 +92,80 @@
   "schemaVersion": 1,
   "noTombCells": [
     [
-      26,
+      21,
+      4
+    ],
+    [
+      22,
+      4
+    ],
+    [
+      23,
+      4
+    ],
+    [
+      24,
+      4
+    ],
+    [
+      25,
       4
     ],
     [
       26,
-      5
-    ],
-    [
-      26,
-      6
-    ],
-    [
-      26,
-      7
-    ],
-    [
-      21,
-      2
-    ],
-    [
-      22,
-      2
-    ],
-    [
-      23,
-      2
-    ],
-    [
-      24,
-      2
-    ],
-    [
-      25,
-      2
-    ],
-    [
-      26,
-      2
+      4
     ],
     [
       27,
-      2
+      4
     ],
     [
       28,
-      2
+      4
     ],
     [
       29,
-      2
+      4
     ],
     [
       30,
-      2
+      4
+    ],
+    [
+      22,
+      5
+    ],
+    [
+      23,
+      5
+    ],
+    [
+      24,
+      5
+    ],
+    [
+      25,
+      5
     ]
   ],
   "design": {
-    "structure": "spring-ceiling-return-jump",
+    "structure": "crown-baffle-and-two-ceiling-teeth",
     "chapter": 20,
     "lesson": "develop",
     "spatialProfile": "return-spur",
-    "decision": "Keep the automatic launches separate from an intentional inverted return jump",
+    "decision": "Use the space below the baffle, then turn inside the far bank without walking into the revealed tooth.",
     "signature": {
-      "route": "spring-ceiling-return-jump",
-      "primaryMechanic": "spring",
+      "route": "crown-baffle-and-two-ceiling-teeth",
+      "primaryMechanic": "gravity-flip",
       "secondaryMechanics": [
-        "gravity",
-        "laser",
-        "keys",
-        "hidden-spike"
+        "spring",
+        "inverted-jump",
+        "timed-laser",
+        "triggered-spike"
       ],
-      "trick": "The ceiling objective wakes downward teeth between the beam and the western exit",
-      "decision": "Keep the automatic launches separate from an intentional inverted return jump",
-      "retryChange": "Use the two ceiling cells after the beam to prepare the reversed jump, rather than simply walking home"
+      "trick": "The ceiling baffle interrupts the lane and the far key exposes two ceiling teeth. The end of the ceiling also pulses.",
+      "decision": "Use the space below the baffle, then turn inside the far bank without walking into the revealed tooth.",
+      "retryChange": "Wait on the permanent ceiling beside the pulsing tile before crossing back through the beam."
     }
   },
   "bindings": [
@@ -177,6 +185,17 @@
         4
       ],
       "activation": "trigger"
+    },
+    {
+      "id": "far-tooth",
+      "type": "hiddenSpike",
+      "cells": [
+        [
+          29,
+          4
+        ]
+      ],
+      "activation": "trigger"
     }
   ],
   "triggers": [
@@ -194,6 +213,11 @@
           "cmd": "reveal",
           "target": "ceiling-teeth",
           "delayTicks": 18
+        },
+        {
+          "cmd": "reveal",
+          "target": "far-tooth",
+          "delayTicks": 6
         }
       ]
     }

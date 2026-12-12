@@ -33,15 +33,23 @@
     "#...............#..............#",
     "#............a..#..............#",
     "#.........#####.#..............#",
-    "#...............#..............#",
-    "#...............#..............#",
-    "#...............#......b....K..#",
+    "#...............#...........K..#",
+    "#...............#.........######",
+    "#...............#......b.....^^#",
     "#.E.G.P.........#..#############",
     "#######B#######.#..............#",
     "#...............#..............#",
     "#...............#..............#"
   ],
-  "zones": [],
+  "zones": [
+    {
+      "type": "c",
+      "c0": 25,
+      "c1": 30,
+      "r0": 10,
+      "r1": 13
+    }
+  ],
   "route": [
     [
       6,
@@ -56,8 +64,12 @@
       13
     ],
     [
+      25,
+      11
+    ],
+    [
       28,
-      13
+      11
     ],
     [
       24,
@@ -74,24 +86,65 @@
   ],
   "tombs": 2,
   "schemaVersion": 1,
-  "noTombCells": [],
+  "noTombCells": [
+    [
+      24,
+      11
+    ],
+    [
+      25,
+      11
+    ],
+    [
+      26,
+      11
+    ],
+    [
+      27,
+      11
+    ],
+    [
+      28,
+      11
+    ],
+    [
+      29,
+      11
+    ],
+    [
+      23,
+      13
+    ],
+    [
+      24,
+      13
+    ],
+    [
+      25,
+      13
+    ],
+    [
+      26,
+      13
+    ]
+  ],
   "design": {
-    "structure": "rooftop-portal-roundtrip",
+    "structure": "rooftop-and-reversed-vault",
     "chapter": 8,
     "lesson": "develop",
     "spatialProfile": "offset-ledges",
-    "decision": "Launch diagonally onto the portal shelf, fetch the key and deliberately re-enter the arrival portal",
+    "decision": "Jump onto the key shelf as the controls reverse. Change direction again after leaving the field to line up with the return portal.",
     "signature": {
-      "route": "rooftop-portal-roundtrip",
-      "primaryMechanic": "portal",
+      "route": "rooftop-and-reversed-vault",
+      "primaryMechanic": "reversed-control",
       "secondaryMechanics": [
+        "portal",
         "spring",
-        "keys",
-        "gates"
+        "keys"
       ],
-      "trick": "The rooftop portal is also the return route after collecting the remote key",
-      "decision": "Launch diagonally onto the portal shelf, fetch the key and deliberately re-enter the arrival portal",
-      "retryChange": "Return to the same portal after its cooldown instead of looking for a second exit"
+      "trick": "The rooftop relay leads to a reverse-control wing. The key is above the arrival portal and the way home is through the same pair.",
+      "decision": "Jump onto the key shelf as the controls reverse. Change direction again after leaving the field to line up with the return portal.",
+      "retryChange": "Reposition on the calm left bank, then jump into the marked field instead of pushing through the spikes below."
     }
   },
   "bindings": [],

@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 
-type Finish = 'open' | 'locked' | 'focus' | 'violet' | 'primary';
-type State = 'rest' | 'hover' | 'pressed';
+type Finish = 'open' | 'locked' | 'focus' | 'violet' | 'primary' | 'coral';
+type State = 'rest' | 'hover' | 'pressed' | 'glow';
 
 const FINISHES = {
   open: ['#23354f', '#101e33', '#75dfff', '#edfdff'],
@@ -9,6 +9,7 @@ const FINISHES = {
   focus: ['#214762', '#122b43', '#65e9ff', '#f0feff'],
   violet: ['#29354f', '#151e36', '#c693f4', '#f5dfff'],
   primary: ['#afffeb', '#71ddc9', '#6cecd5', '#f1fffc'],
+  coral: ['#ff715d', '#a61149', '#ff4e78', '#fff2dd'],
 } as const;
 
 const BLEED = 18;
@@ -76,6 +77,27 @@ function paintMetal(ctx: CanvasRenderingContext2D, w: number, h: number, finish:
     halo.addColorStop(0, color); halo.addColorStop(1, color.slice(0, 7) + '00');
     ctx.fillStyle = halo; ctx.fillRect(-1, -1, 2, 2); ctx.restore();
   };
+
+  if (state === 'glow') {
+    ctx.shadowColor = edge;
+    ctx.shadowBlur = 24;
+    rim(1.5, edge + '80', 10);
+    ctx.shadowColor = faceTop;
+    ctx.shadowBlur = 11;
+    rim(1.5, faceTop + 'c0', 4);
+    return;
+  }
+
+  if (finish === 'coral') {
+    layer(0, '#410c29');
+    layer(3.5, vertical([[0, faceTop], [.22, '#db2756'], [.53, faceBottom],
+      [.78, '#b81654'], [1, '#ff447d']]));
+    if (state === 'hover') layer(3.5, '#ffb09b28');
+    if (state === 'pressed') layer(3.5, '#5d062c55');
+    rim(1.7, vertical([[0, white], [.27, '#ff9c85'], [.65, edge], [1, '#ffb0ad']]), 2.5);
+    rim(5.5, vertical([[0, '#fff3dfac'], [.45, '#ffa09a24'], [1, '#ffb4bca0']]), 1);
+    return;
+  }
 
   ctx.save();
   ctx.shadowColor = '#010716d9'; ctx.shadowOffsetY = oval ? 4 : 6; ctx.shadowBlur = 12;

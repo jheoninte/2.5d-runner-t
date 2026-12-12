@@ -245,7 +245,12 @@ class AudioEngine {
       case 'teleport': this.tone(220, 0.35, 'sine', 0.22, 0, 1400); this.tone(1400, 0.3, 'sine', 0.16, 0.05, 300); break;
       case 'flip': this.tone(180, 0.4, 'sawtooth', 0.1, 0, 520); break;
       case 'click': this.tone(660, 0.05, 'square', 0.1); break;
-      case 'fall': this.tone(160, 0.3, 'sawtooth', 0.12, 0, 80); break;
+      case 'fall': this.tone(310, 0.23, 'triangle', 0.22, 0.018, 88); this.burst(0.22, 0.36, 1350); break;
+      case 'rockShatter':
+        this.tone(149, 0.22, 'triangle', 0.55, 0, 50);
+        this.burst(0.16, 0.4, 580); this.burst(0.065, 0.34, 2850);
+        this.burst(0.085, 0.19, 1400, 0.05); this.burst(0.06, 0.13, 2050, 0.12);
+        break;
       case 'thud': this.tone(90, 0.25, 'triangle', 0.35, 0, 40); this.burst(0.2, 0.4, 300); break;
     }
   }

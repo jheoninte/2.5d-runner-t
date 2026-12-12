@@ -35,9 +35,9 @@
     "#..........K...G...............#",
     "#........#####.G...............#",
     "#..............G...............#",
-    "#...####.......G...............#",
+    "#...####.......G...######......#",
     "#.EP...........G.........K.....#",
-    "################################",
+    "##################qqqqqq########",
     "#..............................#",
     "#..............................#"
   ],
@@ -52,7 +52,23 @@
       10
     ],
     [
+      17,
+      14
+    ],
+    [
       25,
+      14
+    ],
+    [
+      23,
+      12
+    ],
+    [
+      19,
+      12
+    ],
+    [
+      16,
       14
     ],
     [
@@ -64,38 +80,79 @@
   "schemaVersion": 1,
   "noTombCells": [
     [
-      7,
+      18,
+      14
+    ],
+    [
+      19,
+      14
+    ],
+    [
+      20,
+      14
+    ],
+    [
+      21,
+      14
+    ],
+    [
+      22,
+      14
+    ],
+    [
+      23,
+      14
+    ],
+    [
+      18,
       12
     ],
     [
-      9,
-      10
-    ],
-    [
-      6,
+      19,
       12
     ],
     [
-      10,
-      10
+      20,
+      12
+    ],
+    [
+      21,
+      12
+    ],
+    [
+      22,
+      12
+    ],
+    [
+      23,
+      12
+    ],
+    [
+      24,
+      12
+    ],
+    [
+      25,
+      12
     ]
   ],
   "design": {
-    "structure": "two-key-stair-underpass",
+    "structure": "key-gate-and-one-way-underpass",
     "chapter": 7,
     "lesson": "twist",
     "spatialProfile": "offset-ledges",
-    "decision": "Visit the raised key first and return beneath the stairs after retrieving the far key",
+    "decision": "Get the high key first. Cross beneath the shelf while the floor is intact, then jump onto the shelf from the far bank.",
     "signature": {
-      "route": "two-key-stair-underpass",
+      "route": "key-gate-and-one-way-underpass",
       "primaryMechanic": "keys",
       "secondaryMechanics": [
-        "gates",
-        "vertical-route"
+        "gate",
+        "tripwire",
+        "upper-return"
       ],
-      "trick": "The first key opens the divider but the home exit still needs the second",
-      "decision": "Visit the raised key first and return beneath the stairs after retrieving the far key",
-      "retryChange": "Resolve the visible gate dependency before running toward the far side"
+      "trick": "The balcony key opens the divider. The far key removes the lower lane, leaving the raised ledge as the return.",
+      "decision": "Get the high key first. Cross beneath the shelf while the floor is intact, then jump onto the shelf from the far bank.",
+      "retryChange": "Start the return from the permanent right bank, aiming for the ledge above the opened gap."
     }
   },
   "bindings": [
@@ -179,7 +236,56 @@
       "requiredKeys": [
         "balcony-key"
       ]
+    },
+    {
+      "id": "underpass-floor",
+      "type": "tripwire",
+      "cells": [
+        [
+          18,
+          15
+        ],
+        [
+          19,
+          15
+        ],
+        [
+          20,
+          15
+        ],
+        [
+          21,
+          15
+        ],
+        [
+          22,
+          15
+        ],
+        [
+          23,
+          15
+        ]
+      ],
+      "activation": "trigger"
     }
   ],
-  "triggers": []
+  "triggers": [
+    {
+      "id": "fold-underpass",
+      "condition": {
+        "event": "collectKey",
+        "key": "far-key"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "tripFloor",
+          "target": "underpass-floor",
+          "delayTicks": 1
+        }
+      ]
+    }
+  ]
 }

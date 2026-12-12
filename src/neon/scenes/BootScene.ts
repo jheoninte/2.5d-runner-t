@@ -9,7 +9,12 @@ import { TITLE_ART, TITLE_LOOPS } from '../titleArt';
 import { IDLE_ROBOT } from '../idleRobot';
 import { loadFonts } from '../typography';
 
-export const startup = { ready: Promise.resolve() };
+export const startup = {
+  ready: Promise.resolve(),
+  dismissLoadingScreen(): void {
+    document.getElementById('startup-loading')?.remove();
+  },
+};
 
 export class BootScene extends Phaser.Scene {
   constructor() { super('Boot'); }
@@ -34,7 +39,7 @@ export class BootScene extends Phaser.Scene {
 
   create(): void {
     makeTextures(this);
-    // Show the illustrated cover while services finish; never gate home on an unavailable font.
+    // Keep the startup screen visible while services finish, with a bounded wait for fonts.
     const init = platform.init().then(() => {
       hydrateLanguage();
       audio.setMuted(save.muted);
@@ -48,6 +53,7 @@ export class BootScene extends Phaser.Scene {
       const params = new URLSearchParams(location.search);
       const review = import.meta.env.DEV ? Number(params.get('stage') ?? params.get('reviewLevel')) : 0;
       if (Number.isInteger(review) && review >= 1 && review <= LEVELS.length+UPCOMING_LEVELS.length) {
+        this.scene.get('Game').events.once(Phaser.Scenes.Events.CREATE, startup.dismissLoadingScreen);
         this.scene.start('Game', { index: review - 1 });
       } else {
         this.scene.start('Title');

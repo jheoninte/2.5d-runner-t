@@ -25,15 +25,15 @@
     "################################",
     "#..............................#",
     "#..............................#",
-    "#..............................#",
+    "#.........................X....#",
     "#...................L..........#",
     "#...................L..........#",
     "#...................L..........#",
-    "#...................L.E.....K..#",
-    "#...................L####FF###.#",
+    "#...................L.......K..#",
+    "#...................L####FFFF#.#",
     "#...................L..........#",
-    "#...................L..........#",
-    "#............K......L..........#",
+    "#...................L..E.......#",
+    "#............K......L####......#",
     "#..........#####B#.............#",
     "#..............................#",
     "#..............................#",
@@ -64,67 +64,84 @@
       7
     ],
     [
-      27,
-      7
+      25,
+      8
     ],
     [
-      22,
-      7
+      23,
+      10
     ]
   ],
   "tombs": 2,
   "schemaVersion": 1,
   "noTombCells": [
     [
-      20,
-      4
-    ],
-    [
-      20,
-      5
-    ],
-    [
-      20,
-      6
-    ],
-    [
-      20,
+      22,
       7
     ],
     [
-      20,
-      8
+      23,
+      7
     ],
     [
-      20,
-      9
+      24,
+      7
     ],
     [
-      20,
+      25,
+      7
+    ],
+    [
+      26,
+      7
+    ],
+    [
+      27,
+      7
+    ],
+    [
+      28,
+      7
+    ],
+    [
+      29,
+      7
+    ],
+    [
+      21,
       10
     ],
     [
-      20,
-      11
+      22,
+      10
+    ],
+    [
+      23,
+      10
+    ],
+    [
+      24,
+      10
     ]
   ],
   "design": {
-    "structure": "tower-flight-then-cracked-summit-return",
+    "structure": "tower-bait-and-lower-exit",
     "chapter": 14,
     "lesson": "develop",
     "spatialProfile": "split-level",
-    "decision": "Read the launch clock, collect the far summit objective and make a deliberate return jump",
+    "decision": "Time both launches, bait the overhead rock and steer inward during the drop to land on the lower balcony.",
     "signature": {
-      "route": "tower-flight-then-cracked-summit-return",
-      "primaryMechanic": "spring",
+      "route": "tower-bait-and-lower-exit",
+      "primaryMechanic": "controlled-drop",
       "secondaryMechanics": [
-        "laser",
-        "keys",
-        "triggered-crumble"
+        "spring-launch",
+        "falling-block",
+        "crumble",
+        "laser"
       ],
-      "trick": "The laser flight is followed by a summit objective beyond the finish and a cracking return seam",
-      "decision": "Read the launch clock, collect the far summit objective and make a deliberate return jump",
-      "retryChange": "Stop before the second spring while the upper column is active"
+      "trick": "The summit key makes the top ledge break over a lower exit balcony. A suspended rock guards the approach.",
+      "decision": "Time both launches, bait the overhead rock and steer inward during the drop to land on the lower balcony.",
+      "retryChange": "Aim for the landing directly below the left summit lip instead of trying to retrace the beam."
     }
   },
   "bindings": [
@@ -146,6 +163,14 @@
         ],
         [
           26,
+          8
+        ],
+        [
+          27,
+          8
+        ],
+        [
+          28,
           8
         ]
       ],

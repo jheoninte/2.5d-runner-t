@@ -31,13 +31,13 @@
     "#..............................#",
     "#..............................#",
     "#...................L..........#",
-    "#...................L..........#",
-    "#...................L.....K..R.#",
+    "#....u..............L..........#",
+    "#...####............L.....K..R.#",
     "#...................L..##FFF####",
     "#...................L..........#",
     "#.............#####............#",
-    "#.r.P.....K....................#",
-    "############>>>>>>>>>>>#########",
+    "#.r.P....SK....................#",
+    "########B###>>>>>>>DD>>#########",
     "#..............................#",
     "#..............................#"
   ],
@@ -64,72 +64,104 @@
       14
     ],
     [
+      14,
+      14
+    ],
+    [
       2,
       14
+    ],
+    [
+      8,
+      14
+    ],
+    [
+      5,
+      9
     ]
   ],
   "tombs": 1,
   "schemaVersion": 1,
   "noTombCells": [
     [
-      20,
-      8
-    ],
-    [
-      20,
-      9
-    ],
-    [
-      20,
-      10
-    ],
-    [
-      20,
-      11
-    ],
-    [
-      20,
-      12
+      17,
+      14
     ],
     [
       18,
-      12
+      14
     ],
     [
-      23,
-      10
-    ],
-    [
-      17,
-      12
-    ],
-    [
-      24,
-      10
+      19,
+      14
     ],
     [
       20,
       14
+    ],
+    [
+      21,
+      14
+    ],
+    [
+      22,
+      14
+    ],
+    [
+      6,
+      14
+    ],
+    [
+      7,
+      14
+    ],
+    [
+      8,
+      14
+    ],
+    [
+      9,
+      14
+    ],
+    [
+      10,
+      14
+    ],
+    [
+      4,
+      9
+    ],
+    [
+      5,
+      9
+    ],
+    [
+      6,
+      9
+    ],
+    [
+      7,
+      9
     ]
   ],
   "design": {
-    "structure": "summit-door-lower-express-return",
+    "structure": "two-retreats-and-the-home-spring",
     "chapter": 20,
     "lesson": "introduce",
     "spatialProfile": "return-spur",
-    "decision": "Climb through the high beam, then choose the lower return instead of repeating the climb",
+    "decision": "Take the lower route back as the current changes, then turn around and use the spring to reach the final door.",
     "signature": {
-      "route": "summit-door-lower-express-return",
+      "route": "two-retreats-and-the-home-spring",
       "primaryMechanic": "fleeing-exit",
       "secondaryMechanics": [
-        "belt",
-        "laser",
-        "crumble",
-        "keys"
+        "reversing-conveyor",
+        "phase-floor",
+        "concealed-spike",
+        "spring"
       ],
-      "trick": "The door returns to the start while the low arrows become the express route home",
-      "decision": "Climb through the high beam, then choose the lower return instead of repeating the climb",
-      "retryChange": "Turn after the door flees and land below the beam on the changed current"
+      "trick": "The exit first flees downstairs, then jumps to an upper home ledge. The home spring is beyond a reactive spike.",
+      "decision": "Take the lower route back as the current changes, then turn around and use the spring to reach the final door.",
+      "retryChange": "Approach the home spring from the left after the second retreat has started."
     }
   },
   "bindings": [
@@ -171,14 +203,6 @@
         ],
         [
           18,
-          15
-        ],
-        [
-          19,
-          15
-        ],
-        [
-          20,
           15
         ],
         [

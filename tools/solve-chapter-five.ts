@@ -8,8 +8,7 @@ let failed=false;
 for(const meta of LEVELS.slice(40,50)){
  let tape=tapes[meta.id];
  if(!tape||!replaySolution(meta.def,tape).won){
-  const route=meta.id===50?[...meta.route.slice(0,7),[20,14],[13,14],[7,14],[2,14]] as [number,number][]:meta.route;
-  const result=solveLevel({...meta,route},250000,undefined,{minJumpTicks:5});
+  const result=solveLevel(meta,250000,undefined,{minJumpTicks:5});
   if(!result.ok){failed=true;console.error(`FAIL ${meta.id}: ${result.expanded} nodes, waypoint ${result.bestWp}`);continue;}
   tape=result.actions;
  }

@@ -23,28 +23,28 @@
   },
   "rows": [
     "################################",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#..............................#",
+    "#............#........#........#",
+    "#............#........#........#",
+    "#............#........#........#",
+    "#............#........#........#",
+    "#............#........#........#",
+    "#............#........#........#",
+    "#............#........#........#",
+    "#............#........#........#",
+    "#............#........#........#",
     "#............L........L........#",
     "#............L........L........#",
     "#............L........L........#",
-    "#............L........L........#",
-    "#.EG..P......L........L.....K..#",
-    "#################FF#############",
+    "#............L...####.L........#",
+    "#.EG....P....L........L.....K..#",
+    "#################FFF############",
     "#..............................#",
     "#..............................#"
   ],
   "zones": [],
   "route": [
     [
-      12,
+      11,
       14
     ],
     [
@@ -52,7 +52,7 @@
       14
     ],
     [
-      21,
+      20,
       14
     ],
     [
@@ -64,19 +64,19 @@
       14
     ],
     [
-      24,
+      23,
       14
     ],
     [
       20,
-      14
+      12
     ],
     [
-      16,
-      14
+      17,
+      12
     ],
     [
-      14,
+      15,
       14
     ],
     [
@@ -92,62 +92,95 @@
   "schemaVersion": 1,
   "noTombCells": [
     [
-      13,
-      10
-    ],
-    [
-      22,
-      10
-    ],
-    [
-      13,
-      11
-    ],
-    [
-      22,
-      11
-    ],
-    [
-      13,
-      12
-    ],
-    [
-      22,
-      12
-    ],
-    [
-      13,
-      13
-    ],
-    [
-      22,
-      13
+      12,
+      14
     ],
     [
       13,
       14
     ],
     [
+      14,
+      14
+    ],
+    [
+      15,
+      14
+    ],
+    [
+      16,
+      14
+    ],
+    [
+      17,
+      14
+    ],
+    [
+      18,
+      14
+    ],
+    [
+      19,
+      14
+    ],
+    [
+      20,
+      14
+    ],
+    [
+      21,
+      14
+    ],
+    [
       22,
       14
+    ],
+    [
+      23,
+      14
+    ],
+    [
+      16,
+      12
+    ],
+    [
+      17,
+      12
+    ],
+    [
+      18,
+      12
+    ],
+    [
+      19,
+      12
+    ],
+    [
+      20,
+      12
+    ],
+    [
+      21,
+      12
     ]
   ],
   "design": {
-    "structure": "opposed-clocks-split-refuge",
+    "structure": "opposed-airlock-clock-platform",
     "chapter": 10,
     "lesson": "twist",
     "spatialProfile": "wide-landings",
-    "decision": "Separate the far beam, seam jump and near beam instead of treating the middle as one safe corridor",
+    "decision": "Pause in the middle refuge to read the second light. Return via the shelf, then recheck the first light before crossing it.",
     "signature": {
-      "route": "opposed-clocks-split-refuge",
-      "primaryMechanic": "laser",
+      "route": "opposed-airlock-clock-platform",
+      "primaryMechanic": "opposite-laser-windows",
       "secondaryMechanics": [
-        "keys",
-        "triggered-crumble"
+        "refuge",
+        "crumble",
+        "upper-return"
       ],
-      "trick": "The central refuge splits into two permanent observation banks after the far pickup",
-      "decision": "Separate the far beam, seam jump and near beam instead of treating the middle as one safe corridor",
-      "retryChange": "Stop on either surviving bank and choose the next clock after landing"
+      "trick": "Two full-height beams run out of phase. On the return, the floor between them drops away beneath a permanent upper shelf.",
+      "decision": "Pause in the middle refuge to read the second light. Return via the shelf, then recheck the first light before crossing it.",
+      "retryChange": "Use the center shelf as a new waiting point instead of repeating the outbound rhythm."
     }
   },
   "bindings": [
@@ -169,6 +202,10 @@
         ],
         [
           18,
+          15
+        ],
+        [
+          19,
           15
         ]
       ],
@@ -219,8 +256,8 @@
           14
         ]
       ],
-      "periodTicks": 180,
-      "safeTicks": 90,
+      "periodTicks": 144,
+      "safeTicks": 55,
       "warningTicks": 20,
       "phaseOffsetTicks": 0,
       "initiallyEnabled": true
@@ -249,10 +286,10 @@
           14
         ]
       ],
-      "periodTicks": 180,
-      "safeTicks": 90,
+      "periodTicks": 144,
+      "safeTicks": 55,
       "warningTicks": 20,
-      "phaseOffsetTicks": 90,
+      "phaseOffsetTicks": 72,
       "initiallyEnabled": true
     }
   ]

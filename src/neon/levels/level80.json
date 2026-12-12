@@ -26,18 +26,18 @@
     "#..............................#",
     "#..............................#",
     "#......##################......#",
-    "#.........K.......G.K..........#",
+    "#.........K.......G.####.......#",
+    "#.................G.####.......#",
+    "#.................G..K.........#",
     "#.................G............#",
     "#.................G............#",
     "#.................G............#",
-    "#.................G............#",
-    "#.................G............#",
-    "#.................G............#",
-    "#..............#..G............#",
-    "#..............#..G............#",
-    "#..............#..G............#",
-    "#..............#..G............#",
-    "#.P............#..G.......^.E..#",
+    "#.................G........G...#",
+    "#..............#..G........G...#",
+    "#..............#..G.....#FFG...#",
+    "#..............#..G........G...#",
+    "#..............#..G........G...#",
+    "#.P............#..G.......^GE..#",
     "################################",
     "#..............................#"
   ],
@@ -60,12 +60,20 @@
       4
     ],
     [
-      20,
+      17,
       4
     ],
     [
+      21,
+      6
+    ],
+    [
       24,
-      13
+      11
+    ],
+    [
+      27,
+      14
     ],
     [
       28,
@@ -76,95 +84,87 @@
   "schemaVersion": 1,
   "noTombCells": [
     [
-      7,
-      2
-    ],
-    [
-      8,
-      2
-    ],
-    [
-      9,
-      2
-    ],
-    [
-      10,
-      2
-    ],
-    [
-      11,
-      2
-    ],
-    [
-      12,
-      2
-    ],
-    [
-      13,
-      2
-    ],
-    [
-      14,
-      2
-    ],
-    [
-      15,
-      2
-    ],
-    [
-      16,
-      2
-    ],
-    [
-      17,
-      2
-    ],
-    [
-      18,
-      2
-    ],
-    [
       19,
-      2
+      6
     ],
     [
       20,
-      2
+      6
     ],
     [
       21,
-      2
+      6
     ],
     [
       22,
-      2
+      6
     ],
     [
       23,
-      2
+      6
     ],
     [
       24,
-      2
+      6
+    ],
+    [
+      24,
+      11
+    ],
+    [
+      25,
+      11
+    ],
+    [
+      26,
+      11
+    ],
+    [
+      27,
+      11
+    ],
+    [
+      28,
+      11
+    ],
+    [
+      24,
+      15
+    ],
+    [
+      25,
+      15
+    ],
+    [
+      26,
+      15
+    ],
+    [
+      27,
+      15
+    ],
+    [
+      28,
+      15
     ]
   ],
   "design": {
-    "structure": "gravity-crown-key-divider",
+    "structure": "gravity-crown-stepped-exit",
     "chapter": 16,
     "lesson": "master",
     "spatialProfile": "split-level",
-    "decision": "Turn toward the near inverted key before committing east, then choose the visible descent lane",
+    "decision": "Use a downward jump to reach the lowered key ledge, then turn right and steer through normal gravity onto the launch lip.",
     "signature": {
-      "route": "gravity-crown-key-divider",
-      "primaryMechanic": "gravity",
+      "route": "gravity-crown-stepped-exit",
+      "primaryMechanic": "gravity-flip",
       "secondaryMechanics": [
-        "keys",
-        "gates",
-        "spikes"
+        "selective-gates",
+        "inverted-drop",
+        "crumble"
       ],
-      "trick": "The near ceiling objective opens the divider before the far ceiling traverse",
-      "decision": "Turn toward the near inverted key before committing east, then choose the visible descent lane",
-      "retryChange": "Retrieve the near key when the divider stops the ceiling route"
+      "trick": "A lowered second ceiling holds the far key. It opens a ground lock and starts a delayed crack on the first landing after leaving gravity.",
+      "decision": "Use a downward jump to reach the lowered key ledge, then turn right and steer through normal gravity onto the launch lip.",
+      "retryChange": "Choose the permanent edge of the landing before jumping over the final ground spike."
     }
   },
   "bindings": [
@@ -232,7 +232,81 @@
       "requiredKeys": [
         "near-ceiling"
       ]
+    },
+    {
+      "id": "far-ceiling",
+      "type": "key",
+      "cell": [
+        21,
+        6
+      ]
+    },
+    {
+      "id": "floor-divider",
+      "type": "gate",
+      "cells": [
+        [
+          27,
+          10
+        ],
+        [
+          27,
+          11
+        ],
+        [
+          27,
+          12
+        ],
+        [
+          27,
+          13
+        ],
+        [
+          27,
+          14
+        ],
+        [
+          27,
+          15
+        ]
+      ],
+      "requiredKeys": [
+        "far-ceiling"
+      ]
+    },
+    {
+      "id": "exit-lip",
+      "type": "crumble",
+      "cells": [
+        [
+          25,
+          12
+        ],
+        [
+          26,
+          12
+        ]
+      ],
+      "activation": "trigger"
     }
   ],
-  "triggers": []
+  "triggers": [
+    {
+      "id": "crack-the-exit-lip",
+      "condition": {
+        "event": "collectKey",
+        "key": "far-ceiling"
+      },
+      "priority": 0,
+      "maxFires": 1,
+      "cooldownTicks": 0,
+      "actions": [
+        {
+          "cmd": "startCrumble",
+          "target": "exit-lip",
+          "delayTicks": 36
+        }
+      ]
+    }
+  ]
 }

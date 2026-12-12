@@ -34,10 +34,10 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#..............................#",
-    "#..............................#",
-    "#.EGP......................K...#",
-    "##############>>>>##############",
+    "#...........................K..#",
+    "#.........................####.#",
+    "#.EGP...................S......#",
+    "#########t.###>>>>##DD##########",
     "#..............................#",
     "#..............................#"
   ],
@@ -52,23 +52,35 @@
   ],
   "route": [
     [
-      8,
+      7,
       14
     ],
     [
-      15,
+      11,
       14
     ],
     [
-      23,
+      16,
       14
     ],
     [
-      27,
+      22,
       14
     ],
     [
-      15,
+      28,
+      12
+    ],
+    [
+      25,
+      12
+    ],
+    [
+      19,
+      14
+    ],
+    [
+      12,
       14
     ],
     [
@@ -82,23 +94,61 @@
   ],
   "tombs": 2,
   "schemaVersion": 1,
-  "noTombCells": [],
+  "noTombCells": [
+    [
+      8,
+      14
+    ],
+    [
+      9,
+      14
+    ],
+    [
+      10,
+      14
+    ],
+    [
+      11,
+      14
+    ],
+    [
+      12,
+      14
+    ],
+    [
+      19,
+      14
+    ],
+    [
+      20,
+      14
+    ],
+    [
+      21,
+      14
+    ],
+    [
+      22,
+      14
+    ]
+  ],
   "design": {
-    "structure": "mirror-current-out-and-back",
+    "structure": "reversing-seams-and-key-shelf",
     "chapter": 17,
     "lesson": "introduce",
     "spatialProfile": "offset-ledges",
-    "decision": "Switch the physical direction at each border and read the changed current on the return",
+    "decision": "Take off before the mirror border, then switch the held direction as you cross it. Use a high jump for the key shelf.",
     "signature": {
-      "route": "mirror-current-out-and-back",
-      "primaryMechanic": "input-invert",
+      "route": "reversing-seams-and-key-shelf",
+      "primaryMechanic": "reverse-controls",
       "secondaryMechanics": [
-        "belt",
-        "keys"
+        "triggered-spike",
+        "phase-floor",
+        "reversing-belt"
       ],
-      "trick": "Physical input reverses in the field while conveyor arrows retain world direction",
-      "decision": "Switch the physical direction at each border and read the changed current on the return",
-      "retryChange": "Brake on the permanent bank before switching input"
+      "trick": "The mirror border overlaps a crumbling seam. The far key sits above a concealed floor spike and reverses the belt.",
+      "decision": "Take off before the mirror border, then switch the held direction as you cross it. Use a high jump for the key shelf.",
+      "retryChange": "On return, jump from solid stone instead of trusting the floor that collapsed on the way out."
     }
   },
   "bindings": [
@@ -106,8 +156,8 @@
       "id": "far",
       "type": "key",
       "cell": [
-        27,
-        14
+        28,
+        12
       ]
     },
     {

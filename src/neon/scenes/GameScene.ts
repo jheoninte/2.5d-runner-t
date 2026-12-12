@@ -307,7 +307,7 @@ export class GameScene extends Phaser.Scene {
         worldCamera.setZoom(!THUMB_MODE && W * fit < 1100 ? 1.22 : 1);
         worldCamera.startFollow(this.cameraTarget, true, this.reducedMotion ? 1 : 0.12, this.reducedMotion ? 1 : 0.12);
       }
-      art?.showFoundation(active);
+      art?.showLowerCavern(active);
       this.resetTouch();
       this.events.emit('game-layout');
     }, VIEW_HEIGHT, useMobile);
@@ -954,10 +954,15 @@ export class GameScene extends Phaser.Scene {
           break;
         }
         case EV.FALL_START: audio.sfx('fall');this.juiceRenderer?.attend(this.fallerSprites[d]);break;
-        case EV.FALL_LAND:
-          audio.sfx('thud'); this.shake(160, 0.008);
-          this.burst(this.lv.fallers[d].col * TILE + TILE / 2, (this.lv.fallers[d].row + 1) * TILE + this.world.fy[d], COL.cyan, 16, 200);
+        case EV.FALL_LAND: {
+          const faller = w.lv.fallers[d];
+          const bottom = (faller.row + 1) * TILE + w.fy[d];
+          // The simulator also uses FALL_LAND for rocks that exit through the bottom of the map.
+          if (bottom < H) audio.sfx('rockShatter');
+          this.shake(160, 0.008);
+          this.burst((faller.col + 0.5) * TILE, bottom, COL.cyan, 16, 200);
           break;
+        }
         default: break;
       }
     }

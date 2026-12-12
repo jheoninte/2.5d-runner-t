@@ -33,12 +33,12 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#..............K...............#",
-    "#............##FF##........K...#",
+    "#...............K..............#",
+    "#............#FFFF#........K...#",
     "#........................#######",
     "#......##F##...................#",
-    "#.EP................##B##......#",
-    "######.........................#",
+    "#.EP................#B###......#",
+    "######..........#####..........#",
     "#..............................#"
   ],
   "zones": [],
@@ -48,7 +48,7 @@
       13
     ],
     [
-      15,
+      16,
       11
     ],
     [
@@ -76,54 +76,78 @@
   "schemaVersion": 1,
   "noTombCells": [
     [
-      5,
-      15
-    ],
-    [
-      7,
-      13
-    ],
-    [
-      4,
-      15
-    ],
-    [
-      8,
-      13
-    ],
-    [
-      11,
-      13
-    ],
-    [
       13,
       11
     ],
     [
-      10,
-      13
-    ],
-    [
       14,
       11
+    ],
+    [
+      15,
+      11
+    ],
+    [
+      16,
+      11
+    ],
+    [
+      17,
+      11
+    ],
+    [
+      18,
+      11
+    ],
+    [
+      15,
+      15
+    ],
+    [
+      16,
+      15
+    ],
+    [
+      17,
+      15
+    ],
+    [
+      18,
+      15
+    ],
+    [
+      19,
+      15
+    ],
+    [
+      20,
+      15
+    ],
+    [
+      21,
+      15
+    ],
+    [
+      22,
+      15
     ]
   ],
   "design": {
-    "structure": "two-crumbling-peaks-home",
+    "structure": "summit-slips-to-spring-catch",
     "chapter": 11,
     "lesson": "develop",
     "spatialProfile": "offset-ledges",
-    "decision": "Link the first pickup to the far peak, then use the basin spring to return",
+    "decision": "Move toward the stable rim as the summit breaks. On the way home, aim for the spring or use the lower stepping ledge.",
     "signature": {
-      "route": "two-crumbling-peaks-home",
+      "route": "summit-slips-to-spring-catch",
       "primaryMechanic": "crumble",
       "secondaryMechanics": [
-        "keys",
-        "spring"
+        "spring-return",
+        "two-keys"
       ],
-      "trick": "The first summit key starts its central floor while the second summit still waits",
-      "decision": "Link the first pickup to the far peak, then use the basin spring to return",
-      "retryChange": "Leave the shaking summit center and use the permanent edges on the return"
+      "trick": "The first key loosens a whole summit. Below the second peak, a spring and a lower catch ledge give two ways back.",
+      "decision": "Move toward the stable rim as the summit breaks. On the way home, aim for the spring or use the lower stepping ledge.",
+      "retryChange": "If the summit has vanished, stay low on the catch and climb back left."
     }
   },
   "bindings": [
@@ -131,7 +155,7 @@
       "id": "summit",
       "type": "key",
       "cell": [
-        15,
+        16,
         11
       ]
     },
@@ -140,11 +164,19 @@
       "type": "crumble",
       "cells": [
         [
+          14,
+          12
+        ],
+        [
           15,
           12
         ],
         [
           16,
+          12
+        ],
+        [
+          17,
           12
         ]
       ],

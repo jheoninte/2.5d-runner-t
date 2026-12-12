@@ -27,17 +27,17 @@
     "#...............#..............#",
     "#...............#..............#",
     "#......########.#..............#",
-    "#..........K.a..#..............#",
-    "#...............#..............#",
+    "#..........K#...#..............#",
+    "#.............a.#..............#",
     "#...............#..............#",
     "#...............#.......L......#",
     "#...............#.......L......#",
     "#...............#..E....L......#",
     "#...............#.######L......#",
     "#...............#.......L...K..#",
-    "#...............#........#######",
-    "#...............#...b..........#",
-    "#..P............#.##############",
+    "#...............#........##F####",
+    "#...............#...b.....S....#",
+    "#..P............#.#####N########",
     "###############.#..............#",
     "#...............#..............#"
   ],
@@ -60,12 +60,20 @@
       5
     ],
     [
-      13,
-      5
+      12,
+      6
+    ],
+    [
+      14,
+      6
     ],
     [
       20,
       14
+    ],
+    [
+      23,
+      13
     ],
     [
       28,
@@ -73,6 +81,10 @@
     ],
     [
       26,
+      12
+    ],
+    [
+      24,
       12
     ],
     [
@@ -84,47 +96,63 @@
   "schemaVersion": 1,
   "noTombCells": [
     [
-      24,
-      8
+      10,
+      5
     ],
     [
-      24,
-      9
+      11,
+      5
     ],
     [
-      24,
-      10
+      12,
+      5
     ],
     [
-      24,
-      11
+      13,
+      5
     ],
     [
-      24,
-      12
+      14,
+      5
     ],
     [
-      25,
-      12
+      11,
+      6
     ],
     [
-      23,
-      10
+      12,
+      6
     ],
     [
-      26,
-      12
+      13,
+      6
+    ],
+    [
+      14,
+      6
     ],
     [
       22,
-      10
+      14
     ],
     [
-      20,
-      13
+      23,
+      14
     ],
     [
       24,
+      14
+    ],
+    [
+      25,
+      14
+    ],
+    [
+      26,
+      14
+    ],
+    [
+      27,
       14
     ],
     [
@@ -133,22 +161,23 @@
     ]
   ],
   "design": {
-    "structure": "ceiling-portal-normal-return-stair",
+    "structure": "portal-ceiling-lip-and-floor-switch",
     "chapter": 19,
     "lesson": "master",
     "spatialProfile": "return-spur",
-    "decision": "Reset the idea of floor at the portal, then read the changed beam height from the far stone bank",
+    "decision": "Jump downward off the ceiling to reach the portal. In the normal room, use the landing beside the false floor and read the raised beam on return.",
     "signature": {
-      "route": "ceiling-portal-normal-return-stair",
-      "primaryMechanic": "gravity",
+      "route": "portal-ceiling-lip-and-floor-switch",
+      "primaryMechanic": "gravity-flip",
       "secondaryMechanics": [
         "portal",
-        "keys",
-        "laser"
+        "ghost-floor",
+        "laser-transfer",
+        "crumble"
       ],
-      "trick": "The portal ends inverted gravity; the far key switches the beam from the low outward line to the high return",
-      "decision": "Reset the idea of floor at the portal, then read the changed beam height from the far stone bank",
-      "retryChange": "Wait on the far permanent stair before jumping back toward the upper exit"
+      "trick": "A ceiling lip screens the portal on the inverted side. In the normal room the bottom route has false stone, and the far key moves the beam overhead.",
+      "decision": "Jump downward off the ceiling to reach the portal. In the normal room, use the landing beside the false floor and read the raised beam on return.",
+      "retryChange": "Leave the cracked rim and climb toward the exit in the raised beam opening."
     }
   },
   "bindings": [
@@ -159,6 +188,17 @@
         28,
         12
       ]
+    },
+    {
+      "id": "normal-rim",
+      "type": "crumble",
+      "cells": [
+        [
+          27,
+          13
+        ]
+      ],
+      "activation": "trigger"
     }
   ],
   "triggers": [
@@ -183,6 +223,11 @@
           "target": "normal-world-return",
           "enabled": true,
           "delayTicks": 1
+        },
+        {
+          "cmd": "startCrumble",
+          "target": "normal-rim",
+          "delayTicks": 18
         }
       ]
     }

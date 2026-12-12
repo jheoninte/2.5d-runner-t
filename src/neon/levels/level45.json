@@ -32,16 +32,24 @@
     "#.........................G....#",
     "#.........................G....#",
     "#.........................G....#",
-    "#.K.......................G..K.#",
+    "#.K.......................G....#",
     "#####.......##HHHH##......G#####",
-    "#.........................G....#",
-    "#....#####...........#####G....#",
+    "#.........................G..K.#",
+    "#....##DD#...........#####G....#",
     "#..............PE.........G....#",
     "################################",
     "#..............................#",
     "#..............................#"
   ],
-  "zones": [],
+  "zones": [
+    {
+      "type": "g",
+      "c0": 27,
+      "c1": 30,
+      "r0": 12,
+      "r1": 14
+    }
+  ],
   "route": [
     [
       7,
@@ -64,8 +72,16 @@
       12
     ],
     [
+      27,
+      14
+    ],
+    [
       29,
-      10
+      12
+    ],
+    [
+      26,
+      14
     ],
     [
       16,
@@ -76,78 +92,76 @@
   "schemaVersion": 1,
   "noTombCells": [
     [
-      5,
+      27,
       12
     ],
     [
-      4,
-      10
+      28,
+      12
+    ],
+    [
+      29,
+      12
+    ],
+    [
+      30,
+      12
+    ],
+    [
+      24,
+      14
+    ],
+    [
+      25,
+      14
+    ],
+    [
+      26,
+      14
+    ],
+    [
+      27,
+      14
+    ],
+    [
+      28,
+      14
     ],
     [
       6,
       12
     ],
     [
-      3,
-      10
-    ],
-    [
-      9,
+      7,
       12
-    ],
-    [
-      12,
-      10
     ],
     [
       8,
       12
     ],
     [
-      13,
-      10
-    ],
-    [
-      25,
+      9,
       12
-    ],
-    [
-      27,
-      10
-    ],
-    [
-      24,
-      12
-    ],
-    [
-      28,
-      10
-    ],
-    [
-      15,
-      13
-    ],
-    [
-      16,
-      13
     ]
   ],
   "design": {
-    "structure": "twin-summit-key-bridge",
+    "structure": "opposed-summits",
     "chapter": 9,
     "lesson": "master",
     "spatialProfile": "wide-landings",
-    "decision": "Resolve the left peak before crossing the revealed high bridge to the right peak",
+    "decision": "Use the left stair to unlock the gate, then enter the gravity field from its lower edge and exit back left.",
     "signature": {
-      "route": "twin-summit-key-bridge",
-      "primaryMechanic": "keys",
+      "route": "opposed-summits",
+      "primaryMechanic": "gravity-flip",
       "secondaryMechanics": [
-        "hidden-block",
-        "gates"
+        "periodic-floor",
+        "keys",
+        "selective-gate",
+        "hidden-block"
       ],
-      "trick": "The left summit key reveals the cross-route and opens the right summit",
-      "decision": "Resolve the left peak before crossing the revealed high bridge to the right peak",
-      "retryChange": "Return via the middle stair instead of dropping immediately to the floor"
+      "trick": "The first key is above a phased stair. The locked second wing holds its key beneath the ceiling.",
+      "decision": "Use the left stair to unlock the gate, then enter the gravity field from its lower edge and exit back left.",
+      "retryChange": "Return from the right wing at the floor or the underside as the gravity arrow changes."
     }
   },
   "bindings": [
@@ -164,7 +178,7 @@
       "type": "key",
       "cell": [
         29,
-        10
+        12
       ]
     },
     {

@@ -35,9 +35,9 @@
     "#...............E..............#",
     "#............######............#",
     "#..............................#",
-    "#.....#####...........#####....#",
+    "#.....###DD...........#####....#",
     "#...K..........P...........K...#",
-    "#########..>>>>>>>>>>..#########",
+    "#######....>>>>>>>>>>.DD.#######",
     "#..............................#",
     "#..............................#"
   ],
@@ -68,42 +68,70 @@
   "schemaVersion": 1,
   "noTombCells": [
     [
+      7,
+      14
+    ],
+    [
+      8,
+      14
+    ],
+    [
+      9,
+      14
+    ],
+    [
       10,
+      14
+    ],
+    [
+      21,
+      14
+    ],
+    [
+      22,
+      14
+    ],
+    [
+      23,
+      14
+    ],
+    [
+      24,
+      14
+    ],
+    [
+      7,
       12
     ],
     [
-      13,
-      10
+      8,
+      12
     ],
     [
       9,
       12
     ],
     [
-      14,
-      10
-    ],
-    [
-      15,
-      13
+      10,
+      12
     ]
   ],
   "design": {
-    "structure": "two-arm-current-hub",
+    "structure": "two-way-current-and-phase-bank",
     "chapter": 9,
     "lesson": "twist",
     "spatialProfile": "wide-landings",
-    "decision": "Choose an arm, traverse the hub for the other key, then climb to the central exit",
+    "decision": "Read the conveyor arrows after each key. Use the current on the approach and pick the stable step for the last climb.",
     "signature": {
-      "route": "two-arm-current-hub",
-      "primaryMechanic": "keys",
+      "route": "two-way-current-and-phase-bank",
+      "primaryMechanic": "reversing-conveyor",
       "secondaryMechanics": [
-        "belt",
-        "gaps"
+        "two-key-order",
+        "periodic-floor"
       ],
-      "trick": "The exit overlooks two separate key arms and each pickup helps the next crossing",
-      "decision": "Choose an arm, traverse the hub for the other key, then climb to the central exit",
-      "retryChange": "Read the changed belt arrows before the next crossing"
+      "trick": "Either wing can be visited first. Keys set the hub current and a phase step supports the wider eastern gap.",
+      "decision": "Read the conveyor arrows after each key. Use the current on the approach and pick the stable step for the last climb.",
+      "retryChange": "Set up the jump from the belt before the east step disappears, or use the higher wing ledge."
     }
   },
   "bindings": [

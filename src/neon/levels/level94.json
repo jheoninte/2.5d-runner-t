@@ -29,14 +29,14 @@
     "#...............#..............#",
     "#...............#..............#",
     "#...............#..............#",
-    "#...............#........L.....#",
-    "#.E...2.........#........L.....#",
-    "#########.......#........L.K.1.#",
-    "#...............#........L######",
+    "#...............#........L...1.#",
+    "#.E...2.........#........L..####",
+    "#########.......#........L.K...#",
+    "#...............#........L#D####",
     "#...............#........L.....#",
     "#.........K.Ga..#........L.....#",
     "#........#FF###.#........L.....#",
-    "#..P............#...b....L.....#",
+    "#..P............#...b.S..L.....#",
     "###############.#.#####B########",
     "#...............#..............#",
     "#...............#..............#"
@@ -56,7 +56,7 @@
       14
     ],
     [
-      22,
+      23,
       14
     ],
     [
@@ -65,7 +65,7 @@
     ],
     [
       29,
-      9
+      7
     ],
     [
       6,
@@ -80,69 +80,104 @@
   "schemaVersion": 1,
   "noTombCells": [
     [
-      25,
-      7
-    ],
-    [
-      25,
-      8
-    ],
-    [
-      25,
-      9
-    ],
-    [
-      25,
-      10
-    ],
-    [
-      25,
-      11
-    ],
-    [
-      25,
+      9,
       12
     ],
     [
-      25,
-      13
-    ],
-    [
-      25,
-      14
-    ],
-    [
       10,
-      14
+      12
+    ],
+    [
+      11,
+      12
     ],
     [
       12,
-      14
+      12
     ],
     [
       13,
+      12
+    ],
+    [
+      14,
+      12
+    ],
+    [
+      20,
       14
+    ],
+    [
+      21,
+      14
+    ],
+    [
+      22,
+      14
+    ],
+    [
+      23,
+      14
+    ],
+    [
+      24,
+      14
+    ],
+    [
+      26,
+      9
+    ],
+    [
+      27,
+      9
+    ],
+    [
+      28,
+      9
+    ],
+    [
+      29,
+      9
+    ],
+    [
+      30,
+      9
+    ],
+    [
+      27,
+      7
+    ],
+    [
+      28,
+      7
+    ],
+    [
+      29,
+      7
+    ],
+    [
+      30,
+      7
     ]
   ],
   "design": {
-    "structure": "sealed-wall-key-and-launch-loop",
+    "structure": "sealed-wall-two-stage-portal-launch",
     "chapter": 19,
     "lesson": "combine",
     "spatialProfile": "return-spur",
-    "decision": "Leave the cracked key stair onto the permanent portal bank, then stop and reread the far flight clock",
+    "decision": "Jump into the far spring, time the beam crossing and take the extra step up before using the home portal.",
     "signature": {
-      "route": "sealed-wall-key-and-launch-loop",
+      "route": "sealed-wall-two-stage-portal-launch",
       "primaryMechanic": "portal",
       "secondaryMechanics": [
-        "keys",
-        "gate",
         "spring",
-        "laser",
-        "crumble"
+        "triggered-crumble",
+        "phase-floor",
+        "concealed-spike"
       ],
-      "trick": "The first key opens the portal while cracking its own stair; the far room requires a separate launch rhythm",
-      "decision": "Leave the cracked key stair onto the permanent portal bank, then stop and reread the far flight clock",
-      "retryChange": "Stop on the far arrival bank before contacting its spring"
+      "trick": "The first key cracks the near stair. Across the wall a hidden tooth guards the spring and the home portal has moved above the far key.",
+      "decision": "Jump into the far spring, time the beam crossing and take the extra step up before using the home portal.",
+      "retryChange": "Use the permanent stone beside the far key when the phase step is absent."
     }
   },
   "bindings": [

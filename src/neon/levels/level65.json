@@ -35,9 +35,9 @@
     "#..............................#",
     "#..............................#",
     "#..............................#",
-    "#...........##F##..##F##.......#",
+    "#...........##F.....#F##.......#",
     "#.EG.P....K.................K..#",
-    "############>>>>>>>>>>>>########",
+    "############>>>>>DD.>>>>########",
     "#..............................#",
     "#..............................#"
   ],
@@ -74,23 +74,96 @@
   ],
   "tombs": 2,
   "schemaVersion": 1,
-  "noTombCells": [],
+  "noTombCells": [
+    [
+      15,
+      14
+    ],
+    [
+      16,
+      14
+    ],
+    [
+      17,
+      14
+    ],
+    [
+      18,
+      14
+    ],
+    [
+      19,
+      14
+    ],
+    [
+      20,
+      14
+    ],
+    [
+      21,
+      14
+    ],
+    [
+      13,
+      12
+    ],
+    [
+      14,
+      12
+    ],
+    [
+      15,
+      12
+    ],
+    [
+      16,
+      12
+    ],
+    [
+      17,
+      12
+    ],
+    [
+      18,
+      12
+    ],
+    [
+      19,
+      12
+    ],
+    [
+      20,
+      12
+    ],
+    [
+      21,
+      12
+    ],
+    [
+      22,
+      12
+    ],
+    [
+      23,
+      12
+    ]
+  ],
   "design": {
-    "structure": "hostile-current-express-return",
+    "structure": "opposed-current-over-or-under",
     "chapter": 13,
     "lesson": "master",
     "spatialProfile": "split-level",
-    "decision": "Use the raised islands to avoid fighting the changed floor current on both legs",
+    "decision": "Choose between the intermittent low crossing and the two elevated steps. Read the new arrows after each key.",
     "signature": {
-      "route": "hostile-current-express-return",
-      "primaryMechanic": "keys",
+      "route": "opposed-current-over-or-under",
+      "primaryMechanic": "reversing-conveyor",
       "secondaryMechanics": [
-        "belt",
-        "crumble"
+        "phase-gap",
+        "crumbling-upper-route"
       ],
-      "trick": "Both pickups turn the current against the next journey, while raised islands offer an express route",
-      "decision": "Use the raised islands to avoid fighting the changed floor current on both legs",
-      "retryChange": "Take off before the belt-side ledge and use permanent island edges after their centers crumble"
+      "trick": "The hub belt opposes travel in both directions. Its middle is split by a pulsing seam, while the high route sheds tiles.",
+      "decision": "Choose between the intermittent low crossing and the two elevated steps. Read the new arrows after each key.",
+      "retryChange": "Approach the low seam from a stable end, or keep an upper landing in reserve for the way back."
     }
   },
   "bindings": [
@@ -132,18 +205,6 @@
         ],
         [
           16,
-          15
-        ],
-        [
-          17,
-          15
-        ],
-        [
-          18,
-          15
-        ],
-        [
-          19,
           15
         ],
         [
